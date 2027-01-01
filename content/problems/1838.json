@@ -1,0 +1,34 @@
+{
+  "ask": "You may raise numbers of an array by 1, at most k times in total. How many equal numbers can you get at most?",
+  "spot": [
+    "Numbers can only be raised, and close ones cost least. Sort them, and the best group is a stretch. A stretch with a limit is a sliding window."
+  ],
+  "hints": [
+    "You want many numbers to become equal to x. Which ones do you raise?",
+    "The ones just below x. In a sorted array they stand directly before it, and the target is the largest number of the group.",
+    "Sort. Move right through the array and keep the sum of the window. Raising all to nums[right] costs nums[right] * size - sum. While this is more than k, take nums[left] out. Note the largest size."
+  ],
+  "why": [
+    "A target that isn't in the array is never better. The same group could stop at its largest number and save steps.",
+    "If a window is too expensive, it gets even more expensive with a larger right number. So left never has to go back.",
+    "After sorting, each number enters once and leaves at most once."
+  ],
+  "lines": [
+    {
+      "at": "while ((long) nums[right] * (right - left + 1) - sum > k) {",
+      "note": "The cost: what the sum would be if all were equal, minus what it is. long, because the product can go past the range of an int."
+    },
+    {
+      "at": "best = Math.max(best, right - left + 1);",
+      "note": "Here the window is always affordable."
+    }
+  ],
+  "mistakes": [
+    "Computing the product as an int. 100,000 times 100,000 doesn't fit.",
+    "Forgetting to sort. The window then isn't a group of close numbers.",
+    "Adding up the cost afresh for every window. With the sum it is one subtraction."
+  ],
+  "say": "I sort the array, because the cheapest numbers to raise are the ones just below the target. Then I use a sliding window: the cost is the last number times the window size minus the window sum. If it is more than k, I shrink from the left. The largest window is the answer. Sorting takes O(n log n), the window O(n).",
+  "time": "O(n log n)",
+  "space": "O(log n) for sorting"
+}

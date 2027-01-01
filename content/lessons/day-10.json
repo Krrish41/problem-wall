@@ -1,0 +1,59 @@
+{
+  "title": "Intervals",
+  "minutes": 10,
+  "spot": [
+    "The input is a list of pairs with a start and an end: meetings, bookings, ranges.",
+    "The question is about overlap: join the pairs, count them, or remove as few as possible.",
+    "The order of the input means nothing, so you may sort it."
+  ],
+  "idea": [
+    "Sort first. Sorted by start, the next interval can only overlap what you have just seen, so one pass is enough.",
+    "With a before b in that order, they overlap when b starts before a ends. Ask whether two that only touch count as well.",
+    "The question decides what you sort by. To join intervals, sort by start. To keep as many as possible, sort by end, because the one that ends first leaves the most room."
+  ],
+  "mistakes": [
+    "Giving a joined interval the new end. Take the larger of both ends: 1 to 9 already holds 2 to 3.",
+    "Mixing up < and <=. Try your test on two intervals that only touch.",
+    "Sorting with (a, b) -> a[0] - b[0]. It overflows for very large values. Use Comparator.comparingInt.",
+    "Sorting the array of the caller without saying so. Sort a copy, or mention it."
+  ],
+  "example": {
+    "title": "Worked example: how many rooms do the meetings need?",
+    "ask": "Meetings run from 0 to 3, 1 to 5, 3 to 6, 4 to 8 and 5 to 9. What is the smallest number of rooms?",
+    "steps": [
+      "Sort by start, so that the meetings come in the order in which they begin.",
+      "Keep the end of the last meeting in every room in a min-heap. Its top is the room that is free first.",
+      "If that room is free when the next meeting starts, use it again. If not, open a new room.",
+      "3 to 6 gets the first room again, 4 to 8 needs a third one, 5 to 9 gets the second one again. The answer is 3.",
+      "Fewer can't work: at half past five three meetings run at the same time."
+    ]
+  },
+  "say": "I sort the intervals by start. Then everything that overlaps the current one comes right after it, and a single pass is enough. Sorting costs O(n log n), the pass O(n). If I have to keep as many as possible, I sort by end instead, because the one that ends first leaves the most room.",
+  "animation": {
+    "type": "rooms",
+    "input": {
+      "meetings": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          9
+        ]
+      ]
+    }
+  }
+}

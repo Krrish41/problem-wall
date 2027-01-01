@@ -1,0 +1,37 @@
+{
+  "ask": "Find the index of a target in a sorted array of different numbers, or the index where it would have to go.",
+  "spot": [
+    "You want the first place in a sorted array where something holds, here \"not smaller than the target\". That is the lower bound."
+  ],
+  "hints": [
+    "If the target is missing, what is true of every number left of the place where it belongs?",
+    "The answer is the first index whose number is at least the target. That is a lower bound.",
+    "lo = 0, hi = length. While lo < hi: take mid. If nums[mid] < target, lo = mid + 1, else hi = mid. Return lo."
+  ],
+  "why": [
+    "Found or not, the answer is the first position that is not smaller than the target, so no special case is needed.",
+    "hi starts at length because the target may belong after the last number."
+  ],
+  "lines": [
+    {
+      "at": "int lo = 0, hi = nums.length;",
+      "note": "hi may be the answer itself: the place after the last number."
+    },
+    {
+      "at": "if (nums[mid] < target) lo = mid + 1;",
+      "note": "mid is too small, so the answer lies behind it."
+    },
+    {
+      "at": "else hi = mid;",
+      "note": "mid may be the answer, so it stays in the range."
+    }
+  ],
+  "mistakes": [
+    "Starting with hi = nums.length - 1. The place after the last number is then never returned.",
+    "Writing hi = mid - 1. That can throw the answer away.",
+    "Treating \"found\" and \"not found\" as two cases. One search answers both."
+  ],
+  "say": "I look for the first position whose value is not smaller than the target. That is where the target is, or where it has to go. I halve the range: if the middle is too small, the answer lies to its right, otherwise the middle stays a candidate. It takes O(log n) time and O(1) memory.",
+  "time": "O(log n)",
+  "space": "O(1)"
+}

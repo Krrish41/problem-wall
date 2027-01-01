@@ -1,0 +1,39 @@
+{
+  "ask": "Go from the upper left to the lower right corner of a square grid. Only cells with 0 are free, and you may move to all eight neighbours. How many cells does the shortest way have, or -1 if there is none?",
+  "spot": [
+    "The fewest cells in a grid, and each move costs the same: breadth-first search from the start."
+  ],
+  "hints": [
+    "Which cells can you reach with one move, which with two?",
+    "Spread out in rings from the start. The first time you reach the goal is the shortest way.",
+    "If the start is blocked, return -1. Put it into the queue and mark it. Go through the queue ring by ring and count the length. For each cell add all free neighbours and mark them at once. When the goal comes out, return the length."
+  ],
+  "why": [
+    "Each ring holds all cells with the same distance. So the goal is found with the smallest one.",
+    "Writing 1 into a visited cell saves an extra array. It changes the input, so mention it.",
+    "Each of the n² cells goes into the queue once, and has eight neighbours."
+  ],
+  "lines": [
+    {
+      "at": "grid[0][0] = 1;                     // 1 now also means visited",
+      "note": "From here on, blocked and visited are treated the same."
+    },
+    {
+      "at": "if (r == n - 1 && c == n - 1) return length;",
+      "note": "Also right for a grid with one cell: the length is 1."
+    },
+    {
+      "at": "for (int y = Math.max(0, r - 1); y <= Math.min(n - 1, r + 1); y++) {",
+      "note": "The limits keep us inside the grid. The cell itself is marked already and gets skipped."
+    }
+  ],
+  "mistakes": [
+    "Counting moves and not cells. The answer is one more than the number of moves.",
+    "Marking a cell when it is taken out. Up to eight copies of it are then in the queue.",
+    "Checking only four directions.",
+    "Forgetting that the start can be blocked."
+  ],
+  "say": "It is an unweighted shortest path, so I use breadth-first search from the corner with eight directions and process it ring by ring. I mark cells when I add them. When the target comes out of the queue, the current length is the answer. O(n²) time and memory for an n by n grid.",
+  "time": "O(n²)",
+  "space": "O(n²)"
+}

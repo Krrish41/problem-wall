@@ -1,0 +1,43 @@
+{
+  "ask": "Some courses need other courses first. Say whether all of them can be finished.",
+  "spot": [
+    "Pairs of \"this before that\", and the question whether it can work at all. It works exactly when the arrows contain no loop."
+  ],
+  "hints": [
+    "Think of an example in which it can't work. What do the arrows look like there?",
+    "It fails only when there is a loop. Count as in the lesson, or walk along the arrows and look for a course that is still on your current path.",
+    "Give every course a state: new, on the path, done. Visit a course: if it is on the path, there is a loop. If it is done, go back. Otherwise mark it \"on the path\", visit everything it needs, then mark it \"done\"."
+  ],
+  "why": [
+    "Coming back to a course on the current path means that it needs itself in the end. That is a loop.",
+    "Coming to a course that is done is harmless: everything behind it was checked already. So two states are not enough.",
+    "Each course is opened once and each pair is followed once.",
+    "The queue from the lesson works as well: it is possible if all courses come out."
+  ],
+  "lines": [
+    {
+      "at": "for (int[] p : prerequisites) needs.get(p[0]).add(p[1]);",
+      "note": "The pair [a, b] says that a needs b, so the arrow goes from a to b."
+    },
+    {
+      "at": "if (state[course] == 1) return true;     // back on our path",
+      "note": "This is the loop we look for."
+    },
+    {
+      "at": "if (state[course] == 2) return false;    // checked before",
+      "note": "Without this line the same part would be walked again and again."
+    },
+    {
+      "at": "state[course] = 2;",
+      "note": "We leave the course, so it is no longer on the path."
+    }
+  ],
+  "mistakes": [
+    "Using only \"visited\". Two courses that need the same third one would then look like a loop.",
+    "Starting only at course 0. The graph can have several parts, so start at every course.",
+    "Leaving out the state \"done\". The answer stays right, but the time can grow exponentially."
+  ],
+  "say": "The courses can be finished if the graph has no cycle. I run a depth first search with three states: new, on the current path, done. If I reach a course that is on the current path, there is a cycle. Every course and every pair is handled once, so it is O(V + E). Counting incoming arrows with a queue would work as well.",
+  "time": "O(V + E), V courses and E pairs",
+  "space": "O(V + E)"
+}

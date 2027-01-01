@@ -1,0 +1,33 @@
+{
+  "title": "Hash maps",
+  "minutes": 9,
+  "spot": [
+    "You ask the same question for every element: have I seen this before, how often, and where?",
+    "Two elements belong together if some condition holds, and you can say exactly what the partner must look like.",
+    "Things have to be put into groups: the same letters, the same remainder, the same sum."
+  ],
+  "idea": [
+    "A hash map finds a key in O(1) on average. So the real work is to find the right key.",
+    "For pairs, write the condition so that everything about one element stands on one side. That side is the key.",
+    "Then go through the array once. First ask the map about the partner, then store the current element. So no element meets itself, and every pair is found once, at its later element.",
+    "What you store depends on the question: a count, the first place, or a list of all places."
+  ],
+  "mistakes": [
+    "Storing first and asking afterwards. An element then finds itself.",
+    "Using an array as a key. Java compares arrays by identity, so two equal ones are different keys. Make a String or a List out of it.",
+    "Comparing two Integer values from a map with ==. Use equals, or put them into int variables first.",
+    "Promising O(1) in all cases. It holds on average, for keys that are spread well."
+  ],
+  "example": {
+    "title": "Worked example: pairs that grow as fast as their places",
+    "ask": "The numbers are 4, 2, 6, 4, 8 and 7. Count the pairs of places i < j with a[j] - a[i] = j - i.",
+    "steps": [
+      "Two loops would look at every pair, which is O(n²).",
+      "Move everything about one place to one side: a[j] - j = a[i] - i. So two places fit if a[i] - i is the same.",
+      "That is the key. For our numbers the keys are 4, 1, 4, 1, 4 and 2.",
+      "Go from left to right. At each place add how often its key was seen before, then count the key.",
+      "Key 4 comes three times and gives 0 + 1 + 2 pairs, key 1 comes twice and gives 1. Together that is 4."
+    ]
+  },
+  "say": "I rewrite the condition so that each side depends on one element only, and use that as the key of a hash map. In one pass I ask how often the key has been seen, and then add the current element. That turns O(n²) into O(n) time on average, for O(n) memory."
+}

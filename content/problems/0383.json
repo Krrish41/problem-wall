@@ -1,0 +1,33 @@
+{
+  "ask": "Can you write a note if you cut its letters out of a magazine? Each letter of the magazine can be used once.",
+  "spot": [
+    "The order doesn't matter. You compare how many letters are needed with how many are there. So count."
+  ],
+  "hints": [
+    "When does the note fail?",
+    "When some letter is needed more often than the magazine has it. So count the letters of the magazine first.",
+    "Use an array with 26 counts. Add 1 for each letter of the magazine. For each letter of the note take 1 away. If a count falls below 0, return false. After the loop return true."
+  ],
+  "why": [
+    "A count says how many of this letter are still there.",
+    "Below 0 means that the letter is used up, and no other letter can replace it.",
+    "Letters that are left over don't matter. So the counts need not be 0 at the end."
+  ],
+  "lines": [
+    {
+      "at": "for (char c : magazine.toCharArray()) left[c - 'a']++;",
+      "note": "The supply is counted first."
+    },
+    {
+      "at": "if (--left[c - 'a'] < 0) return false;",
+      "note": "Take one letter and check at once whether it was there."
+    }
+  ],
+  "mistakes": [
+    "Searching each letter with indexOf and deleting it from the text. That is O(n · m).",
+    "Checking only that the letter occurs. \"aa\" needs two of them."
+  ],
+  "say": "I count the letters of the magazine in an array of 26, and then subtract the letters of the note. If a count goes below zero, a letter is missing. That is O(n + m) time and O(1) memory.",
+  "time": "O(n + m)",
+  "space": "O(1), always 26 counts"
+}

@@ -1,0 +1,29 @@
+{
+  "ask": "Build a stack, last in and first out, out of nothing but queues.",
+  "spot": [
+    "A queue gives back the oldest element. If the newest one stands at the front at all times, it behaves like a stack."
+  ],
+  "hints": [
+    "A queue gives you its front. Where does the newest element have to be?",
+    "At the front. It arrives at the back, so bring all the others behind it.",
+    "push(x): add x at the back. Then, as many times as there are other elements, take the front and add it at the back. Now x is at the front, and pop, top and empty only use the front of the queue."
+  ],
+  "why": [
+    "Turning the queue doesn't change the order of the others. So after every push the newest is in front, then the second newest, and so on.",
+    "One queue is enough, although the task speaks of two.",
+    "Someone has to pay: push takes O(n), and the other three take O(1). The other way round works too, with a pop in O(n)."
+  ],
+  "lines": [
+    {
+      "at": "for (int i = 1; i < queue.size(); i++) queue.add(queue.remove());",
+      "note": "One turn less than there are elements, so x itself stays. The size is the same after every turn."
+    }
+  ],
+  "mistakes": [
+    "Turning once too often. Then x is at the back again.",
+    "Using a Deque from both ends. That is a stack already, so nothing would be left to solve."
+  ],
+  "say": "I use one queue and keep the newest element at the front. After I add an element at the back, I move all the others behind it, one by one. So push is O(n), and pop, top and empty are O(1). Unlike a queue made of two stacks, this doesn't get cheaper on average.",
+  "time": "O(n) for push, O(1) for the rest",
+  "space": "O(n)"
+}

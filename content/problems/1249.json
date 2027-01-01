@@ -1,0 +1,38 @@
+{
+  "ask": "A text holds letters and round brackets. Remove as few brackets as possible so that all of the rest match.",
+  "spot": [
+    "Brackets have to match, and you need to know which ones are left over. A stack of positions tells you."
+  ],
+  "hints": [
+    "When is a closing bracket wrong, and when do you know that an opening one is wrong?",
+    "A closing one is wrong at once if nothing is open. An opening one is wrong if it is still open at the end. So store the positions of the open ones.",
+    "Go from left to right. Push the position of each \"(\". At \")\" pop, or mark it for removal if the stack is empty. At the end, mark everything that is still on the stack. Return the text without the marked places."
+  ],
+  "why": [
+    "A closing bracket without an open one before it can't be saved by anything that comes later, so it has to go.",
+    "What is left on the stack never found a partner. Each of them has to go as well.",
+    "All other brackets have a partner and stay, so nothing is removed without need."
+  ],
+  "lines": [
+    {
+      "at": "if (text[i] == '(') open.push(i);",
+      "note": "The position and not the character, because it may have to be removed later."
+    },
+    {
+      "at": "if (open.isEmpty()) text[i] = '*';    // nothing to close",
+      "note": "The text holds only letters and brackets, so a star is free to use as a mark."
+    },
+    {
+      "at": "for (int i : open) text[i] = '*';             // never closed",
+      "note": "These waited for a partner until the end."
+    }
+  ],
+  "mistakes": [
+    "Counting only. The number of brackets that are too many doesn't say which ones.",
+    "Deleting inside the string while going through it. All later positions shift, and every deletion copies the text.",
+    "Forgetting the brackets that are still on the stack."
+  ],
+  "say": "I keep the positions of open brackets on a stack. A closing bracket takes one off, or is marked if the stack is empty. Whatever is still on the stack at the end is marked too. Then I build the text without the marked places. Each character is handled a constant number of times, so it is O(n) time and O(n) memory.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

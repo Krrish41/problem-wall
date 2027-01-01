@@ -1,0 +1,34 @@
+{
+  "ask": "Turn a square grid by 90 degrees to the right, in the same array and without a second one.",
+  "spot": [
+    "In place, and a turn. Two mirrorings make one turn."
+  ],
+  "hints": [
+    "Where does the first row go when you turn the grid to the right?",
+    "It becomes the last column. If you swap rows and columns, it becomes the first column. What is missing?",
+    "Mirror each row. So: for all c > r swap (r, c) with (c, r). Then turn every row round with two pointers."
+  ],
+  "why": [
+    "The cell (r, c) has to go to (c, n - 1 - r). Swapping gives (c, r), and mirroring the row turns r into n - 1 - r.",
+    "Each pair above and below the diagonal is swapped once, because c starts at r + 1.",
+    "For a turn to the left, do the same but mirror each column, not each row."
+  ],
+  "lines": [
+    {
+      "at": "for (int c = r + 1; c < n; c++) {           // only above the diagonal",
+      "note": "With c = 0 every pair would be swapped twice, and nothing would change."
+    },
+    {
+      "at": "for (int i = 0, j = n - 1; i < j; i++, j--) {",
+      "note": "Two pointers turn one row round. The middle one stays."
+    }
+  ],
+  "mistakes": [
+    "Starting the inner loop at 0.",
+    "Mirroring first and then swapping. That turns the grid to the left.",
+    "Moving four cells in a ring and getting lost in the indexes. It works too, but is harder to get right."
+  ],
+  "say": "A clockwise rotation is a transpose followed by reversing each row. I swap each element above the diagonal with its partner below, and then reverse every row with two pointers. Both steps work in place, so it is O(n²) time, which is the number of cells, and O(1) extra memory.",
+  "time": "O(n²), one step per cell",
+  "space": "O(1)"
+}

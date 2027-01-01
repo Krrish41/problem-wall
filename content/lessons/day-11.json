@@ -1,0 +1,90 @@
+{
+  "title": "Topological order",
+  "minutes": 11,
+  "spot": [
+    "Some things have to come before others: courses, build steps, packages.",
+    "You get pairs like \"a needs b\" and are asked for an order, or whether one exists.",
+    "The question is whether the arrows of a graph run in a loop."
+  ],
+  "idea": [
+    "Draw an arrow from each thing to those that need it. Then count for every thing how many arrows come in: that many others are still missing.",
+    "A count of 0 means it can be done now. Put all of those into a queue.",
+    "Take one out, add it to the order, and lower the count of everything that needed it. Whatever drops to 0 joins the queue.",
+    "If everything came out, you have a valid order. If something is left, it waits for itself through a loop, and no order exists."
+  ],
+  "mistakes": [
+    "Drawing the arrows the wrong way round. Say one pair in words before you write code: who waits for whom?",
+    "Forgetting things that occur in no pair. Their count is 0, and they belong in the order.",
+    "Searching all pairs each time something is done. Build a list of followers for every thing first.",
+    "Calling it a loop when you reach something twice. Two things may need the same third one."
+  ],
+  "example": {
+    "title": "Worked example: how many terms until all courses are done?",
+    "ask": "2 needs 0 and 1, 3 needs 1, 4 needs 2, 5 needs 3 and 4. You can take any number of courses in one term. How many terms does it take?",
+    "steps": [
+      "Count what is missing: 0 and 1 need nothing, 2 needs two courses, 3 and 4 need one each, 5 needs two.",
+      "First term: everything with count 0, so 0 and 1. That brings 2 and 3 down to 0.",
+      "Second term: 2 and 3. Now 4 is at 0, and 5 still waits for 4.",
+      "Third term: 4. Fourth term: 5. The answer is 4.",
+      "So one round of the queue is one term. If the queue runs empty before all courses are done, there is a loop."
+    ]
+  },
+  "say": "I count for every node how many others it still waits for. Those with count 0 go into a queue. When one leaves the queue I lower the count of its followers and add those that reach 0. If all nodes come out, that is the order. If not, there is a cycle. Every node and every arrow is handled once, so it is O(V + E).",
+  "animation": {
+    "type": "topo-sort",
+    "input": {
+      "spots": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1.2
+        ],
+        [
+          1.4,
+          0
+        ],
+        [
+          1.4,
+          1.2
+        ],
+        [
+          2.8,
+          0
+        ],
+        [
+          4.2,
+          0.6
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    }
+  }
+}

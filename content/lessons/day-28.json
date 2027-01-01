@@ -1,0 +1,34 @@
+{
+  "title": "Designing a class",
+  "minutes": 11,
+  "spot": [
+    "You don't write one method, but a small class with several: add, remove, get.",
+    "For each method a speed is asked, mostly O(1) on average.",
+    "One structure alone can't do it all. An array is fast by place, a map is fast by key, a linked list is fast at taking out."
+  ],
+  "idea": [
+    "Write down all methods and the speed each one needs.",
+    "Name for each structure what it can do fast and what it can't. Then combine two, so that one covers the gap of the other.",
+    "The usual pair: a map tells where something is, and the other structure holds the order or the values.",
+    "Say in one sentence what always has to be true, for example: the map holds the place of every element of the list. Each method has to keep this true.",
+    "Write small helper methods, such as unlink and addFirst. Then the main methods get short and safe."
+  ],
+  "mistakes": [
+    "Changing one structure and forgetting the other. After each method both have to fit together.",
+    "Searching in a list with indexOf or remove(Object). That is O(n) and hides inside a short line.",
+    "Starting to write before the speed of every method is clear. Ask for it, and for the limits of the values."
+  ],
+  "example": {
+    "title": "Worked example: the first letter that came only once",
+    "ask": "Letters come in one after the other: p, e, p, a, e. After each one, tell in O(1) which letter is the first that came only once so far.",
+    "steps": [
+      "Two things are asked: how often did a letter come, and which of the single ones came first.",
+      "A count for each letter answers the first question. A queue keeps the order of arrival for the second one.",
+      "p comes: the queue is p, the answer is p. e comes: the queue is p, e, and the answer stays p.",
+      "p comes again: its count is 2. Look at the front of the queue and throw p away. Now e stands in front.",
+      "a comes: the queue is e, a, the answer is e. e comes again: e is thrown away, and the answer is a.",
+      "Each letter enters the queue once and leaves it once at most. So the average cost is O(1)."
+    ]
+  },
+  "say": "I list the operations and the complexity each one needs, then I pick structures that cover each other's weak side. Typically that is a hash map for finding something by key, combined with a list or an array for the order. I name the invariant that connects the two, and every method keeps it. Then I go through the edge cases: empty, full, and the same key again."
+}

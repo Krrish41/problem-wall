@@ -1,0 +1,32 @@
+{
+  "ask": "A sorted linked list holds equal values. Keep only one node for each value.",
+  "spot": [
+    "The list is sorted, so equal values are neighbours. Comparing a node with the next one is enough."
+  ],
+  "hints": [
+    "Where are the copies of a value in a sorted list?",
+    "Directly behind it. So a node can jump over the next one if both are equal.",
+    "Start at the head. While there is a next node: if it has the same value, set node.next = node.next.next and stay. Otherwise move on. Return head."
+  ],
+  "why": [
+    "After a jump the new neighbour can be equal as well. So we stay until it is different.",
+    "The first node of each value is always kept. So the head never changes, and no dummy node is needed."
+  ],
+  "lines": [
+    {
+      "at": "if (node.next.val == node.val) node.next = node.next.next;",
+      "note": "Skip the copy, but don't move: one more may follow."
+    },
+    {
+      "at": "else node = node.next;",
+      "note": "Only now this value is finished."
+    }
+  ],
+  "mistakes": [
+    "Moving on after each jump. With three equal values one copy stays.",
+    "Checking only node and not node.next before reading its value."
+  ],
+  "say": "Because the list is sorted, duplicates are next to each other. I compare each node with its successor and skip the successor if the values are equal, and I only move on when they differ. One pass, O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

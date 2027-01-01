@@ -1,0 +1,42 @@
+{
+  "ask": "Turn a linked list round in groups of k nodes. A shorter group at the end stays as it is.",
+  "spot": [
+    "A part of a linked list has to be reversed in place. You need the reversal of problem 206, and the node before the group to hang it in again."
+  ],
+  "hints": [
+    "Which nodes outside a group have to change their arrow when the group is turned?",
+    "Two arrows: the one from the node before the group, and the one from its new end to the rest. First check that the group really has k nodes.",
+    "Put a helper node before the head. Repeat: walk k steps from the node before the group. If the list ends, return. Turn the arrows of the group round, with the first one pointing to the node after the group. Hang the new first node behind \"before\", and go on from the new last node."
+  ],
+  "why": [
+    "Looking k steps ahead first means that a short group is never touched, so nothing has to be turned back.",
+    "If prev starts as the node after the group, the old first node points to the rest as soon as it is turned. No extra step is needed.",
+    "Each node is passed once when looking ahead and once when turning. That is 2n steps, O(n)."
+  ],
+  "lines": [
+    {
+      "at": "ListNode start = new ListNode(0, head);",
+      "note": "A helper node before the head, so that the first group is like all others."
+    },
+    {
+      "at": "if (last == null) return start.next;     // fewer than k left",
+      "note": "The rest stays in its order."
+    },
+    {
+      "at": "ListNode prev = after;",
+      "note": "The first node of the group will point behind the group."
+    },
+    {
+      "at": "before = first;",
+      "note": "The old first node is now the last of its group."
+    }
+  ],
+  "mistakes": [
+    "Turning the last group although it is too short.",
+    "Losing the rest of the list, because at.next was changed before it was saved.",
+    "Moving \"before\" to the new first node. It has to stand on the new last one, which is the old first."
+  ],
+  "say": "I put a dummy node before the head. For each group I first walk k nodes ahead, and if there are fewer I stop. Then I reverse the group in place, starting with prev as the node behind the group, and connect the node before it to the new first node. Every node is visited twice, so it is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

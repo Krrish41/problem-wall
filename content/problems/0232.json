@@ -1,0 +1,34 @@
+{
+  "ask": "Build a queue, first in and first out, out of nothing but two stacks.",
+  "spot": [
+    "A stack gives things back in reverse. Poured into a second stack they are turned round twice, and that is the old order."
+  ],
+  "hints": [
+    "What happens to the order if you empty one stack into another?",
+    "It is reversed, so the oldest element lies on top. Use one stack for what comes in and one for what goes out.",
+    "push always goes to \"in\". For pop and peek: only if \"out\" is empty, pour all of \"in\" into it. Then take the top of \"out\". The queue is empty if both stacks are."
+  ],
+  "why": [
+    "Everything in \"out\" is older than everything in \"in\". So the next one to go is on top of \"out\", as long as there is one.",
+    "An element is pushed twice and popped twice in its whole life. So n operations together take O(n), and one costs O(1) on average.",
+    "A single pop can still take O(n), when it has to pour. \"Amortized O(1)\" is the word for this."
+  ],
+  "lines": [
+    {
+      "at": "peek();                             // fills out if it is empty",
+      "note": "pop and peek need the same preparation. So it is written only once."
+    },
+    {
+      "at": "if (out.isEmpty()) {",
+      "note": "The condition that matters. With elements in out, a new layer on top would break the order."
+    }
+  ],
+  "mistakes": [
+    "Pouring when \"out\" still holds elements. Younger ones would then lie on top of older ones.",
+    "Pouring everything back after each pop. It is correct, but makes every pop O(n).",
+    "Checking only one stack in empty()."
+  ],
+  "say": "I use an input stack and an output stack. Push goes to the input. Pop and peek take from the output, and only when it is empty I move everything over, which reverses the order. Each element moves at most once, so every operation is O(1) amortized, although a single pop can be O(n).",
+  "time": "O(1) amortized for each call",
+  "space": "O(n)"
+}

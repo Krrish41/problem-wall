@@ -1,0 +1,38 @@
+{
+  "ask": "Numbers come in one after the other. At any time you can be asked for the median: the middle number in sorted order, or the average of the two middle ones.",
+  "spot": [
+    "You need the middle of a growing collection: two heaps that meet in the middle."
+  ],
+  "hints": [
+    "Do you really need the whole sorted order to know the middle?",
+    "No, only the numbers directly at the cut. Keep a small half with its largest on top and a large half with its smallest on top.",
+    "To add x: put it into the small half, move the largest of that half to the large half, and if the large half has more numbers, move its smallest one back. The median is the top of the small half, or the average of both tops if the halves have the same size."
+  ],
+  "why": [
+    "Each new number goes through the small half first. So only the largest one there moves over, and every number of the small half stays at most as large as those of the large half.",
+    "The small half has the same number or one more. So with an odd count its top is the middle.",
+    "Adding moves at most three numbers through a heap, so it is O(log n)."
+  ],
+  "lines": [
+    {
+      "at": "large.add(small.poll());",
+      "note": "Not x itself, but the largest of the small half. This keeps the order between both halves."
+    },
+    {
+      "at": "if (large.size() > small.size()) small.add(large.poll());",
+      "note": "The small half may have one more, never the large one."
+    },
+    {
+      "at": "return (small.peek() + large.peek()) / 2.0;",
+      "note": "2.0 and not 2, otherwise the half gets lost."
+    }
+  ],
+  "mistakes": [
+    "Dividing by 2. Then the median of 2 and 5 is 3 and not 3.5.",
+    "Keeping a sorted list. Finding the place is fast, but moving the others is O(n).",
+    "Comparing x with the top of an empty heap. Sending each number through both heaps needs no such case."
+  ],
+  "say": "I split the numbers into two halves: a max-heap for the lower half and a min-heap for the upper half. Each new number goes through the lower heap into the upper one, and if the upper one is larger, I move its minimum back. So the sizes differ by one at most, and the median is at the tops. Adding takes O(log n), reading the median O(1).",
+  "time": "O(log n) to add, O(1) for the median",
+  "space": "O(n)"
+}

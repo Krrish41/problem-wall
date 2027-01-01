@@ -1,0 +1,38 @@
+{
+  "ask": "In a grid of numbers every row is sorted from left to right and every column from top to bottom. Is the target in it?",
+  "spot": [
+    "Sorted in two directions. Look for a corner where the two directions say opposite things."
+  ],
+  "hints": [
+    "You look at the upper left corner. The target is larger. Where do you go?",
+    "You can't tell: right and down both get larger. Try the upper right corner. To the left it gets smaller, downwards it gets larger.",
+    "Start at the upper right. If the number is too large, go one column to the left. If it is too small, go one row down. Stop when you find it or leave the grid."
+  ],
+  "why": [
+    "If the number is too large, the whole column below it is too large as well. So the column is out.",
+    "If it is too small, the rest of the row to the left is too small as well. So the row is out.",
+    "Each step removes a row or a column. So there are at most R + C steps."
+  ],
+  "lines": [
+    {
+      "at": "int r = 0, c = matrix[0].length - 1;            // the upper right corner",
+      "note": "The lower left corner works the same way. The other two don't."
+    },
+    {
+      "at": "if (matrix[r][c] > target) c--;             // the column is too large",
+      "note": "Everything below is even larger."
+    },
+    {
+      "at": "else r++;                                   // the row is too small",
+      "note": "What is left of the row is even smaller."
+    }
+  ],
+  "mistakes": [
+    "Using the solution of problem 74, one binary search over the whole grid. There, each row starts above the end of the row before. Here it doesn't.",
+    "Starting in the upper left corner.",
+    "Starting again at the right end in the next row. The columns that are out stay out."
+  ],
+  "say": "I start in the top right corner. If the value is larger than the target, the whole column can be dropped, because everything below is larger. If it is smaller, the row can be dropped, because everything to the left is smaller. Each step removes one row or column, so it is O(R + C) time and O(1) memory.",
+  "time": "O(R + C)",
+  "space": "O(1)"
+}

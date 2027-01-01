@@ -1,0 +1,33 @@
+{
+  "title": "Matrices",
+  "minutes": 10,
+  "spot": [
+    "A grid has to be read in a special order, turned, mirrored or changed in place.",
+    "There is no clever data structure. The difficulty is only in the indexes.",
+    "Interviewers like it because it shows whether you work with care."
+  ],
+  "idea": [
+    "Draw a grid that isn't square, such as 3 by 4, and write (r, c) into the cells. Most mistakes show up there.",
+    "Look for what stays the same along the way you need. In a row it is r, in a column c, on a falling diagonal r - c, on a rising one r + c.",
+    "For rings and spirals keep four borders: top, bottom, left, right. After each side, move its border inwards.",
+    "A turn is easier in two steps: mirror along the diagonal, then mirror each row.",
+    "To change in place, think about which cells swap with each other, and touch every pair only once."
+  ],
+  "mistakes": [
+    "Mixing up rows and columns. r goes with matrix.length, c goes with matrix[0].length.",
+    "Testing only square grids. A single row and a single column are the cases that break.",
+    "Swapping every pair twice. Then everything is as before."
+  ],
+  "example": {
+    "title": "Worked example: reading a grid by its diagonals",
+    "ask": "A grid has the rows 4 7 1 8 and 2 9 5 3 and 6 1 8 2. Collect the numbers of each rising diagonal, from the upper left to the lower right corner.",
+    "steps": [
+      "Write r + c into each cell. Along a rising diagonal this sum is the same everywhere.",
+      "With 3 rows and 4 columns the sums go from 0 to 5. So there are 3 + 4 - 1 = 6 diagonals.",
+      "Make six empty lists and go through the grid row by row. Each number goes into the list r + c.",
+      "The lists are 4, then 7 2, then 1 9 6, then 8 5 1, then 3 8, then 2.",
+      "No border had to be checked, because every cell finds its list by itself."
+    ]
+  },
+  "say": "I draw a small non-square example and look for the invariant of the path: r plus c for one kind of diagonal, r minus c for the other, and four boundaries for a spiral. I visit every cell once, so it is O(R · C) time. I test a single row and a single column, because those are the cases where index code fails."
+}

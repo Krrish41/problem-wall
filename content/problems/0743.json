@@ -1,0 +1,34 @@
+{
+  "ask": "A signal starts at one computer and runs over connections that take different times and go one way. When has it reached all computers? -1 if it can't.",
+  "spot": [
+    "The shortest time to every spot, and the steps cost different amounts: Dijkstra."
+  ],
+  "hints": [
+    "When does the signal reach a single computer?",
+    "After the time of the fastest way to it. All are reached when the slowest of these fastest ways is done.",
+    "Dijkstra from k: a priority queue with pairs of time and computer. When a computer comes out for the first time, its time is final. Count these computers. When all n are counted, the present time is the answer."
+  ],
+  "why": [
+    "Computers come out in the order of their times. So the last one to come out has the largest.",
+    "Each computer is final when it comes out, because no time is negative.",
+    "If the queue gets empty before all are counted, some can't be reached."
+  ],
+  "lines": [
+    {
+      "at": "if (done[computer]) continue;",
+      "note": "An older, slower entry for a computer that is finished."
+    },
+    {
+      "at": "if (--open == 0) return time;",
+      "note": "The last one was reached. Its time is the largest of all."
+    }
+  ],
+  "mistakes": [
+    "Using BFS. Few connections can take longer than many.",
+    "Adding up all times. The signal runs over all ways at the same moment.",
+    "Forgetting that the computers are numbered from 1."
+  ],
+  "say": "I need the shortest path from k to every node, so I use Dijkstra with a priority queue. Nodes come out in order of their distance, and the distance of the last one is the answer. If not all come out, I return minus one. With E edges that is O(E log E) time and O(V + E) memory.",
+  "time": "O(E log E), E the connections",
+  "space": "O(V + E)"
+}

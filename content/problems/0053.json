@@ -1,0 +1,34 @@
+{
+  "ask": "Find the largest sum that numbers standing next to each other in a list can give.",
+  "spot": [
+    "A run of neighbours with the best sum, and negative numbers in the list. Ask for each place what the best run ending there is."
+  ],
+  "hints": [
+    "Suppose you know the best sum of a run that ends just before this number. What is the best one that ends at this number?",
+    "Either the run goes on with this number, or it starts again here. Take the larger of the two.",
+    "Keep two values: the best run ending here and the best seen so far. For each number set here to the larger of the number and here plus the number, then raise best if here is larger."
+  ],
+  "why": [
+    "A run that ends at this place is this number alone, or a run ending one place before plus this number.",
+    "So only the best run of the place before matters, and one variable holds it.",
+    "The answer is the best over all places where a run can end."
+  ],
+  "lines": [
+    {
+      "at": "int here = nums[0];",
+      "note": "Start with the first number, not with 0: all numbers may be negative."
+    },
+    {
+      "at": "here = Math.max(nums[i], here + nums[i]);",
+      "note": "A sum below zero only makes the next number smaller, so it is dropped."
+    }
+  ],
+  "mistakes": [
+    "Starting best with 0. For a list of negative numbers the answer is the largest of them, not 0.",
+    "Confusing it with choosing any numbers. The run has no gaps.",
+    "Trying every start and end. That is O(n²) and too slow for long lists."
+  ],
+  "say": "For every position I keep the best sum of a run that ends there. It is either the number alone or the number added to the previous run. The answer is the largest of these. This is Kadane's algorithm: O(n) time, O(1) memory. A common follow-up asks for the borders of the run, so I would remember where it last started.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

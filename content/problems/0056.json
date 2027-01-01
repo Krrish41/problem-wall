@@ -1,0 +1,38 @@
+{
+  "ask": "Join all intervals that overlap or touch, and return the ones you are left with.",
+  "spot": [
+    "You get intervals in any order and have to find out which ones overlap. Sorting by start brings those together."
+  ],
+  "hints": [
+    "Comparing every pair is slow. In which order would an interval only have to look at one other?",
+    "Sort by start. Then the next interval can only reach into the last one of your answer.",
+    "Go through the sorted intervals. If the answer is empty, or its last end is smaller than the new start, add the interval. Otherwise set the last end to the larger of the two ends."
+  ],
+  "why": [
+    "Everything in the answer before the last interval ends before the last one starts. The next interval starts even later, so it can't reach them.",
+    "The larger end is needed because the next interval may lie completely inside the last one.",
+    "Each interval is added or swallowed once, so the pass is O(n). Sorting is the expensive part."
+  ],
+  "lines": [
+    {
+      "at": "Arrays.sort(sorted, Comparator.comparingInt(x -> x[0]));",
+      "note": "Sorted by start. The clone keeps the order of the caller's array."
+    },
+    {
+      "at": "if (last == null || last[1] < next[0]) out.add(next.clone());",
+      "note": "A real gap: a new interval begins. With < two that only touch are joined."
+    },
+    {
+      "at": "else last[1] = Math.max(last[1], next[1]);",
+      "note": "They overlap. The one that reaches further decides the end."
+    }
+  ],
+  "mistakes": [
+    "Taking the new end instead of the larger one. 1 to 9 and 2 to 3 would become 1 to 3.",
+    "Comparing with the interval before in the input. Compare with the last one in the answer, because that one may have grown.",
+    "Using <= in the test for a gap. Then 1 to 4 and 4 to 5 stay apart."
+  ],
+  "say": "I sort by start. Then the next interval can only overlap the last one in my answer: either it starts within it and I extend the end, or there is a gap and it starts a new entry. Sorting makes it O(n log n) time, and the answer needs O(n) memory.",
+  "time": "O(n log n)",
+  "space": "O(n)"
+}

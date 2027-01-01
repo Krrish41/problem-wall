@@ -1,0 +1,38 @@
+{
+  "ask": "For every day, say how many days you have to wait for a warmer one, or 0 if none comes.",
+  "spot": [
+    "You need the distance to the next larger value, for every place. A stack of positions that still wait gives it in one pass."
+  ],
+  "hints": [
+    "On a warm day, for which earlier days do you suddenly know the answer?",
+    "For all colder days that still wait. Keep the waiting days on a stack. The coldest of them is on top.",
+    "For each day: while the stack isn't empty and today is warmer than the day on top, pop that day and write down today minus that day. Then push today. Whoever stays on the stack keeps 0."
+  ],
+  "why": [
+    "Temperatures on the stack never rise from bottom to top. So if the top isn't colder than today, nobody below it is either, and the loop can stop.",
+    "The stack holds positions, because the answer is a distance. The temperature is found through the position.",
+    "Every day is pushed once and popped at most once, which makes O(n)."
+  ],
+  "lines": [
+    {
+      "at": "int[] wait = new int[t.length];",
+      "note": "Java fills it with 0, and that is the answer for days without a warmer one."
+    },
+    {
+      "at": "while (!open.isEmpty() && t[open.peek()] < t[day]) {",
+      "note": "Strictly warmer: an equal day is not enough."
+    },
+    {
+      "at": "wait[earlier] = day - earlier;",
+      "note": "Today is the first warmer day after \"earlier\"."
+    }
+  ],
+  "mistakes": [
+    "Pushing temperatures instead of days. The distance can't be computed from them.",
+    "Using <= in the loop. A day with the same temperature would then count as warmer.",
+    "Looking ahead from every day. With 100,000 days that get colder and colder, this is about five billion steps."
+  ],
+  "say": "I keep a stack of days that are still waiting for a warmer one, with temperatures that never rise towards the top. When today is warmer than the top, I pop it and its answer is the difference of the days. Each day goes in once and out at most once, so it is O(n) time and O(n) memory.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

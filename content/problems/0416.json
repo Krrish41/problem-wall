@@ -1,0 +1,38 @@
+{
+  "ask": "Can you split an array of positive numbers into two groups with the same sum?",
+  "spot": [
+    "Both groups have the same sum, so one of them has exactly half of the total. That is a knapsack: can some numbers add up to this target?"
+  ],
+  "hints": [
+    "How large is the sum of each group? When is the answer no at once?",
+    "Half of the total. If the total is odd, it is impossible. Otherwise you only have to find one group with that sum, and the rest is the other one.",
+    "can[s] says whether some of the numbers so far add up to s. can[0] = true. For each x, go from half down to x: if can[s - x], then can[s] = true."
+  ],
+  "why": [
+    "If one group has half of the total, the rest has the other half. So one group is enough to look for.",
+    "We go from large to small, so can[s - x] still tells what was possible without x. Each number is used once.",
+    "The numbers are positive, so a sum above half can never come back down."
+  ],
+  "lines": [
+    {
+      "at": "if (total % 2 == 1) return false;",
+      "note": "An odd total can't be halved."
+    },
+    {
+      "at": "can[0] = true;                          // take nothing",
+      "note": "Without this true nothing would ever become true."
+    },
+    {
+      "at": "for (int sum = half; sum >= x; sum--) {",
+      "note": "From large to small. The other way round, x could be used twice."
+    }
+  ],
+  "mistakes": [
+    "Going from small to large. Then [1, 5] looks possible, because the 1 is used three times.",
+    "Sorting and always giving the next number to the smaller group. It often works, but not always: 5, 5, 4, 3, 3 ends with 11 and 9.",
+    "Calling it polynomial. The time depends on the size of the sum."
+  ],
+  "say": "Both subsets must sum to half of the total, so an odd total is impossible. Otherwise it is a subset sum problem. I keep a boolean array of reachable sums up to half and update it for each number from high to low, so each number is used once. That is O(n · sum) time and O(sum) memory.",
+  "time": "O(n · sum)",
+  "space": "O(sum)"
+}

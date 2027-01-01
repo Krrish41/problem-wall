@@ -1,0 +1,38 @@
+{
+  "ask": "Turn a linked list round and return its new head.",
+  "spot": [
+    "The arrows of a list have to point the other way, and nothing may be copied. Three variables are enough: previous, head, next."
+  ],
+  "hints": [
+    "Which link do you lose the moment you turn one arrow round?",
+    "Walk the list and point each node at the one behind it. You need three names: previous, current and the next one.",
+    "previous = null. While head is not null: remember head.next, set head.next to previous, move previous to head, move head to the remembered node. Return previous."
+  ],
+  "why": [
+    "Everything before head is already turned round, and previous is its first node.",
+    "The next node has to be saved before the arrow is changed, or the rest of the list is lost.",
+    "It can also be written with recursion, but that needs O(n) memory for the calls."
+  ],
+  "lines": [
+    {
+      "at": "ListNode previous = null;",
+      "note": "The old first node becomes the last one, so it has to point to null."
+    },
+    {
+      "at": "ListNode next = head.next;   // save the rest",
+      "note": "The next line destroys this arrow, so its target is saved first."
+    },
+    {
+      "at": "return previous;",
+      "note": "head is null now. The last node we turned is the new first one."
+    }
+  ],
+  "mistakes": [
+    "Changing head.next before the rest of the list was saved.",
+    "Returning head at the end. It is null.",
+    "Starting previous at the head. The list would then end in a loop."
+  ],
+  "say": "I walk through the list with three pointers. For each node I save the next one, turn its arrow to the previous node, and move on. At the end, previous is the new head. That is O(n) time and O(1) memory. A recursive version needs O(n) stack space.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

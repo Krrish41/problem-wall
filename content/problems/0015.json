@@ -1,0 +1,42 @@
+{
+  "ask": "List every set of three numbers of an array that adds up to zero, each set once.",
+  "spot": [
+    "Three numbers have to add up to something. Fix one of them, and the rest is a pair sum in a sorted array."
+  ],
+  "hints": [
+    "If you fix one of the three, what is left to find?",
+    "Sort. For every first number, find pairs with the sum -first in the rest, with a pointer at each end.",
+    "Sort. For each i (skip a value equal to the one before): left = i + 1, right = end. Sum below zero: left++. Above: right--. Zero: record it, left++, and skip equal values at left."
+  ],
+  "why": [
+    "Sorting makes both the two pointers and the skipping of repeats possible.",
+    "A repeated first value or a repeated left value would only rebuild a triple that was already listed.",
+    "Once the first number is above zero, no triple can reach zero, so the loop may stop."
+  ],
+  "lines": [
+    {
+      "at": "for (int i = 0; i < nums.length - 2 && nums[i] <= 0; i++) {",
+      "note": "If the smallest of the three is above 0, the sum can't be 0."
+    },
+    {
+      "at": "if (i > 0 && nums[i] == nums[i - 1]) continue;",
+      "note": "The same first number would give the same triples again."
+    },
+    {
+      "at": "out.add(List.of(nums[i], nums[left++], nums[right]));",
+      "note": "Write the triple down and move on, because there may be more with the same first number."
+    },
+    {
+      "at": "while (left < right && nums[left] == nums[left - 1]) left++;",
+      "note": "Skip equal second numbers. The third one then can't repeat either."
+    }
+  ],
+  "mistakes": [
+    "Removing repeats with a set at the end. It works, but it hides that you could have avoided them.",
+    "Comparing nums[i] with nums[i + 1] when skipping. That loses triples like -1, -1, 2.",
+    "Using three nested loops, which is O(n³)."
+  ],
+  "say": "I sort the array and fix the first number. For the other two I run two pointers from both ends of the rest: a sum below zero moves the left one, above zero the right one. Equal neighbours are skipped, so every triple comes once. That is O(n²) time, and the sorting doesn't change it.",
+  "time": "O(n²)",
+  "space": "O(1) besides the sorting and the answer"
+}

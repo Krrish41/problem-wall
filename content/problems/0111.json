@@ -1,0 +1,33 @@
+{
+  "ask": "How many nodes does the shortest way from the root of a binary tree down to a leaf have?",
+  "spot": [
+    "The nearest leaf is wanted. Level by level you meet the nearest one first and can stop at once."
+  ],
+  "hints": [
+    "In which order do you have to look at the nodes so that the first leaf you meet is the nearest?",
+    "Level by level, with a queue.",
+    "Count the levels. Take out one level after the other. As soon as a node has no children, return the number of its level."
+  ],
+  "why": [
+    "All nodes of the levels above have been looked at, and none was a leaf. So no way is shorter.",
+    "In a tree with one long and one short side, only the upper levels are read.",
+    "With recursion it works too, but there a node with one child needs care: its empty side isn't a leaf."
+  ],
+  "lines": [
+    {
+      "at": "if (root == null) return 0;",
+      "note": "An empty tree has depth 0, and ArrayDeque doesn't take null."
+    },
+    {
+      "at": "if (node.left == null && node.right == null) return depth;",
+      "note": "The first leaf ends the search."
+    }
+  ],
+  "mistakes": [
+    "Writing 1 + min(left, right) without a second thought. For a node with one child this gives 1, although it is no leaf.",
+    "Stopping at the first missing child and not at the first leaf."
+  ],
+  "say": "I use breadth-first search and return the level of the first leaf, because levels are visited from near to far. That is O(n) in the worst case, but it stops early if there is a shallow leaf. A recursive version has to treat nodes with one child separately.",
+  "time": "O(n)",
+  "space": "O(w), w the widest level"
+}

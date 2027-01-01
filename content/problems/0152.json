@@ -1,0 +1,37 @@
+{
+  "ask": "Find the largest product of an unbroken stretch of an array.",
+  "spot": [
+    "The best stretch ending here depends on the best one ending a step before. With products the worst one matters as well, because a minus turns it round."
+  ],
+  "hints": [
+    "With sums you would keep the best stretch ending here. What does a negative number do to a product?",
+    "Keep both the largest and the smallest product ending here. A negative number swaps their roles.",
+    "Start with high = low = best = nums[0]. For each next x: if x < 0 swap high and low. high = max(x, high * x), low = min(x, low * x), best = max(best, high)."
+  ],
+  "why": [
+    "The smallest product, a large negative one, becomes the largest after the next negative number.",
+    "Taking x alone in max and min starts a new stretch, which is how a zero is left behind."
+  ],
+  "lines": [
+    {
+      "at": "int high = nums[0], low = nums[0], best = nums[0];",
+      "note": "Start with the first number and not with 1 or 0, so that an array like -2 gives -2."
+    },
+    {
+      "at": "if (x < 0) {                 // a negative number swaps the two",
+      "note": "Times a negative number the largest becomes the smallest, and the other way round."
+    },
+    {
+      "at": "high = Math.max(x, high * x);",
+      "note": "Extend the stretch, or start a new one with x alone."
+    }
+  ],
+  "mistakes": [
+    "Keeping only the largest product. Two negative numbers then never find each other.",
+    "Starting best at 0. An array with one negative number has a negative answer.",
+    "Overwriting high before low was computed from its old value. Here the swap takes care of that."
+  ],
+  "say": "For every position I keep the largest and the smallest product of a stretch that ends there. A negative number swaps the two, so I swap them first. Then each is either extended or starts again at the current number. The best of all largest products is the answer, in O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

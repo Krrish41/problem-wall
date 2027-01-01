@@ -1,0 +1,38 @@
+{
+  "ask": "A row of digits has gaps. Alice and Bob fill them in turn, and Alice starts. Bob wins if both halves have the same sum in the end. Does Alice win if both play as well as they can?",
+  "spot": [
+    "Two players, both perfect, and only a sum counts. Look for an answer that Bob can give to every move."
+  ],
+  "hints": [
+    "Alice writes a digit into the left half. What can Bob do so that the halves stay as they were?",
+    "Write the same digit into the right half. And if gaps are left only on one side: he answers x with 9 - x, so that two gaps always bring 9.",
+    "So a gap is worth 4.5. Count twice the value to stay with whole numbers: 9 for a gap and 2 * digit for a digit, plus for the left half and minus for the right one. Alice wins if the result isn't 0."
+  ],
+  "why": [
+    "If the result is 0, Bob keeps the balance: a gap on each side gets the same digit, two gaps on one side get 9 together.",
+    "If one side is ahead, Alice makes it larger: she writes 9 there or 0 on the other side, and Bob can't catch up.",
+    "With an odd number of gaps Alice has the last move, and she can always break the balance. The result is odd then, so it isn't 0."
+  ],
+  "lines": [
+    {
+      "at": "int side = i < n / 2 ? 1 : -1;",
+      "note": "The left half counts plus, the right half minus."
+    },
+    {
+      "at": "if (c == '?') lead += side * 9;",
+      "note": "Twice 4.5, the average that Bob can force."
+    },
+    {
+      "at": "return lead != 0;",
+      "note": "This includes the odd number of gaps, where lead is always odd."
+    }
+  ],
+  "mistakes": [
+    "Trying all games. With many gaps there are far too many.",
+    "Working with 4.5 in a double. It works here, but whole numbers leave no doubt.",
+    "Turning the answer round. true means that Alice wins, so the sums are different."
+  ],
+  "say": "Bob wants equal halves. He can answer a digit on one side with the same digit on the other, and two gaps on the same side he can always fill to nine. So each gap is worth four and a half. If the two halves are equal with that value, Bob wins, otherwise Alice. An odd number of gaps can never be balanced. That is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

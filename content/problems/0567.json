@@ -1,0 +1,37 @@
+{
+  "ask": "Say whether the second string holds an unbroken part that is a rearrangement of the first.",
+  "spot": [
+    "You search for a stretch of a fixed length, and the order inside doesn't matter. Compare counts of letters in a sliding window."
+  ],
+  "hints": [
+    "What do a word and all its rearrangements have in common?",
+    "Their letter counts. Slide a window as long as the first string over the second and compare the counts.",
+    "Count the letters of s1. Walk s2, adding the letter that enters a second count and removing the one that leaves once the window is longer than s1. Return true as soon as the two counts are equal."
+  ],
+  "why": [
+    "A part of s2 is a rearrangement of s1 exactly when it has the same length and the same count of every letter.",
+    "Comparing 26 counters is constant work, so the whole search is linear."
+  ],
+  "lines": [
+    {
+      "at": "have[s2.charAt(i) - 'a']++;",
+      "note": "One letter enters on the right."
+    },
+    {
+      "at": "if (i >= s1.length()) have[s2.charAt(i - s1.length()) - 'a']--;",
+      "note": "From here on the window would be too long, so one letter leaves on the left."
+    },
+    {
+      "at": "if (Arrays.equals(want, have)) return true;",
+      "note": "Same counts means same letters, in some order. This compares 26 numbers, a fixed amount of work."
+    }
+  ],
+  "mistakes": [
+    "Building all rearrangements of the first string. Ten letters have more than three million of them.",
+    "Comparing the arrays with == or equals(). That compares the references. Use Arrays.equals.",
+    "Sorting every window. It works, but costs O(k log k) for each one."
+  ],
+  "say": "A rearrangement has the same length and the same letter counts. So I slide a window as long as the first string over the second one and keep its 26 counts up to date. If they equal the counts of the first string, I am done. Each step is constant work, so it is O(n + m) time and O(1) memory.",
+  "time": "O(n + m)",
+  "space": "O(1), two tables of 26"
+}

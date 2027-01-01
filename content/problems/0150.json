@@ -1,0 +1,38 @@
+{
+  "ask": "Evaluate an expression in which each operator stands after its two operands, as in 7 2 - for 7 - 2.",
+  "spot": [
+    "An operator always belongs to the last two values. \"The last ones first\" is a stack."
+  ],
+  "hints": [
+    "You read a minus. Which two values does it belong to?",
+    "To the last two that are finished. Keep finished values on a stack.",
+    "For each token: a number is pushed. For an operator pop the right value, then the left one, compute, and push the result. At the end one value is left."
+  ],
+  "why": [
+    "A result goes back on the stack and is then a value like any other. So no brackets are needed.",
+    "The right operand was pushed last. So it comes off first.",
+    "Every token is pushed or used once, which makes O(n)."
+  ],
+  "lines": [
+    {
+      "at": "if (\"+-*/\".contains(token)) {",
+      "note": "True for a single operator. \"-4\" isn't part of this text, so it is read as a number."
+    },
+    {
+      "at": "int right = stack.pop(), left = stack.pop();",
+      "note": "First the right one, then the left one. This matters for - and /."
+    },
+    {
+      "at": "default -> left / right;",
+      "note": "Java cuts towards 0, just as the task wants: -7 / 2 is -3."
+    }
+  ],
+  "mistakes": [
+    "Mixing up left and right. With + and * nobody notices, with - and / the result is wrong.",
+    "Testing only the first character for a minus. Negative numbers begin with it too.",
+    "Rounding down a negative quotient. The task cuts towards 0."
+  ],
+  "say": "I push numbers on a stack. An operator pops two values, and the first one popped is the right operand. I push the result back. At the end the stack holds the answer. That is O(n) time and O(n) memory in the worst case.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

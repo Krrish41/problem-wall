@@ -1,0 +1,38 @@
+{
+  "ask": "Find the longest piece that stands at the beginning and at the end of a word. It may overlap itself, but it can't be the whole word.",
+  "spot": [
+    "Beginning and end of the same text are compared. That is the border table, the first half of the KMP algorithm."
+  ],
+  "hints": [
+    "You know the longest such piece for a shorter part of the word. What can happen when one more letter comes?",
+    "If the new letter fits, the piece grows by one. If not, try the next shorter piece that stands at both ends. Its length is in the table already.",
+    "border[i] is the length for the part up to letter i, and k is the current length, 0 at the start. For i from 1: while k > 0 and s[i] differs from s[k], set k = border[k - 1]. If s[i] equals s[k], raise k. Store border[i] = k. The answer is the first border[n - 1] letters."
+  ],
+  "why": [
+    "A piece with k letters at both ends can only grow if the letter after the front one, s[k], is the new letter.",
+    "The next shorter piece at both ends is the border of the piece itself. That is why the table can answer it.",
+    "k rises by at most 1 per letter and falls at least by 1 in each turn of the while loop. So there are at most n falls, and it is O(n)."
+  ],
+  "lines": [
+    {
+      "at": "for (int i = 1, k = 0; i < s.length(); i++) {",
+      "note": "i starts with 1, because the whole word doesn't count as its own piece."
+    },
+    {
+      "at": "while (k > 0 && s.charAt(i) != s.charAt(k)) k = border[k - 1];",
+      "note": "Fall back to shorter pieces, without one step back in i."
+    },
+    {
+      "at": "return s.substring(0, border[s.length() - 1]);",
+      "note": "The last entry belongs to the whole word."
+    }
+  ],
+  "mistakes": [
+    "Setting k to 0 at the first letter that doesn't fit. Shorter pieces that still fit are then lost.",
+    "Comparing every length with substring and equals. That is O(n²) in the worst case.",
+    "Using a hash and forgetting that two different texts can have the same one."
+  ],
+  "say": "This is the prefix function of KMP. For every position I keep the length of the longest proper prefix that is also a suffix. If the next letter matches, the length grows by one. Otherwise I fall back to the border of the border until it matches or is zero. The total number of fallbacks is at most n, so it is O(n) time and O(n) memory.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

@@ -1,0 +1,38 @@
+{
+  "ask": "Count the different ways to climb n stairs when every step takes one or two of them.",
+  "spot": [
+    "You count ways, and the last step leaves a smaller staircase. That is dynamic programming in one row."
+  ],
+  "hints": [
+    "You stand on the last stair. Where can you have been just before?",
+    "On stair n - 1 or on stair n - 2. The ways to those two add up to the ways to n.",
+    "Start with 1 way for stair 0 and 1 way for stair 1. From stair 2 on, the next number is the sum of the last two. Keep only two variables and move them along."
+  ],
+  "why": [
+    "Every way ends with a step of one or a step of two, never both. So the two groups don't overlap and can be added.",
+    "The numbers are the Fibonacci numbers. Saying so shows that you know the pattern.",
+    "Only the last two numbers are read, so no array is needed."
+  ],
+  "lines": [
+    {
+      "at": "int before = 1, now = 1;           // ways to stairs 0 and 1",
+      "note": "There is one way to do nothing, so stair 0 counts 1."
+    },
+    {
+      "at": "int next = before + now;",
+      "note": "The last step took two stairs or one."
+    },
+    {
+      "at": "before = now;",
+      "note": "Move both variables one stair further, the older one first."
+    }
+  ],
+  "mistakes": [
+    "Plain recursion. climb(n - 1) and climb(n - 2) compute the same stairs again and again, so the time grows exponentially.",
+    "Overwriting now before its old value was saved.",
+    "Forgetting the limit of int. From n = 46 on the result no longer fits, so a larger n needs long."
+  ],
+  "say": "The last step takes one stair or two, so the ways to n are the ways to n - 1 plus the ways to n - 2. I go up from the smallest case and keep only the last two numbers. That is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

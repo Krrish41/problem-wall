@@ -1,0 +1,46 @@
+{
+  "title": "Monotonic stack",
+  "minutes": 11,
+  "spot": [
+    "For every element you need the next or the last one that is larger, or smaller.",
+    "You are asked how long something lasts: days until it gets warmer, days in a row with a lower price.",
+    "Comparing every pair would be O(n²), and most of those comparisons are repeated."
+  ],
+  "idea": [
+    "Keep on a stack only the elements that can still matter. Their values then always go in one direction, for example falling from bottom to top.",
+    "A new element pops everything that it beats. For each popped one the new element is the answer: it is the first that is larger.",
+    "Then the new element goes on the stack itself and waits for its own answer.",
+    "There is a while loop inside the for loop, but every element is pushed once and popped at most once. So all together it is O(n)."
+  ],
+  "mistakes": [
+    "Storing values when you need distances. Store positions, because the value can be looked up.",
+    "Choosing between < and <= by chance. Ask what should happen with two equal values, and test exactly that.",
+    "Forgetting those that are still on the stack at the end. They never found an answer.",
+    "Calling it O(n²) because of the two loops. Count the pushes and pops instead."
+  ],
+  "example": {
+    "title": "Worked example: for how many days has the price not been higher?",
+    "ask": "The prices are 6, 3, 4, 2, 4 and 7. For each day count the days in a row, up to and including that day, with a price no higher than on that day.",
+    "steps": [
+      "The count ends at the last earlier day with a higher price. So for every day we look for that day.",
+      "Keep the earlier days with their prices falling on a stack. A day that is not higher than today can be dropped: today hides it from all later days.",
+      "Day 2 has price 4. It drops the 3, and the 6 stays. The distance to the 6 is 2, so the count is 2.",
+      "Day 4 has price 4 as well. It drops the 2 and the equal 4, and the distance to the 6 is 4.",
+      "Day 5 has price 7. It drops everything, so the count reaches back to the start and is 6."
+    ]
+  },
+  "say": "I keep a stack of positions whose values are decreasing. When a new value is larger than the one on top, I pop, and for the popped element the new one is the next greater. Each index is pushed once and popped at most once, so the whole thing is O(n) time and O(n) memory.",
+  "animation": {
+    "type": "span",
+    "input": {
+      "values": [
+        6,
+        3,
+        4,
+        2,
+        4,
+        7
+      ]
+    }
+  }
+}

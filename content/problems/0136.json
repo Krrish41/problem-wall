@@ -1,0 +1,34 @@
+{
+  "ask": "Every number in the array comes twice, only one comes once. Find it in O(n) with O(1) memory.",
+  "spot": [
+    "Pairs and one single number, and no extra memory: xor."
+  ],
+  "hints": [
+    "With a set it is easy. But which operation makes two equal numbers disappear?",
+    "x ^ x = 0. And because the order doesn't matter, the two don't have to stand side by side.",
+    "Start with 0 and xor all numbers into it. What is left is the answer."
+  ],
+  "why": [
+    "You may put the numbers in any order in your mind. Then every pair stands together and gives 0.",
+    "0 ^ x = x. So the single number stays as it is.",
+    "It works for negative numbers as well, because each bit is treated on its own."
+  ],
+  "lines": [
+    {
+      "at": "int all = 0;",
+      "note": "0 changes nothing in an xor. That is why it is the right start."
+    },
+    {
+      "at": "for (int x : nums) all ^= x;",
+      "note": "Pairs turn the same bits over twice, and then they are as before."
+    }
+  ],
+  "mistakes": [
+    "Using a set or a map. It is correct, but needs O(n) memory.",
+    "Sorting first. That is O(n log n).",
+    "Using it if the others come three times. Three equal numbers don't cancel. That is problem 137."
+  ],
+  "say": "Xor of two equal numbers is zero, zero is neutral, and the order doesn't matter. So if I xor all numbers, every pair cancels and only the single number remains. That is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Knapsack",
+  "minutes": 11,
+  "spot": [
+    "You choose from a list of things, and their sum has to reach or must not pass a limit.",
+    "The question is: is it possible, how many ways are there, or what is the best value?",
+    "The limit is small enough for an array, often up to 10,000. The number of choices, 2ⁿ, is far too large."
+  ],
+  "idea": [
+    "Keep one box for every sum from 0 to the limit. A box holds the answer for exactly this sum or this weight.",
+    "Take the things one after the other. For each sum there are two choices: leave the thing out, so the box stays, or take it, so look at the box for \"sum minus its weight\".",
+    "Each thing only once: go through the sums from large to small. The smaller boxes then still hold the values without this thing.",
+    "Each thing as often as you like: go from small to large. The smaller boxes may hold this thing already.",
+    "The question decides how you combine both choices: with \"or\", with plus, or with max."
+  ],
+  "mistakes": [
+    "Going in the wrong direction. From small to large, one thing is taken several times.",
+    "Starting with a wrong box 0. Taking nothing is possible (true), and there is one way to do it (1).",
+    "Calling O(n · limit) a fast solution in every case. It depends on the size of the limit, not only on the number of things."
+  ],
+  "example": {
+    "title": "Worked example: the best bag of 7 kg",
+    "ask": "A tent weighs 3 kg and has the value 4. A stove weighs 4 kg and has the value 5. A camera weighs 2 kg and has the value 3. Which value fits into a bag for 7 kg?",
+    "steps": [
+      "Box w holds the best value for a bag of w kg. At first all eight boxes are 0.",
+      "The tent: each box from 7 down to 3 gets the value 4.",
+      "The stove: box 7 looks at box 3, which holds 4, and 4 + 5 = 9. Boxes 6, 5 and 4 get 5.",
+      "The camera: box 7 could be box 5 + 3 = 8, but 9 is better. Box 6 gets 5 + 3 = 8 and box 5 gets 4 + 3 = 7.",
+      "Box 7 holds 9: the tent and the stove."
+    ]
+  },
+  "say": "This is a knapsack. I keep an array over all sums up to the limit. For every item I update the sums, and each sum either skips the item or takes it and looks at sum minus weight. If an item can be used only once, I loop from high to low, so that I read values from before this item. That is O(n · limit) time and O(limit) memory."
+}

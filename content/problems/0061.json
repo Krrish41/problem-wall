@@ -1,0 +1,42 @@
+{
+  "ask": "Move the last node of a linked list to the front, k times over, and return the new head.",
+  "spot": [
+    "A list is turned by a number of steps that can be far larger than its length. Close it to a ring and cut it once."
+  ],
+  "hints": [
+    "What does the list look like after exactly as many rotations as it has nodes? What does that say about a very large k?",
+    "Only k modulo the length matters. Join the tail to the head so that the list is a ring, then cut the ring in the right place.",
+    "Return null for an empty list. Walk to the tail and count n nodes. Set tail.next to head. Starting at head, take n - k % n - 1 steps: that node is the new tail. Its next is the new head. Set its next to null."
+  ],
+  "why": [
+    "k can be far larger than the list, so rotating one step at a time is too slow. Rotating n times changes nothing, which leaves k % n.",
+    "The last k % n nodes move to the front, so the new tail is node number n - k % n, counted from 1.",
+    "When k % n is 0 the walk ends on the old tail, and cutting there gives the list back unchanged. No special case is needed."
+  ],
+  "lines": [
+    {
+      "at": "if (head == null) return null;",
+      "note": "An empty list has length 0, and k % 0 would fail."
+    },
+    {
+      "at": "tail.next = head;              // the list is now a ring",
+      "note": "From here on only the place of the cut matters."
+    },
+    {
+      "at": "for (int i = 1; i < n - k % n; i++) cut = cut.next;",
+      "note": "We start on node 1, so n - k % n - 1 steps lead to the new tail."
+    },
+    {
+      "at": "cut.next = null;               // open the ring again",
+      "note": "After the new head was saved in the line before."
+    }
+  ],
+  "mistakes": [
+    "Turning the list k times. k can be two billion while the list has five nodes.",
+    "Dividing by zero in k % n with an empty list.",
+    "Stopping one node too early or too late. Try it with three nodes and k = 1: the cut comes after node 2."
+  ],
+  "say": "Turning the list as many times as it has nodes changes nothing, so only k modulo n matters. I walk to the tail and count, connect the tail to the head, and go n - k % n nodes from the start. That node is the new tail, the next one is the new head. It takes O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

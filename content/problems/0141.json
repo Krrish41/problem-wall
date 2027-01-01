@@ -1,0 +1,34 @@
+{
+  "ask": "Say whether following next from the head ever brings you back to a node you have already been on.",
+  "spot": [
+    "The question is whether you come back to a place, and you may not remember all places. Two pointers with different speeds meet if there is a loop."
+  ],
+  "hints": [
+    "If the list loops, you never reach null. How could you notice that you are going round?",
+    "A set of visited nodes works. For no extra memory, send a faster pointer after a slower one: inside a loop it catches up.",
+    "slow and fast start on the head. While fast and fast.next exist, move slow by one and fast by two, then return true if they are the same node. After the loop return false."
+  ],
+  "why": [
+    "Without a cycle fast reaches null, and the answer is false.",
+    "With a cycle both end up inside it. Each step fast gains one node on slow, so the gap shrinks to zero.",
+    "Move first and compare afterwards: at the start both stand on the head. Compare the nodes with ==, not their values, because values may repeat."
+  ],
+  "lines": [
+    {
+      "at": "while (fast != null && fast.next != null) {",
+      "note": "If fast can reach an end, there is no cycle."
+    },
+    {
+      "at": "if (slow == fast) return true;",
+      "note": "After the move, not before it: at the start both stand on the head. == compares the nodes, not their values."
+    }
+  ],
+  "mistakes": [
+    "Comparing slow.val with fast.val. Two different nodes can hold the same number.",
+    "Comparing before the first step. Every list would then seem to have a cycle.",
+    "Worrying that fast jumps over slow. Inside the loop the gap shrinks by exactly one per step, so it reaches 0."
+  ],
+  "say": "I use two pointers, one moving by one node and one by two. If the list ends, the fast pointer gets to null and there is no cycle. If there is a cycle, both end up in it, and the gap between them shrinks by one in each step, so they meet. That takes O(n) time and O(1) memory. A hash set of seen nodes would also work, but needs O(n) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

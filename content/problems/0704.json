@@ -1,0 +1,42 @@
+{
+  "ask": "Find the index of a target in a sorted array of different numbers, or return -1 when it is not there.",
+  "spot": [
+    "The array is sorted and you look for one value. Every comparison can rule out half of it."
+  ],
+  "hints": [
+    "The array is sorted. What does one look at the middle tell you about a whole half of the numbers?",
+    "Compare the middle with the target and throw away the half that can't hold it.",
+    "lo = 0, hi = length - 1. While lo <= hi: mid = lo + (hi - lo) / 2. If nums[mid] is the target, return mid. If it is smaller, lo = mid + 1, else hi = mid - 1. After the loop return -1."
+  ],
+  "why": [
+    "The target, if it exists, is always between lo and hi. Every step keeps that true and halves the range.",
+    "Write mid as lo + (hi - lo) / 2, because lo + hi can overflow an int.",
+    "The loop needs <=, so that a range of one element is still looked at."
+  ],
+  "lines": [
+    {
+      "at": "int lo = 0, hi = nums.length - 1;",
+      "note": "Both ends belong to the range."
+    },
+    {
+      "at": "while (lo <= hi) {",
+      "note": "With lo == hi one number is still unchecked."
+    },
+    {
+      "at": "int mid = lo + (hi - lo) / 2;",
+      "note": "The same as (lo + hi) / 2, but without overflow."
+    },
+    {
+      "at": "if (nums[mid] < target) lo = mid + 1;",
+      "note": "mid itself was checked, so it leaves the range as well."
+    }
+  ],
+  "mistakes": [
+    "Writing lo < hi here. A target in the last remaining place is then missed.",
+    "Setting lo = mid. With two numbers left the loop may never end.",
+    "Mixing this style with hi = nums.length. That one belongs to while (lo < hi)."
+  ],
+  "say": "The array is sorted, so I compare the target with the middle element and drop the half that can't contain it. The invariant is that the target, if present, lies between lo and hi. The range halves each time, so it takes O(log n) steps and O(1) memory.",
+  "time": "O(log n)",
+  "space": "O(1)"
+}

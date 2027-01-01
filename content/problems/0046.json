@@ -1,0 +1,37 @@
+{
+  "ask": "List every order in which the different numbers of an array can be arranged.",
+  "spot": [
+    "List all orders of some things. Backtracking, and at every place any element that isn't used yet may come."
+  ],
+  "hints": [
+    "How many choices are there for the first place, and then for the second?",
+    "Build the order place by place. At each place try every number that is not used yet.",
+    "walk(): if the list has n numbers, record a copy. Else for each i not used: mark it, add nums[i], walk(), remove it, unmark."
+  ],
+  "why": [
+    "Order matters here, so every loop starts at 0, and a table of used numbers replaces the start index of subsets.",
+    "There are n factorial answers, each copied in O(n)."
+  ],
+  "lines": [
+    {
+      "at": "if (order.size() == nums.length) {",
+      "note": "All places are filled. Record a copy."
+    },
+    {
+      "at": "if (used[i]) continue;",
+      "note": "Each number may stand in an order only once."
+    },
+    {
+      "at": "used[i] = false;",
+      "note": "Undo both: the list and the mark. Otherwise the number is missing in the next orders."
+    }
+  ],
+  "mistakes": [
+    "Starting the loop at a later index, as for subsets. Here 5, 2 and 2, 5 are two answers.",
+    "Taking back only the number and not its mark.",
+    "Searching the list with contains() in every step. It is right, but costs O(n) each time."
+  ],
+  "say": "I fill the places from left to right. At each place I try every number that isn't used yet, go deeper, and then take it back. When all places are filled, I record a copy. There are n factorial orders, and copying one takes n steps, so it is O(n times n factorial).",
+  "time": "O(n · n!)",
+  "space": "O(n) besides the answer"
+}

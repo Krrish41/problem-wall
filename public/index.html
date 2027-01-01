@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Problem Wall</title>
+  <meta name="description" content="Five LeetCode problems a day for 30 days, with a lesson, a timer and hints. A ring closes when you have solved them.">
+  <meta name="theme-color" content="#151515">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Problem Wall">
+  <meta property="og:description" content="Five LeetCode problems a day for 30 days, with a lesson, a timer and hints. A ring closes when you have solved them.">
+  <meta property="og:url" content="https://problem-wall.vercel.app/">
+  <meta property="og:image" content="https://problem-wall.vercel.app/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/"><svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true" fill="none" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path stroke="#2cb862" d="M21 7c-7 0-8 4-8 11 0 9-1 14-7 14 6 0 7 5 7 14 0 7 1 11 8 11"/><path stroke="#ff5147" d="M43 7c7 0 8 4 8 11 0 9 1 14 7 14-6 0-7 5-7 14 0 7-1 11-8 11"/><circle cx="32" cy="32" r="8.5" fill="#ffae1f"/></svg>Problem Wall</a>
+    <nav>
+      <a href="#/" data-page="today">Today</a>
+      <a href="#/calendar" data-page="calendar">Calendar</a>
+      <a href="#/problems" data-page="problems">Problems</a>
+      <a href="#/progress" data-page="progress">Progress</a>
+    </nav>
+  </header>
+  <main id="page"></main>
+  <p id="trouble" role="alert" hidden></p>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

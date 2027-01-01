@@ -1,0 +1,38 @@
+{
+  "ask": "Go through a grid of numbers from the upper left to the lower right corner, only right and down. Find the smallest possible sum of the numbers on the way.",
+  "spot": [
+    "A grid, two directions, and the cheapest way. Each cell needs only the cell above and the one on the left."
+  ],
+  "hints": [
+    "You stand at a cell. Over which cells can you have come?",
+    "From above or from the left. Take the cheaper one and add the number of this cell.",
+    "Keep one row: best[c] is the cheapest sum down to column c. For each row: best[0] += row[0]. For every other c: best[c] = min(best[c], best[c - 1]) + row[c]. Return the last box."
+  ],
+  "why": [
+    "best[c] still holds the value from the row above when we read it, and best[c - 1] is already the new value on the left.",
+    "A cheapest way consists of cheapest parts. If a part could be cheaper, the whole would be cheaper too.",
+    "Going always to the cheaper neighbour is not enough, because an expensive field can come later."
+  ],
+  "lines": [
+    {
+      "at": "Arrays.fill(best, Integer.MAX_VALUE);",
+      "note": "Above the first row there is nothing. With this value the left side wins there."
+    },
+    {
+      "at": "best[0] += row[0];",
+      "note": "The first column is reached only from above."
+    },
+    {
+      "at": "best[c] = Math.min(best[c], best[c - 1]) + row[c];",
+      "note": "Above or left. The sum can't overflow, because best[c - 1] is always a real value."
+    }
+  ],
+  "mistakes": [
+    "Walking greedily to the smaller neighbour.",
+    "Using Dijkstra. It is correct, but slower and longer than needed if only right and down are allowed.",
+    "Writing best[0] = 0 at the start of each row. The sums from above would be lost."
+  ],
+  "say": "The cheapest sum to a cell is its own value plus the smaller one of the cell above and the cell on the left. I fill this row by row and keep only one row, because the old value in the array is the one from above. That is O(R · C) time and O(C) memory.",
+  "time": "O(R · C)",
+  "space": "O(C), one row"
+}

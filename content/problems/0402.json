@@ -1,0 +1,38 @@
+{
+  "ask": "Remove k digits from a number written as a string so that what is left is as small as possible.",
+  "spot": [
+    "Something has to become as small as possible, and digits on the left count most. A larger digit before a smaller one should go: a monotonic stack."
+  ],
+  "hints": [
+    "Which digit hurts most: one that is large, or one that is larger than the digit after it?",
+    "Keep the digits on a stack. While the top is larger than the new digit and you may still remove one, pop it.",
+    "For each digit: while k > 0 and top > digit: pop, k--. Push the digit. At the end drop k digits from the end, strip leading zeros, and return \"0\" if nothing is left."
+  ],
+  "why": [
+    "A digit further left counts more. Removing a larger digit that stands before a smaller one makes that place smaller.",
+    "If the digits only rise, nothing was popped, and the largest ones are at the end.",
+    "A StringBuilder serves as the stack, so the answer is already in it."
+  ],
+  "lines": [
+    {
+      "at": "while (k > 0 && stack.length() > 0 && stack.charAt(stack.length() - 1) > d) {",
+      "note": "While and not if: one small digit can push out several larger ones."
+    },
+    {
+      "at": "stack.setLength(stack.length() - k);",
+      "note": "If k is left, the digits rise, and the largest stand at the end."
+    },
+    {
+      "at": "while (start < stack.length() && stack.charAt(start) == '0') start++;",
+      "note": "Leading zeros are dropped only now, not while the stack grows."
+    }
+  ],
+  "mistakes": [
+    "Removing the k largest digits. The place counts more than the size.",
+    "Forgetting the digits that still have to go when the number only rises.",
+    "Returning an empty text. If nothing is left, the answer is \"0\"."
+  ],
+  "say": "Digits on the left count most. So whenever a digit is smaller than the one before it, removing the larger one makes the number smaller. I keep a stack of digits and pop larger ones while I may still remove some. If removals are left, I cut them off the end, and then I drop leading zeros. Each digit is pushed and popped at most once: O(n).",
+  "time": "O(n)",
+  "space": "O(n)"
+}

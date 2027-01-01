@@ -1,0 +1,32 @@
+{
+  "title": "Union-find",
+  "minutes": 10,
+  "spot": [
+    "Things get connected one after the other, and in between you are asked whether two of them belong together.",
+    "You want to know how many groups there are, or which connection is one too many.",
+    "Only \"connected or not\" matters. The way between two spots isn't asked for."
+  ],
+  "idea": [
+    "Every group has one leader. Each spot knows a parent, and if you follow the parents you end at the leader. A leader is its own parent.",
+    "find(x) goes up to the leader. Two spots are in the same group exactly if they have the same leader.",
+    "join(a, b) finds both leaders and puts one below the other. If they are the same already, nothing was joined, and this is often the answer itself.",
+    "Two small tricks keep the ways short: put the smaller group below the larger one, and let each spot on the way skip its parent. Then a call costs almost nothing."
+  ],
+  "mistakes": [
+    "Writing parent[a] = b. You have to join the leaders, not the spots themselves.",
+    "Comparing parent[a] with parent[b]. Two spots of one group can have different parents.",
+    "Using it when connections are also removed. It can only join."
+  ],
+  "example": {
+    "title": "Worked example: when is everyone connected?",
+    "ask": "6 computers, numbered from 0, get cables one after the other: 0-3, 1-4, 3-4, 0-1, 2-5, 4-2. After which cable can everyone reach everyone?",
+    "steps": [
+      "At the start there are 6 groups with one computer each. Every cable that joins two groups makes one group less.",
+      "0-3, 1-4 and 3-4 join groups each time. 3 groups are left: 0, 1, 3, 4 together, 2 alone and 5 alone.",
+      "0-1: both have the same leader already. This cable changes nothing.",
+      "2-5 joins two single ones: 2 groups.",
+      "4-2 joins the last two groups. So after the sixth cable everyone is connected."
+    ]
+  },
+  "say": "I keep a parent for each node, and the root of each tree stands for its group. Find follows the parents to the root and shortens the path, union links the smaller tree below the larger one. With both tricks each operation is almost constant on average. I use it when edges arrive one by one and I need to know groups, not paths."
+}

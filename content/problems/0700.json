@@ -1,0 +1,29 @@
+{
+  "ask": "Find the node with a given value in a binary search tree and return it with its subtree, or null if the value isn't there.",
+  "spot": [
+    "It is a search tree. One comparison drops a whole side, as in a binary search."
+  ],
+  "hints": [
+    "You compare the value with the root. What do you know if it is smaller?",
+    "It can only be on the left side. So go left and compare again.",
+    "While the node isn't null and has another value: go left if the wanted value is smaller, otherwise go right. Return the node."
+  ],
+  "why": [
+    "All values on the right are larger than the root. So a smaller value can't be there.",
+    "The loop ends at the right node or at null, and both are the right answer.",
+    "There is only one way down and no way back. So no recursion and no stack is needed."
+  ],
+  "lines": [
+    {
+      "at": "while (root != null && root.val != val) {",
+      "note": "Two reasons to stop, and the node is the right return value in both cases."
+    }
+  ],
+  "mistakes": [
+    "Searching both sides, as in a tree without order. That takes O(n).",
+    "Reading root.val before the check for null."
+  ],
+  "say": "I walk down from the root: smaller means left, larger means right, until I find the value or reach null. That is O(h) time, O(log n) in a balanced tree, and O(1) memory because I use a loop.",
+  "time": "O(h), the height of the tree",
+  "space": "O(1)"
+}

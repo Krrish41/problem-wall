@@ -1,0 +1,37 @@
+{
+  "ask": "Find the first and the last index of a target in a sorted array, or -1 and -1 when it is not there.",
+  "spot": [
+    "The same value may stand there many times, and you need its edges. Two searches for a lower bound find them."
+  ],
+  "hints": [
+    "A plain binary search finds some copy of the target. What would make sure it is the first one?",
+    "Search for two borders: the first index with a value of at least target, and the first with at least target + 1.",
+    "Write first(x): the lower bound of x. Let a = first(target). If a is the length or nums[a] is not the target, return -1, -1. Otherwise return a and first(target + 1) - 1."
+  ],
+  "why": [
+    "All copies of the target stand together. They begin at the lower bound of target and end just before the lower bound of target + 1.",
+    "Walking outwards from one found copy would be O(n) when the whole array is that number."
+  ],
+  "lines": [
+    {
+      "at": "if (start == nums.length || nums[start] != target) {",
+      "note": "The search always returns a place. Here we check whether the target really stands there."
+    },
+    {
+      "at": "return new int[] {start, first(nums, target + 1) - 1};",
+      "note": "The place where target + 1 would begin is just behind the last target."
+    },
+    {
+      "at": "if (a[mid] < x) lo = mid + 1;",
+      "note": "On equal numbers the search goes on to the left, so it finds the first one."
+    }
+  ],
+  "mistakes": [
+    "Finding any copy and walking outwards. If all numbers are equal, this is O(n).",
+    "Reading nums[start] without checking that start isn't the length.",
+    "Forgetting that target + 1 overflows for Integer.MAX_VALUE. Ask for the limits, or write a second search with <=."
+  ],
+  "say": "I write one helper that finds the first position with a value of at least x. The first index is the helper's result for the target. If the target isn't there, I return -1, -1. The last index is the helper's result for target + 1, minus one. Two binary searches are still O(log n).",
+  "time": "O(log n)",
+  "space": "O(1)"
+}

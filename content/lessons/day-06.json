@@ -1,0 +1,42 @@
+{
+  "title": "Binary search on the answer",
+  "minutes": 11,
+  "spot": [
+    "The question asks for the smallest or the largest value that still works: a speed, a capacity, a length.",
+    "Checking one given value is easy, but you don't know which value to check.",
+    "If a value works, every larger one works too (or every smaller one)."
+  ],
+  "idea": [
+    "Don't compute the answer. Guess it, check the guess, and halve the range of guesses.",
+    "Find the lowest and the highest value that could be right, and write a function that says whether a value works.",
+    "Because the answers of that function look like no, no, yes, yes, binary search finds the border."
+  ],
+  "mistakes": [
+    "A range that misses the answer. Think about the smallest and the largest value that make sense.",
+    "A check that is not monotonic. Say why a larger value can only help before you search.",
+    "Overflow inside the check. A sum of many large numbers needs a long.",
+    "Looking for the largest value that works with lo = mid and the middle rounded down: the loop never ends. Round the middle up."
+  ],
+  "example": {
+    "title": "Worked example: cutting ribbons",
+    "ask": "Ribbons of length 9, 7 and 5 are to be cut into at least 5 pieces of one length. How long can a piece be?",
+    "steps": [
+      "A longer piece gives fewer pieces, so the answers look like yes, yes, yes, no, no. We want the last yes.",
+      "The length lies between 1 and 9.",
+      "Length 5 gives 1 + 1 + 1 = 3 pieces: too long. Length 2 gives 4 + 3 + 2 = 9 and length 3 gives 3 + 2 + 1 = 6: both work.",
+      "Length 4 gives 2 + 1 + 1 = 4: too long. So the answer is 3."
+    ]
+  },
+  "say": "I binary search over the answer. For a given value I can check in O(n) whether it works, and once a value works all larger ones do too. So the total is O(n log range), with O(1) extra memory.",
+  "animation": {
+    "type": "answer-search",
+    "input": {
+      "piles": [
+        5,
+        8,
+        3
+      ],
+      "hours": 6
+    }
+  }
+}

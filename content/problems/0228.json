@@ -1,0 +1,37 @@
+{
+  "ask": "Turn a sorted array of different numbers into a list of its unbroken runs, written like \"3->6\" or \"8\".",
+  "spot": [
+    "The array is sorted and you need its stretches of neighbours. One pass that remembers where a stretch began is enough."
+  ],
+  "hints": [
+    "When does a run end? Which two numbers do you compare to see it?",
+    "Remember where the run started. It ends when the next number isn't exactly one larger, or when there is no next number.",
+    "Start a run at nums[i]. While nums[i + 1] exists and equals nums[i] + 1, move i on. Write one number if start and end are equal, otherwise start->end. Then start the next run at i + 1."
+  ],
+  "why": [
+    "The numbers are sorted and different, so inside a run each one is exactly one larger than the one before.",
+    "The inner loop moves the same i as the outer one. Every number is visited once, so the two loops together are O(n)."
+  ],
+  "lines": [
+    {
+      "at": "int start = nums[i];",
+      "note": "Every turn of the outer loop begins a new run."
+    },
+    {
+      "at": "while (i + 1 < nums.length && nums[i + 1] == nums[i] + 1) i++;",
+      "note": "The length is checked first. Otherwise the last number would read past the end."
+    },
+    {
+      "at": "out.add(start == nums[i] ? \"\" + start : start + \"->\" + nums[i]);",
+      "note": "A run of one number is written without an arrow."
+    }
+  ],
+  "mistakes": [
+    "Reading nums[i + 1] without checking that it exists.",
+    "Writing runs inside the loop and forgetting the last one. Here every run is written at the same place.",
+    "Calling it O(n²) because there are two loops. They share one index."
+  ],
+  "say": "I remember where a run starts and go on while the next number is exactly one larger. When it isn't, I write the run down and start a new one. Both loops move the same index, so it takes O(n) time and no extra memory besides the answer.",
+  "time": "O(n)",
+  "space": "O(1) besides the answer"
+}

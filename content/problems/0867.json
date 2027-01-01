@@ -1,0 +1,32 @@
+{
+  "ask": "Turn the rows of a grid into columns: the first row becomes the first column, and so on.",
+  "spot": [
+    "Only the two indexes change their places. Take care if the grid isn't square."
+  ],
+  "hints": [
+    "A grid has 2 rows and 3 columns. What size does the result have?",
+    "3 rows and 2 columns. And where does the number at row 0, column 2 go?",
+    "To row 2, column 0. So make a new grid of size columns × rows and write turned[c][r] = matrix[r][c] for every cell."
+  ],
+  "why": [
+    "Row r becomes column r. So r is now the second index.",
+    "If the grid isn't square, the result has another shape. So it can't be done in the same array."
+  ],
+  "lines": [
+    {
+      "at": "int[][] turned = new int[columns][rows];",
+      "note": "The sizes are swapped, too."
+    },
+    {
+      "at": "for (int c = 0; c < columns; c++) turned[c][r] = matrix[r][c];",
+      "note": "The loops run over the old grid."
+    }
+  ],
+  "mistakes": [
+    "Making the result as large as the input. With 2 by 3 this throws an error.",
+    "Mixing it up with turning by 90 degrees. For that, each row has to be mirrored as well. That is problem 48."
+  ],
+  "say": "The element at row r, column c moves to row c, column r. I create a new matrix with swapped dimensions and copy every element. That is O(R · C) time and memory. Only a square matrix could be transposed in place, by swapping the pairs above and below the diagonal.",
+  "time": "O(R · C)",
+  "space": "O(R · C) for the answer"
+}

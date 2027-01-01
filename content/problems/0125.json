@@ -1,0 +1,34 @@
+{
+  "ask": "Say whether a text reads the same forwards and backwards, if only letters and digits count and upper and lower case are the same.",
+  "spot": [
+    "First and last, second and second to last: pairs that are compared from the outside to the inside call for two pointers."
+  ],
+  "hints": [
+    "Which two signs have to be the same first, and which two after them?",
+    "One pointer from the left and one from the right. Signs that don't count are skipped.",
+    "While left < right: if the left sign is no letter and no digit, left++. Otherwise, if the right one is none, right--. Otherwise compare both in lower case: if they differ return false, else move both."
+  ],
+  "why": [
+    "Each step moves at least one pointer, so the loop ends after at most n steps.",
+    "Only signs that count are ever compared, and always the matching ones from both ends.",
+    "A cleaned copy of the text that is compared with its reverse also works, but needs O(n) memory."
+  ],
+  "lines": [
+    {
+      "at": "if (!Character.isLetterOrDigit(a)) left++;",
+      "note": "One step for each turn of the loop. The condition left < right is then checked again."
+    },
+    {
+      "at": "else if (a != b) return false;",
+      "note": "Both signs count here, and both are in lower case."
+    }
+  ],
+  "mistakes": [
+    "Skipping with inner while loops and no check of left < right. A text like \"?!\" then runs past its end.",
+    "Forgetting digits. \"0P\" is not a palindrome.",
+    "Comparing without lower case."
+  ],
+  "say": "I use two pointers, one from each end. I skip everything that is no letter or digit, compare the two signs in lower case, and move inwards. If a pair differs, the answer is false. That is O(n) time and O(1) memory, because I don't build a cleaned copy.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

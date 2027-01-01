@@ -1,0 +1,38 @@
+{
+  "ask": "Find the longest piece of a text that reads the same forwards and backwards.",
+  "spot": [
+    "A palindrome is mirrored at its middle. So start in the middle and grow outwards."
+  ],
+  "hints": [
+    "Testing all pieces takes O(n³). Where does a palindrome begin to grow?",
+    "In its middle. That is one letter, as in \"level\", or the gap between two letters, as in \"noon\".",
+    "For each i let it grow from (i, i) and from (i, i + 1), as long as both letters are equal and inside the text. Keep the longest."
+  ],
+  "why": [
+    "Every palindrome has exactly one middle. There are 2n - 1 of them, so none is missed.",
+    "If the two letters outside differ, no larger palindrome has this middle. So we can stop.",
+    "When the loop stops, i and j are one step too far on both sides. So the length is j - i - 1."
+  ],
+  "lines": [
+    {
+      "at": "int size = Math.max(grow(s, i, i), grow(s, i, i + 1));",
+      "note": "Odd and even lengths."
+    },
+    {
+      "at": "start = i - (size - 1) / 2;",
+      "note": "Right for both cases. Try it: size 3 gives i - 1, size 4 gives i - 1 as well."
+    },
+    {
+      "at": "return j - i - 1;",
+      "note": "From i + 1 to j - 1, both included."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the even lengths.",
+    "Being off by one when you compute the start. Test it with a text of one and of two letters.",
+    "Looking for the longest common stretch of the text and its reverse. With \"abcxycba\" that gives \"abc\", which is no palindrome."
+  ],
+  "say": "I expand around every center. There are 2n minus 1 centers, one for each character and one for each gap. From each I go outwards as long as both sides match, and keep the longest result. That is O(n²) time and O(1) memory. There is an O(n) solution, Manacher's algorithm, but this one is what I would write first.",
+  "time": "O(n²)",
+  "space": "O(1)"
+}

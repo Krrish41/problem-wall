@@ -1,0 +1,38 @@
+{
+  "ask": "Rearrange a linked list so that it goes first, last, second, second to last, and so on. Move nodes, not values.",
+  "spot": [
+    "Pairs from both ends of a list. So it takes the middle, the second half turned round, and both halves woven together."
+  ],
+  "hints": [
+    "You need the last nodes first. How do you get at them without extra memory?",
+    "Turn the second half round. Then both halves can be read from the front, one node from each in turn.",
+    "Find the middle with slow and fast. Cut behind slow and turn the second half round. Then, while the second half has nodes: save both next nodes, hang the back node behind the front node, and the saved front node behind that."
+  ],
+  "why": [
+    "With slow at the end of the first half, the first half has as many nodes as the second, or one more.",
+    "So the second half is never longer, and the loop may stop when it is empty.",
+    "Each of the three steps walks over the list once at most."
+  ],
+  "lines": [
+    {
+      "at": "slow.next = null;                   // cut the list in two",
+      "note": "Without the cut the list would end in a loop."
+    },
+    {
+      "at": "ListNode a = front.next, b = back.next;",
+      "note": "Save both before the arrows change."
+    },
+    {
+      "at": "back.next = a;",
+      "note": "For an even number of nodes a is null in the last turn. That ends the list."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the cut in the middle.",
+    "Putting all nodes into an ArrayList. It is correct and easier, but needs O(n) memory. Say so if you choose it.",
+    "Losing a node in the weaving because only one next was saved."
+  ],
+  "say": "Three steps: I find the middle with a slow and a fast pointer, cut and reverse the second half, and then merge the two halves alternately. Each step is linear and only changes links, so it is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

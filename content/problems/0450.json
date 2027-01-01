@@ -1,0 +1,42 @@
+{
+  "ask": "Delete a value from a binary search tree, so that it stays a search tree. Return the root.",
+  "spot": [
+    "One way down to the node, as in every search. What is left is a question of cases: how many children does it have?"
+  ],
+  "hints": [
+    "What is easy to delete: a leaf, a node with one child, or a node with two?",
+    "With no child or one, the other side moves up. With two children you need a value that may stand in this place.",
+    "Search the node with recursion, and hang the result of each call back on the parent. If one side is empty, return the other. Otherwise take the smallest value of the right side, write it into the node, and delete this value on the right side."
+  ],
+  "why": [
+    "The smallest value on the right is larger than everything on the left, and smaller than all the rest on the right. So it fits exactly.",
+    "This smallest node has no left child. So the second deletion is an easy case.",
+    "Each call returns the new root of its subtree. So no parent pointer is needed, and the root can be deleted as well."
+  ],
+  "lines": [
+    {
+      "at": "root.left = deleteNode(root.left, key);",
+      "note": "The result is hung back. In most calls it is the same node as before."
+    },
+    {
+      "at": "if (root.left == null) return root.right;",
+      "note": "This covers a leaf, too: then it returns null."
+    },
+    {
+      "at": "while (next.left != null) next = next.left;",
+      "note": "The smallest value on the right, so the next larger one after the deleted."
+    },
+    {
+      "at": "root.right = deleteNode(root.right, next.val);",
+      "note": "The value has moved up. Its old node has to go."
+    }
+  ],
+  "mistakes": [
+    "Forgetting to hang the result back. The tree then doesn't change.",
+    "Moving up the right child itself. Its left side would be lost.",
+    "Forgetting the value that isn't in the tree. Then nothing may change."
+  ],
+  "say": "I search the node by recursion and reattach the returned subtree. If one child is missing, I return the other one. With two children I copy the in-order successor, the smallest value on the right, into the node and delete it there. All steps go down one path, so it is O(h) time and O(h) stack.",
+  "time": "O(h), the height of the tree",
+  "space": "O(h) for the calls"
+}

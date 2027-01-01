@@ -1,0 +1,33 @@
+{
+  "title": "Dynamic programming on a grid",
+  "minutes": 10,
+  "spot": [
+    "You move over a grid and may go only in some directions, mostly right and down.",
+    "You are asked for the number of ways, the cheapest way, or the largest shape that fits.",
+    "The answer for a cell follows from two or three neighbours that are finished already."
+  ],
+  "idea": [
+    "Say in one sentence what a cell of the table means. For example: the number of ways that end here.",
+    "Ask where you can come from. With right and down these are the cell above and the cell on the left. Combine them with plus, min or max.",
+    "Think about the first row and the first column. They have only one neighbour, or none.",
+    "Fill the table row by row. Then both neighbours are always ready.",
+    "Often one row is enough. Before a box is overwritten it still holds the value from above, and the box on its left is already new."
+  ],
+  "mistakes": [
+    "Trying all ways with recursion. Their number grows exponentially, although there are only rows times columns different cells.",
+    "Forgetting the borders. An extra row and column with neutral values saves the special cases.",
+    "Using one row when the cell diagonally above is needed, and then reading a value that was overwritten."
+  ],
+  "example": {
+    "title": "Worked example: how many ways around the hole?",
+    "ask": "Go from the upper left to the lower right corner of a grid with 3 rows and 4 columns, only right and down. The cell in row 1, column 1 is a hole. Rows and columns are counted from 0. How many ways are there?",
+    "steps": [
+      "A cell holds the number of ways that lead to it. You come from above or from the left, so ways = above + left.",
+      "The first row has only one way each: 1 1 1 1.",
+      "Row 1: 1 from above, then the hole with 0. Then 1 + 0 = 1, and 1 + 1 = 2.",
+      "Row 2: 1, then 0 + 1 = 1, then 1 + 1 = 2, then 2 + 2 = 4.",
+      "So there are 4 ways, and we looked at each of the 12 cells only once."
+    ]
+  },
+  "say": "I define a table where each cell holds the answer for reaching that cell, and compute it from the cell above and the cell on the left. I fill it row by row, so the neighbours are ready. That is O(R · C) time. Since only the previous row is needed, one array is enough, so the memory goes down to O(C)."
+}

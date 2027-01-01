@@ -1,0 +1,37 @@
+{
+  "ask": "List every way to reach a target as a sum of the given numbers, using each as often as you like.",
+  "spot": [
+    "List all combinations that reach a sum. Backtracking with what is left over, and each number may be used again."
+  ],
+  "hints": [
+    "Order does not matter: 2 + 3 and 3 + 2 are one answer. How can the walk avoid building both?",
+    "Choose numbers in the order of the array only. After choosing one you may choose it again.",
+    "walk(from, left): if left is 0, record a copy. For i from from: if c[i] <= left, add it, walk(i, left - c[i]), remove it."
+  ],
+  "why": [
+    "Passing i, not i + 1, allows the same number again. Never going back to earlier ones keeps every combination single.",
+    "Skipping numbers larger than what is left prunes the branches that would go below zero. All numbers are positive, so this is safe."
+  ],
+  "lines": [
+    {
+      "at": "if (left == 0) {",
+      "note": "The target is reached exactly. Record a copy."
+    },
+    {
+      "at": "if (c[i] > left) continue;",
+      "note": "This number is too large for the rest. All numbers are positive, so it can never fit later."
+    },
+    {
+      "at": "walk(i, left - c[i], c, picked, out);",
+      "note": "i and not i + 1: the same number may be taken again. Earlier ones may not."
+    }
+  ],
+  "mistakes": [
+    "Starting every loop at 0. Then 3, 4 and 4, 3 are both listed.",
+    "Passing i + 1. Each number could then be used only once, which is another problem.",
+    "Going below zero and checking afterwards. Check before you go deeper."
+  ],
+  "say": "I use backtracking with the amount that is left. In each call I may take the current number again or any later one, but never an earlier one, so every combination appears once. Numbers larger than the rest are skipped. When the rest is zero, I record a copy. The time is exponential in the worst case, and the depth is at most the target divided by the smallest number.",
+  "time": "exponential in target / smallest number",
+  "space": "O(target / smallest number) besides the answer"
+}

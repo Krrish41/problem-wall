@@ -1,0 +1,33 @@
+{
+  "ask": "Take the two heaviest stones and smash them together: equal ones are gone, otherwise the difference is left as a new stone. Repeat. How heavy is the last stone, or 0 if none is left?",
+  "spot": [
+    "Again and again you need the largest values, and new ones come in between. That is a heap."
+  ],
+  "hints": [
+    "Sorting once isn't enough. Why not?",
+    "Because new stones come in. A heap always has the largest one on top, also after a new one was added.",
+    "Put all stones into a max-heap. While it holds more than one: take out two. If they differ, put the difference back. At the end return the last stone, or 0."
+  ],
+  "why": [
+    "The first one taken out is at least as heavy as the second. So the difference is never negative.",
+    "Each round makes at least one stone less. So there are at most n - 1 rounds.",
+    "Java's PriorityQueue has the smallest element on top. Collections.reverseOrder() turns that round."
+  ],
+  "lines": [
+    {
+      "at": "if (first > second) heap.add(first - second);",
+      "note": "Equal stones leave nothing behind."
+    },
+    {
+      "at": "return heap.isEmpty() ? 0 : heap.remove();",
+      "note": "All can be gone."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the order. By default the lightest stone is on top.",
+    "Sorting again in each round. That is O(n² log n)."
+  ],
+  "say": "I keep the stones in a max-heap. In each round I take out the two heaviest and push back the difference, if there is one. There are at most n minus one rounds with O(log n) each, so it is O(n log n) time and O(n) memory.",
+  "time": "O(n log n)",
+  "space": "O(n)"
+}

@@ -1,0 +1,37 @@
+{
+  "ask": "Recolour a pixel and every pixel of the same colour connected to it.",
+  "spot": [
+    "A change spreads from one cell to its neighbours of the same kind. That is a search through a grid, depth first or breadth first."
+  ],
+  "hints": [
+    "Which pixels have to change? Only those you can reach through neighbours of the starting colour.",
+    "Search from the start, depth first, and paint each pixel as you arrive.",
+    "If the start already has the new colour, return. Else fill(r, c): if outside or not the old colour, stop. Paint it, then call fill on the four neighbours."
+  ],
+  "why": [
+    "Painting doubles as the mark for visited: a painted pixel no longer has the old colour.",
+    "That mark fails when the new colour equals the old one, and the recursion would never end. Hence the first check."
+  ],
+  "lines": [
+    {
+      "at": "if (image[sr][sc] != color) fill(image, sr, sc, image[sr][sc], color);",
+      "note": "If the new colour is the old one, there is nothing to do, and without this test the recursion would never end."
+    },
+    {
+      "at": "if (r < 0 || r >= g.length || c < 0 || c >= g[0].length) return;",
+      "note": "The border is checked before the cell is read."
+    },
+    {
+      "at": "g[r][c] = color;",
+      "note": "Paint before going on. The paint is also the mark for \"visited\"."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the case that the colours are equal. The fill then runs in circles until the stack overflows.",
+    "Including diagonal neighbours. Only up, down, left and right count.",
+    "Remembering the start colour only as a position. After the first step that cell is painted over, so keep the colour itself."
+  ],
+  "say": "I remember the old colour of the start and run a depth first search over the four neighbours. A cell with the old colour is painted and its neighbours are visited. The paint marks it as visited. I return at once if the new colour equals the old one. Each cell is painted once, so it is O(rows times columns).",
+  "time": "O(rows × cols)",
+  "space": "O(rows × cols) for the recursion"
+}

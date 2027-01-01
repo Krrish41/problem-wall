@@ -1,0 +1,38 @@
+{
+  "ask": "Count the stretches of an array whose sum can be divided by k without a remainder. Numbers can be negative.",
+  "spot": [
+    "Sums of stretches mean running sums. A question about divisibility means that only the remainders matter."
+  ],
+  "hints": [
+    "The sum of a stretch is the difference of two running sums. When can a difference be divided by k?",
+    "When both running sums leave the same remainder. So count how often each remainder was seen.",
+    "seen is an array with k counts, and seen[0] = 1 for the empty beginning. For each number update the remainder and make sure that it isn't negative. Add seen[rest] to the answer, then raise seen[rest]."
+  ],
+  "why": [
+    "Each pair of running sums with the same remainder is exactly one stretch. Every new one pairs up with all earlier ones.",
+    "In Java -3 % 5 is -3. But -3 and 2 are the same remainder for 5. Adding k once makes it positive.",
+    "There are only k remainders. So an array is enough in place of a map."
+  ],
+  "lines": [
+    {
+      "at": "seen[0] = 1;                        // the empty beginning",
+      "note": "For the stretches that start at the first number."
+    },
+    {
+      "at": "rest = ((rest + x) % k + k) % k;",
+      "note": "The + k is for negative numbers, the last % k for all others."
+    },
+    {
+      "at": "count += seen[rest];",
+      "note": "First count the partners, then add yourself."
+    }
+  ],
+  "mistakes": [
+    "Leaving negative remainders as they are. That is an index below 0, or a pair that isn't found.",
+    "Forgetting seen[0] = 1.",
+    "Using a sliding window. With negative numbers it doesn't know which side to move."
+  ],
+  "say": "A subarray sum is divisible by k exactly if the prefix sums at both ends have the same remainder. I go through the array once, keep the current remainder normalised to zero up to k minus one, and count how often each remainder has occurred. Each position adds the number of earlier equal ones. O(n + k) time and O(k) memory.",
+  "time": "O(n + k)",
+  "space": "O(k)"
+}

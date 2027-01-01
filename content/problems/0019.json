@@ -1,0 +1,41 @@
+{
+  "ask": "Remove the n-th node counted from the end of a linked list, in one pass.",
+  "spot": [
+    "A place is counted from the end of a list, and you want one pass. Two pointers with a fixed distance find it."
+  ],
+  "hints": [
+    "You don't know the length. Could two pointers that stay a fixed distance apart tell you where the end is?",
+    "Send one pointer n nodes ahead. When it reaches the end, the other one is just before the node to remove.",
+    "Put a dummy node before head and start both there. Move fast n + 1 steps. Move both until fast is null. Set slow.next = slow.next.next. Return dummy.next."
+  ],
+  "why": [
+    "The gap between the two stays n + 1, so when fast is past the last node, slow stands right before the node to remove.",
+    "The dummy node makes removing the head the same as removing any other node."
+  ],
+  "lines": [
+    {
+      "at": "ListNode dummy = new ListNode(0, head);",
+      "note": "If the head itself has to go, there is still a node before it."
+    },
+    {
+      "at": "for (int i = 0; i <= n; i++) fast = fast.next;",
+      "note": "n + 1 steps, so that slow stops one node before the one to remove."
+    },
+    {
+      "at": "slow.next = slow.next.next;",
+      "note": "Nothing points to the removed node any more."
+    },
+    {
+      "at": "return dummy.next;",
+      "note": "Not head, because head may be the node that was removed."
+    }
+  ],
+  "mistakes": [
+    "Letting fast lead by only n. slow then stands on the node itself, and you can't remove it from there.",
+    "Returning head. If the first node was removed, this is wrong.",
+    "Counting the list first. That is right, but it needs two passes, and the question asks for one."
+  ],
+  "say": "I put a dummy node before the head and start two pointers there. The fast one goes n + 1 nodes ahead, then both move together. When the fast one is past the end, the slow one stands right before the node to remove, and I skip that node. It is one pass, O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

@@ -1,0 +1,1824 @@
+{
+ "1": {
+  "title": "Two Sum",
+  "level": "Easy",
+  "slug": "two-sum",
+  "tags": [
+   "array",
+   "hash-table"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "3": {
+  "title": "Longest Substring Without Repeating Characters",
+  "level": "Medium",
+  "slug": "longest-substring-without-repeating-characters",
+  "tags": [
+   "hash-table",
+   "string",
+   "sliding-window"
+  ],
+  "topic": "sliding-window"
+ },
+ "5": {
+  "title": "Longest Palindromic Substring",
+  "level": "Medium",
+  "slug": "longest-palindromic-substring",
+  "tags": [
+   "two-pointers",
+   "string",
+   "dynamic-programming",
+   "manacher"
+  ],
+  "topic": "two-pointers"
+ },
+ "7": {
+  "title": "Reverse Integer",
+  "level": "Medium",
+  "slug": "reverse-integer",
+  "tags": [
+   "math"
+  ],
+  "topic": "maths-strings"
+ },
+ "9": {
+  "title": "Palindrome Number",
+  "level": "Easy",
+  "slug": "palindrome-number",
+  "tags": [
+   "math"
+  ],
+  "topic": "maths-strings"
+ },
+ "11": {
+  "title": "Container With Most Water",
+  "level": "Medium",
+  "slug": "container-with-most-water",
+  "tags": [
+   "array",
+   "two-pointers",
+   "greedy"
+  ],
+  "topic": "two-pointers"
+ },
+ "14": {
+  "title": "Longest Common Prefix",
+  "level": "Easy",
+  "slug": "longest-common-prefix",
+  "tags": [
+   "array",
+   "string",
+   "trie"
+  ],
+  "topic": "tries"
+ },
+ "15": {
+  "title": "3Sum",
+  "level": "Medium",
+  "slug": "3sum",
+  "tags": [
+   "array",
+   "two-pointers",
+   "sorting"
+  ],
+  "topic": "two-pointers"
+ },
+ "17": {
+  "title": "Letter Combinations of a Phone Number",
+  "level": "Medium",
+  "slug": "letter-combinations-of-a-phone-number",
+  "tags": [
+   "hash-table",
+   "string",
+   "backtracking"
+  ],
+  "topic": "backtracking"
+ },
+ "19": {
+  "title": "Remove Nth Node From End of List",
+  "level": "Medium",
+  "slug": "remove-nth-node-from-end-of-list",
+  "tags": [
+   "linked-list",
+   "two-pointers"
+  ],
+  "topic": "linked-list"
+ },
+ "20": {
+  "title": "Valid Parentheses",
+  "level": "Easy",
+  "slug": "valid-parentheses",
+  "tags": [
+   "string",
+   "stack",
+   "bracket-sequences"
+  ],
+  "topic": "stack"
+ },
+ "21": {
+  "title": "Merge Two Sorted Lists",
+  "level": "Easy",
+  "slug": "merge-two-sorted-lists",
+  "tags": [
+   "linked-list",
+   "recursion"
+  ],
+  "topic": "linked-list"
+ },
+ "22": {
+  "title": "Generate Parentheses",
+  "level": "Medium",
+  "slug": "generate-parentheses",
+  "tags": [
+   "string",
+   "dynamic-programming",
+   "backtracking",
+   "bracket-sequences"
+  ],
+  "topic": "backtracking"
+ },
+ "23": {
+  "title": "Merge k Sorted Lists",
+  "level": "Hard",
+  "slug": "merge-k-sorted-lists",
+  "tags": [
+   "linked-list",
+   "divide-and-conquer",
+   "heap-priority-queue",
+   "merge-sort",
+   "tournament-sort"
+  ],
+  "topic": "heap"
+ },
+ "25": {
+  "title": "Reverse Nodes in k-Group",
+  "level": "Hard",
+  "slug": "reverse-nodes-in-k-group",
+  "tags": [
+   "linked-list",
+   "recursion"
+  ],
+  "topic": "linked-list"
+ },
+ "32": {
+  "title": "Longest Valid Parentheses",
+  "level": "Hard",
+  "slug": "longest-valid-parentheses",
+  "tags": [
+   "string",
+   "dynamic-programming",
+   "stack",
+   "bracket-sequences"
+  ],
+  "topic": "stack"
+ },
+ "33": {
+  "title": "Search in Rotated Sorted Array",
+  "level": "Medium",
+  "slug": "search-in-rotated-sorted-array",
+  "tags": [
+   "array",
+   "binary-search"
+  ],
+  "topic": "binary-search"
+ },
+ "34": {
+  "title": "Find First and Last Position of Element in Sorted Array",
+  "level": "Medium",
+  "slug": "find-first-and-last-position-of-element-in-sorted-array",
+  "tags": [
+   "array",
+   "binary-search"
+  ],
+  "topic": "binary-search"
+ },
+ "35": {
+  "title": "Search Insert Position",
+  "level": "Easy",
+  "slug": "search-insert-position",
+  "tags": [
+   "array",
+   "binary-search"
+  ],
+  "topic": "binary-search"
+ },
+ "39": {
+  "title": "Combination Sum",
+  "level": "Medium",
+  "slug": "combination-sum",
+  "tags": [
+   "array",
+   "backtracking"
+  ],
+  "topic": "backtracking"
+ },
+ "42": {
+  "title": "Trapping Rain Water",
+  "level": "Hard",
+  "slug": "trapping-rain-water",
+  "tags": [
+   "array",
+   "two-pointers",
+   "dynamic-programming",
+   "stack",
+   "monotonic-stack"
+  ],
+  "topic": "two-pointers"
+ },
+ "46": {
+  "title": "Permutations",
+  "level": "Medium",
+  "slug": "permutations",
+  "tags": [
+   "array",
+   "backtracking"
+  ],
+  "topic": "backtracking"
+ },
+ "48": {
+  "title": "Rotate Image",
+  "level": "Medium",
+  "slug": "rotate-image",
+  "tags": [
+   "array",
+   "math",
+   "matrix"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "49": {
+  "title": "Group Anagrams",
+  "level": "Medium",
+  "slug": "group-anagrams",
+  "tags": [
+   "array",
+   "hash-table",
+   "string",
+   "sorting"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "53": {
+  "title": "Maximum Subarray",
+  "level": "Medium",
+  "slug": "maximum-subarray",
+  "tags": [
+   "array",
+   "divide-and-conquer",
+   "dynamic-programming"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "54": {
+  "title": "Spiral Matrix",
+  "level": "Medium",
+  "slug": "spiral-matrix",
+  "tags": [
+   "array",
+   "matrix",
+   "simulation"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "55": {
+  "title": "Jump Game",
+  "level": "Medium",
+  "slug": "jump-game",
+  "tags": [
+   "array",
+   "dynamic-programming",
+   "greedy"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "56": {
+  "title": "Merge Intervals",
+  "level": "Medium",
+  "slug": "merge-intervals",
+  "tags": [
+   "array",
+   "sorting",
+   "quicksort"
+  ],
+  "topic": "intervals"
+ },
+ "57": {
+  "title": "Insert Interval",
+  "level": "Medium",
+  "slug": "insert-interval",
+  "tags": [
+   "array"
+  ],
+  "topic": "intervals"
+ },
+ "61": {
+  "title": "Rotate List",
+  "level": "Medium",
+  "slug": "rotate-list",
+  "tags": [
+   "linked-list",
+   "two-pointers"
+  ],
+  "topic": "linked-list"
+ },
+ "64": {
+  "title": "Minimum Path Sum",
+  "level": "Medium",
+  "slug": "minimum-path-sum",
+  "tags": [
+   "array",
+   "dynamic-programming",
+   "matrix"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "69": {
+  "title": "Sqrt(x)",
+  "level": "Easy",
+  "slug": "sqrtx",
+  "tags": [
+   "math",
+   "binary-search",
+   "newtons-method"
+  ],
+  "topic": "binary-search"
+ },
+ "70": {
+  "title": "Climbing Stairs",
+  "level": "Easy",
+  "slug": "climbing-stairs",
+  "tags": [
+   "math",
+   "dynamic-programming",
+   "memoization"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "72": {
+  "title": "Edit Distance",
+  "level": "Medium",
+  "slug": "edit-distance",
+  "tags": [
+   "string",
+   "dynamic-programming"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "74": {
+  "title": "Search a 2D Matrix",
+  "level": "Medium",
+  "slug": "search-a-2d-matrix",
+  "tags": [
+   "array",
+   "binary-search",
+   "matrix"
+  ],
+  "topic": "binary-search"
+ },
+ "76": {
+  "title": "Minimum Window Substring",
+  "level": "Hard",
+  "slug": "minimum-window-substring",
+  "tags": [
+   "hash-table",
+   "string",
+   "sliding-window"
+  ],
+  "topic": "sliding-window"
+ },
+ "78": {
+  "title": "Subsets",
+  "level": "Medium",
+  "slug": "subsets",
+  "tags": [
+   "array",
+   "backtracking",
+   "bit-manipulation"
+  ],
+  "topic": "backtracking"
+ },
+ "79": {
+  "title": "Word Search",
+  "level": "Medium",
+  "slug": "word-search",
+  "tags": [
+   "array",
+   "string",
+   "backtracking",
+   "depth-first-search",
+   "matrix"
+  ],
+  "topic": "backtracking"
+ },
+ "80": {
+  "title": "Remove Duplicates from Sorted Array II",
+  "level": "Medium",
+  "slug": "remove-duplicates-from-sorted-array-ii",
+  "tags": [
+   "array",
+   "two-pointers"
+  ],
+  "topic": "two-pointers"
+ },
+ "83": {
+  "title": "Remove Duplicates from Sorted List",
+  "level": "Easy",
+  "slug": "remove-duplicates-from-sorted-list",
+  "tags": [
+   "linked-list"
+  ],
+  "topic": "linked-list"
+ },
+ "84": {
+  "title": "Largest Rectangle in Histogram",
+  "level": "Hard",
+  "slug": "largest-rectangle-in-histogram",
+  "tags": [
+   "array",
+   "stack",
+   "monotonic-stack",
+   "range-minimum-maximum-query"
+  ],
+  "topic": "stack"
+ },
+ "88": {
+  "title": "Merge Sorted Array",
+  "level": "Easy",
+  "slug": "merge-sorted-array",
+  "tags": [
+   "array",
+   "two-pointers",
+   "sorting"
+  ],
+  "topic": "two-pointers"
+ },
+ "90": {
+  "title": "Subsets II",
+  "level": "Medium",
+  "slug": "subsets-ii",
+  "tags": [
+   "array",
+   "backtracking",
+   "bit-manipulation"
+  ],
+  "topic": "backtracking"
+ },
+ "92": {
+  "title": "Reverse Linked List II",
+  "level": "Medium",
+  "slug": "reverse-linked-list-ii",
+  "tags": [
+   "linked-list"
+  ],
+  "topic": "linked-list"
+ },
+ "98": {
+  "title": "Validate Binary Search Tree",
+  "level": "Medium",
+  "slug": "validate-binary-search-tree",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "binary-search-tree",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "99": {
+  "title": "Recover Binary Search Tree",
+  "level": "Medium",
+  "slug": "recover-binary-search-tree",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "binary-search-tree",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "103": {
+  "title": "Binary Tree Zigzag Level Order Traversal",
+  "level": "Medium",
+  "slug": "binary-tree-zigzag-level-order-traversal",
+  "tags": [
+   "tree",
+   "breadth-first-search",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "104": {
+  "title": "Maximum Depth of Binary Tree",
+  "level": "Easy",
+  "slug": "maximum-depth-of-binary-tree",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "breadth-first-search",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "109": {
+  "title": "Convert Sorted List to Binary Search Tree",
+  "level": "Medium",
+  "slug": "convert-sorted-list-to-binary-search-tree",
+  "tags": [
+   "linked-list",
+   "divide-and-conquer",
+   "tree",
+   "binary-search-tree",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "111": {
+  "title": "Minimum Depth of Binary Tree",
+  "level": "Easy",
+  "slug": "minimum-depth-of-binary-tree",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "breadth-first-search",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "118": {
+  "title": "Pascal's Triangle",
+  "level": "Easy",
+  "slug": "pascals-triangle",
+  "tags": [
+   "array",
+   "dynamic-programming"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "121": {
+  "title": "Best Time to Buy and Sell Stock",
+  "level": "Easy",
+  "slug": "best-time-to-buy-and-sell-stock",
+  "tags": [
+   "array",
+   "dynamic-programming"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "124": {
+  "title": "Binary Tree Maximum Path Sum",
+  "level": "Hard",
+  "slug": "binary-tree-maximum-path-sum",
+  "tags": [
+   "dynamic-programming",
+   "tree",
+   "depth-first-search",
+   "binary-tree",
+   "dp-on-trees"
+  ],
+  "topic": "trees"
+ },
+ "125": {
+  "title": "Valid Palindrome",
+  "level": "Easy",
+  "slug": "valid-palindrome",
+  "tags": [
+   "two-pointers",
+   "string"
+  ],
+  "topic": "two-pointers"
+ },
+ "127": {
+  "title": "Word Ladder",
+  "level": "Hard",
+  "slug": "word-ladder",
+  "tags": [
+   "hash-table",
+   "string",
+   "breadth-first-search",
+   "bidirectional-search"
+  ],
+  "topic": "graphs"
+ },
+ "128": {
+  "title": "Longest Consecutive Sequence",
+  "level": "Medium",
+  "slug": "longest-consecutive-sequence",
+  "tags": [
+   "array",
+   "hash-table",
+   "union-find"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "129": {
+  "title": "Sum Root to Leaf Numbers",
+  "level": "Medium",
+  "slug": "sum-root-to-leaf-numbers",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "131": {
+  "title": "Palindrome Partitioning",
+  "level": "Medium",
+  "slug": "palindrome-partitioning",
+  "tags": [
+   "string",
+   "dynamic-programming",
+   "backtracking"
+  ],
+  "topic": "backtracking"
+ },
+ "133": {
+  "title": "Clone Graph",
+  "level": "Medium",
+  "slug": "clone-graph",
+  "tags": [
+   "hash-table",
+   "depth-first-search",
+   "breadth-first-search",
+   "graph"
+  ],
+  "topic": "graphs"
+ },
+ "134": {
+  "title": "Gas Station",
+  "level": "Medium",
+  "slug": "gas-station",
+  "tags": [
+   "array",
+   "greedy"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "136": {
+  "title": "Single Number",
+  "level": "Easy",
+  "slug": "single-number",
+  "tags": [
+   "array",
+   "bit-manipulation"
+  ],
+  "topic": "maths-strings"
+ },
+ "141": {
+  "title": "Linked List Cycle",
+  "level": "Easy",
+  "slug": "linked-list-cycle",
+  "tags": [
+   "hash-table",
+   "linked-list",
+   "two-pointers",
+   "floyds-cycle-finding-algorithm"
+  ],
+  "topic": "linked-list"
+ },
+ "143": {
+  "title": "Reorder List",
+  "level": "Medium",
+  "slug": "reorder-list",
+  "tags": [
+   "linked-list",
+   "two-pointers",
+   "stack",
+   "recursion"
+  ],
+  "topic": "linked-list"
+ },
+ "146": {
+  "title": "LRU Cache",
+  "level": "Medium",
+  "slug": "lru-cache",
+  "tags": [
+   "hash-table",
+   "linked-list",
+   "design",
+   "doubly-linked-list"
+  ],
+  "topic": "linked-list"
+ },
+ "150": {
+  "title": "Evaluate Reverse Polish Notation",
+  "level": "Medium",
+  "slug": "evaluate-reverse-polish-notation",
+  "tags": [
+   "array",
+   "math",
+   "stack"
+  ],
+  "topic": "stack"
+ },
+ "152": {
+  "title": "Maximum Product Subarray",
+  "level": "Medium",
+  "slug": "maximum-product-subarray",
+  "tags": [
+   "array",
+   "dynamic-programming"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "153": {
+  "title": "Find Minimum in Rotated Sorted Array",
+  "level": "Medium",
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "tags": [
+   "array",
+   "binary-search"
+  ],
+  "topic": "binary-search"
+ },
+ "155": {
+  "title": "Min Stack",
+  "level": "Medium",
+  "slug": "min-stack",
+  "tags": [
+   "stack",
+   "design"
+  ],
+  "topic": "stack"
+ },
+ "162": {
+  "title": "Find Peak Element",
+  "level": "Medium",
+  "slug": "find-peak-element",
+  "tags": [
+   "array",
+   "binary-search"
+  ],
+  "topic": "binary-search"
+ },
+ "198": {
+  "title": "House Robber",
+  "level": "Medium",
+  "slug": "house-robber",
+  "tags": [
+   "array",
+   "dynamic-programming"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "199": {
+  "title": "Binary Tree Right Side View",
+  "level": "Medium",
+  "slug": "binary-tree-right-side-view",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "breadth-first-search",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "200": {
+  "title": "Number of Islands",
+  "level": "Medium",
+  "slug": "number-of-islands",
+  "tags": [
+   "array",
+   "depth-first-search",
+   "breadth-first-search",
+   "union-find",
+   "matrix"
+  ],
+  "topic": "graphs"
+ },
+ "201": {
+  "title": "Bitwise AND of Numbers Range",
+  "level": "Medium",
+  "slug": "bitwise-and-of-numbers-range",
+  "tags": [
+   "bit-manipulation"
+  ],
+  "topic": "maths-strings"
+ },
+ "206": {
+  "title": "Reverse Linked List",
+  "level": "Easy",
+  "slug": "reverse-linked-list",
+  "tags": [
+   "linked-list",
+   "recursion"
+  ],
+  "topic": "linked-list"
+ },
+ "207": {
+  "title": "Course Schedule",
+  "level": "Medium",
+  "slug": "course-schedule",
+  "tags": [
+   "depth-first-search",
+   "breadth-first-search",
+   "graph",
+   "topological-sort",
+   "directed-acyclic-graph"
+  ],
+  "topic": "graphs"
+ },
+ "208": {
+  "title": "Implement Trie (Prefix Tree)",
+  "level": "Medium",
+  "slug": "implement-trie-prefix-tree",
+  "tags": [
+   "hash-table",
+   "string",
+   "design",
+   "trie"
+  ],
+  "topic": "tries"
+ },
+ "209": {
+  "title": "Minimum Size Subarray Sum",
+  "level": "Medium",
+  "slug": "minimum-size-subarray-sum",
+  "tags": [
+   "array",
+   "binary-search",
+   "sliding-window",
+   "prefix-sum"
+  ],
+  "topic": "sliding-window"
+ },
+ "210": {
+  "title": "Course Schedule II",
+  "level": "Medium",
+  "slug": "course-schedule-ii",
+  "tags": [
+   "depth-first-search",
+   "breadth-first-search",
+   "graph",
+   "topological-sort"
+  ],
+  "topic": "graphs"
+ },
+ "211": {
+  "title": "Design Add and Search Words Data Structure",
+  "level": "Medium",
+  "slug": "design-add-and-search-words-data-structure",
+  "tags": [
+   "string",
+   "depth-first-search",
+   "design",
+   "trie"
+  ],
+  "topic": "tries"
+ },
+ "212": {
+  "title": "Word Search II",
+  "level": "Hard",
+  "slug": "word-search-ii",
+  "tags": [
+   "array",
+   "string",
+   "backtracking",
+   "trie",
+   "matrix"
+  ],
+  "topic": "tries"
+ },
+ "214": {
+  "title": "Shortest Palindrome",
+  "level": "Hard",
+  "slug": "shortest-palindrome",
+  "tags": [
+   "string",
+   "rolling-hash",
+   "string-matching",
+   "hash-function",
+   "manacher",
+   "z-algorithm",
+   "knuth-morris-pratt-algorithm"
+  ],
+  "topic": "maths-strings"
+ },
+ "215": {
+  "title": "Kth Largest Element in an Array",
+  "level": "Medium",
+  "slug": "kth-largest-element-in-an-array",
+  "tags": [
+   "array",
+   "divide-and-conquer",
+   "sorting",
+   "heap-priority-queue",
+   "quickselect"
+  ],
+  "topic": "heap"
+ },
+ "217": {
+  "title": "Contains Duplicate",
+  "level": "Easy",
+  "slug": "contains-duplicate",
+  "tags": [
+   "array",
+   "hash-table",
+   "sorting"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "221": {
+  "title": "Maximal Square",
+  "level": "Medium",
+  "slug": "maximal-square",
+  "tags": [
+   "array",
+   "dynamic-programming",
+   "matrix"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "224": {
+  "title": "Basic Calculator",
+  "level": "Hard",
+  "slug": "basic-calculator",
+  "tags": [
+   "math",
+   "string",
+   "stack",
+   "recursion"
+  ],
+  "topic": "stack"
+ },
+ "225": {
+  "title": "Implement Stack using Queues",
+  "level": "Easy",
+  "slug": "implement-stack-using-queues",
+  "tags": [
+   "stack",
+   "design",
+   "queue"
+  ],
+  "topic": "stack"
+ },
+ "227": {
+  "title": "Basic Calculator II",
+  "level": "Medium",
+  "slug": "basic-calculator-ii",
+  "tags": [
+   "math",
+   "string",
+   "stack"
+  ],
+  "topic": "stack"
+ },
+ "228": {
+  "title": "Summary Ranges",
+  "level": "Easy",
+  "slug": "summary-ranges",
+  "tags": [
+   "array"
+  ],
+  "topic": "intervals"
+ },
+ "230": {
+  "title": "Kth Smallest Element in a BST",
+  "level": "Medium",
+  "slug": "kth-smallest-element-in-a-bst",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "binary-search-tree",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "232": {
+  "title": "Implement Queue using Stacks",
+  "level": "Easy",
+  "slug": "implement-queue-using-stacks",
+  "tags": [
+   "stack",
+   "design",
+   "queue"
+  ],
+  "topic": "stack"
+ },
+ "234": {
+  "title": "Palindrome Linked List",
+  "level": "Easy",
+  "slug": "palindrome-linked-list",
+  "tags": [
+   "linked-list",
+   "two-pointers",
+   "stack",
+   "recursion"
+  ],
+  "topic": "linked-list"
+ },
+ "236": {
+  "title": "Lowest Common Ancestor of a Binary Tree",
+  "level": "Medium",
+  "slug": "lowest-common-ancestor-of-a-binary-tree",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "binary-tree",
+   "binary-lifting",
+   "lowest-common-ancestor"
+  ],
+  "topic": "trees"
+ },
+ "238": {
+  "title": "Product of Array Except Self",
+  "level": "Medium",
+  "slug": "product-of-array-except-self",
+  "tags": [
+   "array",
+   "prefix-sum"
+  ],
+  "topic": "prefix-sum"
+ },
+ "240": {
+  "title": "Search a 2D Matrix II",
+  "level": "Medium",
+  "slug": "search-a-2d-matrix-ii",
+  "tags": [
+   "array",
+   "binary-search",
+   "divide-and-conquer",
+   "matrix"
+  ],
+  "topic": "binary-search"
+ },
+ "242": {
+  "title": "Valid Anagram",
+  "level": "Easy",
+  "slug": "valid-anagram",
+  "tags": [
+   "hash-table",
+   "string",
+   "sorting"
+  ],
+  "topic": "maths-strings"
+ },
+ "257": {
+  "title": "Binary Tree Paths",
+  "level": "Easy",
+  "slug": "binary-tree-paths",
+  "tags": [
+   "string",
+   "backtracking",
+   "tree",
+   "depth-first-search",
+   "binary-tree"
+  ],
+  "topic": "backtracking"
+ },
+ "260": {
+  "title": "Single Number III",
+  "level": "Medium",
+  "slug": "single-number-iii",
+  "tags": [
+   "array",
+   "bit-manipulation"
+  ],
+  "topic": "maths-strings"
+ },
+ "287": {
+  "title": "Find the Duplicate Number",
+  "level": "Medium",
+  "slug": "find-the-duplicate-number",
+  "tags": [
+   "array",
+   "two-pointers",
+   "binary-search",
+   "bit-manipulation",
+   "pigeonhole-principle",
+   "floyds-cycle-finding-algorithm"
+  ],
+  "topic": "two-pointers"
+ },
+ "295": {
+  "title": "Find Median from Data Stream",
+  "level": "Hard",
+  "slug": "find-median-from-data-stream",
+  "tags": [
+   "two-pointers",
+   "design",
+   "sorting",
+   "heap-priority-queue",
+   "data-stream"
+  ],
+  "topic": "heap"
+ },
+ "300": {
+  "title": "Longest Increasing Subsequence",
+  "level": "Medium",
+  "slug": "longest-increasing-subsequence",
+  "tags": [
+   "array",
+   "binary-search",
+   "dynamic-programming",
+   "longest-increasing-subsequence"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "322": {
+  "title": "Coin Change",
+  "level": "Medium",
+  "slug": "coin-change",
+  "tags": [
+   "array",
+   "dynamic-programming",
+   "breadth-first-search",
+   "knapsack-problem",
+   "complete-knapsack"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "347": {
+  "title": "Top K Frequent Elements",
+  "level": "Medium",
+  "slug": "top-k-frequent-elements",
+  "tags": [
+   "array",
+   "hash-table",
+   "divide-and-conquer",
+   "sorting",
+   "heap-priority-queue",
+   "bucket-sort",
+   "counting",
+   "quickselect"
+  ],
+  "topic": "heap"
+ },
+ "380": {
+  "title": "Insert Delete GetRandom O(1)",
+  "level": "Medium",
+  "slug": "insert-delete-getrandom-o1",
+  "tags": [
+   "array",
+   "hash-table",
+   "math",
+   "design",
+   "randomized"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "383": {
+  "title": "Ransom Note",
+  "level": "Easy",
+  "slug": "ransom-note",
+  "tags": [
+   "hash-table",
+   "string",
+   "counting"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "392": {
+  "title": "Is Subsequence",
+  "level": "Easy",
+  "slug": "is-subsequence",
+  "tags": [
+   "two-pointers",
+   "string",
+   "dynamic-programming"
+  ],
+  "topic": "two-pointers"
+ },
+ "402": {
+  "title": "Remove K Digits",
+  "level": "Medium",
+  "slug": "remove-k-digits",
+  "tags": [
+   "string",
+   "stack",
+   "greedy",
+   "monotonic-stack"
+  ],
+  "topic": "stack"
+ },
+ "416": {
+  "title": "Partition Equal Subset Sum",
+  "level": "Medium",
+  "slug": "partition-equal-subset-sum",
+  "tags": [
+   "array",
+   "dynamic-programming",
+   "knapsack-problem",
+   "0-1-knapsack"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "424": {
+  "title": "Longest Repeating Character Replacement",
+  "level": "Medium",
+  "slug": "longest-repeating-character-replacement",
+  "tags": [
+   "hash-table",
+   "string",
+   "sliding-window"
+  ],
+  "topic": "sliding-window"
+ },
+ "435": {
+  "title": "Non-overlapping Intervals",
+  "level": "Medium",
+  "slug": "non-overlapping-intervals",
+  "tags": [
+   "array",
+   "dynamic-programming",
+   "greedy",
+   "sorting"
+  ],
+  "topic": "intervals"
+ },
+ "438": {
+  "title": "Find All Anagrams in a String",
+  "level": "Medium",
+  "slug": "find-all-anagrams-in-a-string",
+  "tags": [
+   "hash-table",
+   "string",
+   "sliding-window"
+  ],
+  "topic": "sliding-window"
+ },
+ "450": {
+  "title": "Delete Node in a BST",
+  "level": "Medium",
+  "slug": "delete-node-in-a-bst",
+  "tags": [
+   "tree",
+   "binary-search-tree",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "452": {
+  "title": "Minimum Number of Arrows to Burst Balloons",
+  "level": "Medium",
+  "slug": "minimum-number-of-arrows-to-burst-balloons",
+  "tags": [
+   "array",
+   "greedy",
+   "sorting"
+  ],
+  "topic": "intervals"
+ },
+ "496": {
+  "title": "Next Greater Element I",
+  "level": "Easy",
+  "slug": "next-greater-element-i",
+  "tags": [
+   "array",
+   "hash-table",
+   "stack",
+   "monotonic-stack"
+  ],
+  "topic": "stack"
+ },
+ "503": {
+  "title": "Next Greater Element II",
+  "level": "Medium",
+  "slug": "next-greater-element-ii",
+  "tags": [
+   "array",
+   "stack",
+   "monotonic-stack"
+  ],
+  "topic": "stack"
+ },
+ "509": {
+  "title": "Fibonacci Number",
+  "level": "Easy",
+  "slug": "fibonacci-number",
+  "tags": [
+   "math",
+   "dynamic-programming",
+   "recursion",
+   "memoization"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "513": {
+  "title": "Find Bottom Left Tree Value",
+  "level": "Medium",
+  "slug": "find-bottom-left-tree-value",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "breadth-first-search",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "518": {
+  "title": "Coin Change II",
+  "level": "Medium",
+  "slug": "coin-change-ii",
+  "tags": [
+   "array",
+   "dynamic-programming",
+   "knapsack-problem",
+   "complete-knapsack"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "525": {
+  "title": "Contiguous Array",
+  "level": "Medium",
+  "slug": "contiguous-array",
+  "tags": [
+   "array",
+   "hash-table",
+   "prefix-sum"
+  ],
+  "topic": "prefix-sum"
+ },
+ "543": {
+  "title": "Diameter of Binary Tree",
+  "level": "Easy",
+  "slug": "diameter-of-binary-tree",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "binary-tree",
+   "dp-on-trees"
+  ],
+  "topic": "trees"
+ },
+ "547": {
+  "title": "Number of Provinces",
+  "level": "Medium",
+  "slug": "number-of-provinces",
+  "tags": [
+   "depth-first-search",
+   "breadth-first-search",
+   "union-find",
+   "graph"
+  ],
+  "topic": "graphs"
+ },
+ "560": {
+  "title": "Subarray Sum Equals K",
+  "level": "Medium",
+  "slug": "subarray-sum-equals-k",
+  "tags": [
+   "array",
+   "hash-table",
+   "prefix-sum"
+  ],
+  "topic": "prefix-sum"
+ },
+ "567": {
+  "title": "Permutation in String",
+  "level": "Medium",
+  "slug": "permutation-in-string",
+  "tags": [
+   "hash-table",
+   "two-pointers",
+   "string",
+   "sliding-window"
+  ],
+  "topic": "sliding-window"
+ },
+ "637": {
+  "title": "Average of Levels in Binary Tree",
+  "level": "Easy",
+  "slug": "average-of-levels-in-binary-tree",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "breadth-first-search",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "643": {
+  "title": "Maximum Average Subarray I",
+  "level": "Easy",
+  "slug": "maximum-average-subarray-i",
+  "tags": [
+   "array",
+   "sliding-window"
+  ],
+  "topic": "sliding-window"
+ },
+ "662": {
+  "title": "Maximum Width of Binary Tree",
+  "level": "Medium",
+  "slug": "maximum-width-of-binary-tree",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "breadth-first-search",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "684": {
+  "title": "Redundant Connection",
+  "level": "Medium",
+  "slug": "redundant-connection",
+  "tags": [
+   "depth-first-search",
+   "breadth-first-search",
+   "union-find",
+   "graph"
+  ],
+  "topic": "graphs"
+ },
+ "700": {
+  "title": "Search in a Binary Search Tree",
+  "level": "Easy",
+  "slug": "search-in-a-binary-search-tree",
+  "tags": [
+   "tree",
+   "binary-search-tree",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "703": {
+  "title": "Kth Largest Element in a Stream",
+  "level": "Easy",
+  "slug": "kth-largest-element-in-a-stream",
+  "tags": [
+   "tree",
+   "design",
+   "binary-search-tree",
+   "heap-priority-queue",
+   "binary-tree",
+   "data-stream"
+  ],
+  "topic": "heap"
+ },
+ "704": {
+  "title": "Binary Search",
+  "level": "Easy",
+  "slug": "binary-search",
+  "tags": [
+   "array",
+   "binary-search"
+  ],
+  "topic": "binary-search"
+ },
+ "706": {
+  "title": "Design HashMap",
+  "level": "Easy",
+  "slug": "design-hashmap",
+  "tags": [
+   "array",
+   "hash-table",
+   "linked-list",
+   "design",
+   "hash-function"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "713": {
+  "title": "Subarray Product Less Than K",
+  "level": "Medium",
+  "slug": "subarray-product-less-than-k",
+  "tags": [
+   "array",
+   "binary-search",
+   "sliding-window",
+   "prefix-sum"
+  ],
+  "topic": "sliding-window"
+ },
+ "733": {
+  "title": "Flood Fill",
+  "level": "Easy",
+  "slug": "flood-fill",
+  "tags": [
+   "array",
+   "depth-first-search",
+   "breadth-first-search",
+   "matrix"
+  ],
+  "topic": "graphs"
+ },
+ "739": {
+  "title": "Daily Temperatures",
+  "level": "Medium",
+  "slug": "daily-temperatures",
+  "tags": [
+   "array",
+   "stack",
+   "monotonic-stack"
+  ],
+  "topic": "stack"
+ },
+ "743": {
+  "title": "Network Delay Time",
+  "level": "Medium",
+  "slug": "network-delay-time",
+  "tags": [
+   "depth-first-search",
+   "breadth-first-search",
+   "graph",
+   "heap-priority-queue",
+   "shortest-path",
+   "dijkstra"
+  ],
+  "topic": "graphs"
+ },
+ "746": {
+  "title": "Min Cost Climbing Stairs",
+  "level": "Easy",
+  "slug": "min-cost-climbing-stairs",
+  "tags": [
+   "array",
+   "dynamic-programming"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "763": {
+  "title": "Partition Labels",
+  "level": "Medium",
+  "slug": "partition-labels",
+  "tags": [
+   "hash-table",
+   "two-pointers",
+   "string",
+   "greedy"
+  ],
+  "topic": "two-pointers"
+ },
+ "867": {
+  "title": "Transpose Matrix",
+  "level": "Easy",
+  "slug": "transpose-matrix",
+  "tags": [
+   "array",
+   "matrix",
+   "simulation"
+  ],
+  "topic": "arrays-hashing"
+ },
+ "875": {
+  "title": "Koko Eating Bananas",
+  "level": "Medium",
+  "slug": "koko-eating-bananas",
+  "tags": [
+   "array",
+   "binary-search"
+  ],
+  "topic": "binary-search"
+ },
+ "876": {
+  "title": "Middle of the Linked List",
+  "level": "Easy",
+  "slug": "middle-of-the-linked-list",
+  "tags": [
+   "linked-list",
+   "two-pointers"
+  ],
+  "topic": "linked-list"
+ },
+ "940": {
+  "title": "Distinct Subsequences II",
+  "level": "Hard",
+  "slug": "distinct-subsequences-ii",
+  "tags": [
+   "string",
+   "dynamic-programming"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "946": {
+  "title": "Validate Stack Sequences",
+  "level": "Medium",
+  "slug": "validate-stack-sequences",
+  "tags": [
+   "array",
+   "stack",
+   "simulation"
+  ],
+  "topic": "stack"
+ },
+ "973": {
+  "title": "K Closest Points to Origin",
+  "level": "Medium",
+  "slug": "k-closest-points-to-origin",
+  "tags": [
+   "array",
+   "math",
+   "divide-and-conquer",
+   "geometry",
+   "sorting",
+   "heap-priority-queue",
+   "quickselect",
+   "k-d-tree"
+  ],
+  "topic": "heap"
+ },
+ "974": {
+  "title": "Subarray Sums Divisible by K",
+  "level": "Medium",
+  "slug": "subarray-sums-divisible-by-k",
+  "tags": [
+   "array",
+   "hash-table",
+   "prefix-sum"
+  ],
+  "topic": "prefix-sum"
+ },
+ "977": {
+  "title": "Squares of a Sorted Array",
+  "level": "Easy",
+  "slug": "squares-of-a-sorted-array",
+  "tags": [
+   "array",
+   "two-pointers",
+   "sorting"
+  ],
+  "topic": "two-pointers"
+ },
+ "987": {
+  "title": "Vertical Order Traversal of a Binary Tree",
+  "level": "Hard",
+  "slug": "vertical-order-traversal-of-a-binary-tree",
+  "tags": [
+   "hash-table",
+   "tree",
+   "depth-first-search",
+   "breadth-first-search",
+   "sorting",
+   "binary-tree"
+  ],
+  "topic": "trees"
+ },
+ "994": {
+  "title": "Rotting Oranges",
+  "level": "Medium",
+  "slug": "rotting-oranges",
+  "tags": [
+   "array",
+   "breadth-first-search",
+   "matrix"
+  ],
+  "topic": "graphs"
+ },
+ "997": {
+  "title": "Find the Town Judge",
+  "level": "Easy",
+  "slug": "find-the-town-judge",
+  "tags": [
+   "array",
+   "hash-table",
+   "graph"
+  ],
+  "topic": "graphs"
+ },
+ "1004": {
+  "title": "Max Consecutive Ones III",
+  "level": "Medium",
+  "slug": "max-consecutive-ones-iii",
+  "tags": [
+   "array",
+   "binary-search",
+   "sliding-window",
+   "prefix-sum"
+  ],
+  "topic": "sliding-window"
+ },
+ "1011": {
+  "title": "Capacity To Ship Packages Within D Days",
+  "level": "Medium",
+  "slug": "capacity-to-ship-packages-within-d-days",
+  "tags": [
+   "array",
+   "binary-search"
+  ],
+  "topic": "binary-search"
+ },
+ "1046": {
+  "title": "Last Stone Weight",
+  "level": "Easy",
+  "slug": "last-stone-weight",
+  "tags": [
+   "array",
+   "heap-priority-queue"
+  ],
+  "topic": "heap"
+ },
+ "1091": {
+  "title": "Shortest Path in Binary Matrix",
+  "level": "Medium",
+  "slug": "shortest-path-in-binary-matrix",
+  "tags": [
+   "array",
+   "breadth-first-search",
+   "matrix"
+  ],
+  "topic": "graphs"
+ },
+ "1143": {
+  "title": "Longest Common Subsequence",
+  "level": "Medium",
+  "slug": "longest-common-subsequence",
+  "tags": [
+   "string",
+   "dynamic-programming",
+   "longest-common-subsequence"
+  ],
+  "topic": "dynamic-programming"
+ },
+ "1249": {
+  "title": "Minimum Remove to Make Valid Parentheses",
+  "level": "Medium",
+  "slug": "minimum-remove-to-make-valid-parentheses",
+  "tags": [
+   "string",
+   "stack"
+  ],
+  "topic": "stack"
+ },
+ "1392": {
+  "title": "Longest Happy Prefix",
+  "level": "Hard",
+  "slug": "longest-happy-prefix",
+  "tags": [
+   "string",
+   "rolling-hash",
+   "string-matching",
+   "hash-function",
+   "z-algorithm",
+   "knuth-morris-pratt-algorithm"
+  ],
+  "topic": "maths-strings"
+ },
+ "1480": {
+  "title": "Running Sum of 1d Array",
+  "level": "Easy",
+  "slug": "running-sum-of-1d-array",
+  "tags": [
+   "array",
+   "prefix-sum"
+  ],
+  "topic": "prefix-sum"
+ },
+ "1631": {
+  "title": "Path With Minimum Effort",
+  "level": "Medium",
+  "slug": "path-with-minimum-effort",
+  "tags": [
+   "array",
+   "binary-search",
+   "depth-first-search",
+   "breadth-first-search",
+   "union-find",
+   "heap-priority-queue",
+   "matrix",
+   "dijkstra"
+  ],
+  "topic": "graphs"
+ },
+ "1838": {
+  "title": "Frequency of the Most Frequent Element",
+  "level": "Medium",
+  "slug": "frequency-of-the-most-frequent-element",
+  "tags": [
+   "array",
+   "binary-search",
+   "greedy",
+   "sliding-window",
+   "sorting",
+   "prefix-sum"
+  ],
+  "topic": "sliding-window"
+ },
+ "1927": {
+  "title": "Sum Game",
+  "level": "Medium",
+  "slug": "sum-game",
+  "tags": [
+   "math",
+   "string",
+   "greedy",
+   "game-theory"
+  ],
+  "topic": "maths-strings"
+ },
+ "1971": {
+  "title": "Find if Path Exists in Graph",
+  "level": "Easy",
+  "slug": "find-if-path-exists-in-graph",
+  "tags": [
+   "depth-first-search",
+   "breadth-first-search",
+   "union-find",
+   "graph"
+  ],
+  "topic": "graphs"
+ },
+ "2477": {
+  "title": "Minimum Fuel Cost to Report to the Capital",
+  "level": "Medium",
+  "slug": "minimum-fuel-cost-to-report-to-the-capital",
+  "tags": [
+   "tree",
+   "depth-first-search",
+   "breadth-first-search",
+   "graph"
+  ],
+  "topic": "graphs"
+ }
+}

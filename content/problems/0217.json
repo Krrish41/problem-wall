@@ -1,0 +1,29 @@
+{
+  "ask": "Say whether any number occurs at least twice in an array.",
+  "spot": [
+    "\"Have I seen this before?\" is the question that a hash set answers in one step."
+  ],
+  "hints": [
+    "You read the numbers one by one. What do you have to remember to notice a repeat?",
+    "All numbers you have read so far, and the order doesn't matter. That is a set.",
+    "For each number: try to add it to a HashSet. add returns false if the number is in there already. Then return true at once. After the loop return false."
+  ],
+  "why": [
+    "The second of two equal numbers always meets the first one in the set.",
+    "We stop at the first repeat, so often only a part of the array is read.",
+    "Without extra memory you can sort and compare neighbours. That takes O(n log n) time."
+  ],
+  "lines": [
+    {
+      "at": "if (!seen.add(x)) return true;",
+      "note": "add does two things at once: it stores x and tells whether x was new."
+    }
+  ],
+  "mistakes": [
+    "Searching in a list. Each search takes O(n), and the whole becomes O(n²).",
+    "Calling contains and then add. It works, but it looks up every number twice."
+  ],
+  "say": "I keep a hash set of the numbers I have seen. If a number can't be added because it is in the set, there is a repeat and I return true. That is O(n) time and O(n) memory. If memory matters more, I sort first and compare neighbours, in O(n log n).",
+  "time": "O(n) on average",
+  "space": "O(n)"
+}

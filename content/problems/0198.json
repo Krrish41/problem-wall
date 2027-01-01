@@ -1,0 +1,38 @@
+{
+  "ask": "From a row of amounts choose some with the largest sum, but never two that stand side by side.",
+  "spot": [
+    "For every element you decide whether to take it, and the decision limits only its neighbour. The best result so far is enough to decide."
+  ],
+  "hints": [
+    "Look at the last house only. Which two things can you do, and what does each one leave over?",
+    "Leave it: the best of everything before it counts. Take it: its amount plus the best up to the house before the last.",
+    "Keep two numbers: best up to the previous house, and best up to the one before that. For every house the new best is the larger of \"best\" and \"the one before + amount\". Then move both on."
+  ],
+  "why": [
+    "After the decision about house i only the best total up to i - 1 or i - 2 matters, not which houses were chosen.",
+    "Both choices are compared for every house, so no combination with a larger sum can be missed.",
+    "Taking every second house is not enough. In 2, 1, 1, 2 the best choice is the first and the last."
+  ],
+  "lines": [
+    {
+      "at": "int before = 0, best = 0;          // best up to the last two houses",
+      "note": "Nothing was taken yet, so both are 0."
+    },
+    {
+      "at": "int next = Math.max(best, before + money);",
+      "note": "Leave this house, or take it together with the best up to the one before the last."
+    },
+    {
+      "at": "before = best;",
+      "note": "The old best moves one house back."
+    }
+  ],
+  "mistakes": [
+    "Comparing only the sum of the even places with the sum of the odd places.",
+    "Always taking the largest amount first. It can block two neighbours that bring more together.",
+    "Needing special cases for one or two houses. Starting both numbers at 0 covers them."
+  ],
+  "say": "For each house I either skip it and keep the best so far, or take it and add it to the best from two houses back. So dp[i] is the maximum of dp[i - 1] and dp[i - 2] plus the amount. Only the last two values are needed, which gives O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

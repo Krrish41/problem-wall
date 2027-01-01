@@ -1,0 +1,39 @@
+{
+  "ask": "Build a height-balanced binary search tree out of a sorted linked list.",
+  "spot": [
+    "Sorted and balanced together mean: the middle element is the root. In a linked list fast and slow pointers find the middle."
+  ],
+  "hints": [
+    "Which element has to be the root, so that both sides have equally many nodes?",
+    "The middle one. What lies before it forms the left subtree, what lies after it the right one. Each half is the same task again.",
+    "build(from, end) works on the nodes before end. If from == end, return null. Let slow take one step and fast two, until fast reaches end. slow is the root, build(from, slow) is its left side and build(slow.next, end) its right side."
+  ],
+  "why": [
+    "All values before the middle are smaller and all after it are larger. That is exactly a search tree.",
+    "The two halves differ by at most one node, at every level. So the tree is balanced.",
+    "The end of a part is only a node where we stop. So the list doesn't have to be cut.",
+    "Each level of the tree walks over the list once, and there are O(log n) levels. That makes O(n log n)."
+  ],
+  "lines": [
+    {
+      "at": "if (from == end) return null;",
+      "note": "An empty part. This also holds for an empty list."
+    },
+    {
+      "at": "while (fast != end && fast.next != end) {",
+      "note": "The usual loop with end in the place of null."
+    },
+    {
+      "at": "root.left = build(from, slow);",
+      "note": "slow itself isn't included, because it is the root."
+    }
+  ],
+  "mistakes": [
+    "Searching the middle up to null instead of up to end. The left half would run on into the right half.",
+    "Inserting the values one after the other into a search tree. Sorted input makes one long chain.",
+    "Making both halves without the middle one removed. The recursion then never gets smaller."
+  ],
+  "say": "The middle of the sorted list is the root, and the two halves become the subtrees by recursion. I find the middle with a slow and a fast pointer and pass an end node, so I never cut the list. Every level scans the list once, so it is O(n log n) time and O(log n) stack. It can be O(n): count the nodes, then build the tree in order while one pointer moves through the list.",
+  "time": "O(n log n)",
+  "space": "O(log n) for the calls"
+}

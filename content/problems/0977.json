@@ -1,0 +1,32 @@
+{
+  "ask": "Return the squares of a sorted array, in sorted order.",
+  "spot": [
+    "The input is sorted, but the operation breaks the order in a known way: the largest results come from both ends."
+  ],
+  "hints": [
+    "Negative numbers spoil the order after squaring. Where are the largest squares before you square anything?",
+    "The largest square is at one of the two ends. Fill the answer from the back.",
+    "left = 0, right = last. For i from the last index down: compare |nums[left]| with |nums[right]|, write the square of the larger at i and move that pointer inwards."
+  ],
+  "why": [
+    "The absolute values fall from both ends towards the middle, so the largest one left is always at an end.",
+    "Squaring and sorting works too, but costs O(n log n) and ignores that the array is sorted."
+  ],
+  "lines": [
+    {
+      "at": "for (int i = nums.length - 1; i >= 0; i--) {",
+      "note": "The answer is filled from the back, because we always know the largest one left."
+    },
+    {
+      "at": "int x = Math.abs(nums[left]) > Math.abs(nums[right]) ? nums[left++] : nums[right--];",
+      "note": "Take the end that is further away from 0 and move that pointer inwards."
+    }
+  ],
+  "mistakes": [
+    "Filling from the front. The smallest square lies somewhere in the middle, and you would have to search for it.",
+    "Comparing the numbers themselves. -6 is smaller than 5, but its square is larger."
+  ],
+  "say": "The array is sorted, so the largest square is at one of the two ends. I put a pointer at each end, take the one with the larger absolute value, and fill the result from the back. That is O(n) time instead of O(n log n) for squaring and sorting.",
+  "time": "O(n)",
+  "space": "O(n) for the answer, nothing besides"
+}

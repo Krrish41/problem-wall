@@ -1,0 +1,38 @@
+{
+  "ask": "Build a cache for a fixed number of entries. get and put count as use. If it is full and a new key comes, throw out the entry that wasn't used for the longest time. Both methods in O(1).",
+  "spot": [
+    "Find by key and keep an order that changes all the time: a hash map plus a doubly linked list."
+  ],
+  "hints": [
+    "You need the entry for a key at once, and the one that is longest unused. Which structure can do which of the two?",
+    "The map finds a key. A list holds the order: the latest use in front, the oldest at the back. To move an entry in O(1) you need a link to both neighbours.",
+    "Map from key to node. get: take the node out of the list, put it in front, return its value. put: change the value or make a new node in front. If there are too many, remove the last node from the list and its key from the map."
+  ],
+  "why": [
+    "The map points straight to the node, so nothing is searched in the list.",
+    "A node with links to both neighbours can be taken out with two changes.",
+    "One helper node at the front and one at the back: so every real node has two neighbours, and there are no special cases."
+  ],
+  "lines": [
+    {
+      "at": "int key, value;",
+      "note": "The node holds the key too. When the last node is thrown out, you need it to clean up the map."
+    },
+    {
+      "at": "if (node == null) return -1;",
+      "note": "The key isn't there, so nothing was used."
+    },
+    {
+      "at": "map.remove(last.key);",
+      "note": "Both structures have to forget the entry."
+    }
+  ],
+  "mistakes": [
+    "Forgetting that get counts as use. Then the wrong entry is thrown out.",
+    "Removing the node from the list but not from the map.",
+    "Using only LinkedHashMap and not being able to explain it. In an interview you are asked to build what is inside."
+  ],
+  "say": "I combine a hash map from key to node with a doubly linked list in order of use. The most recent node is at the head, the least recent at the tail. Get moves the node to the head. Put updates or adds a node at the head, and if the capacity is exceeded, I remove the node at the tail and its key from the map. All of that is O(1), with O(capacity) memory.",
+  "time": "O(1) for get and put",
+  "space": "O(capacity)"
+}

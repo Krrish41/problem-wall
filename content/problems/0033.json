@@ -1,0 +1,38 @@
+{
+  "ask": "Find a target in a sorted array that was rotated at an unknown place, in O(log n).",
+  "spot": [
+    "The array is sorted except for one break. Binary search still works, because one half is always in order."
+  ],
+  "hints": [
+    "Cut the array in the middle. What can you say about at least one of the two halves?",
+    "One half is always in order. Check whether the target lies inside that half. If it does, keep it, otherwise keep the other one.",
+    "While lo <= hi: take mid and return it if it is the target. If nums[lo] <= nums[mid] the left half is in order: go left when nums[lo] <= target < nums[mid], else right. Otherwise the right half is in order: go right when nums[mid] < target <= nums[hi], else left."
+  ],
+  "why": [
+    "There is only one place where the order breaks, so it can spoil only one half.",
+    "For the half in order, two comparisons tell whether the target is inside. That is enough to drop a half.",
+    "The <= in nums[lo] <= nums[mid] matters: with two elements, lo and mid are the same."
+  ],
+  "lines": [
+    {
+      "at": "if (nums[lo] <= nums[mid]) {          // left half is in order",
+      "note": "The break can lie in one half only. <= matters when lo and mid are the same."
+    },
+    {
+      "at": "if (nums[lo] <= target && target < nums[mid]) hi = mid - 1;",
+      "note": "In a half that is in order, its two ends tell whether the target can be inside."
+    },
+    {
+      "at": "if (nums[mid] < target && target <= nums[hi]) lo = mid + 1;",
+      "note": "The same question for the right half."
+    }
+  ],
+  "mistakes": [
+    "Comparing the target only with nums[mid]. In the half with the break this says nothing.",
+    "Writing nums[lo] < nums[mid]. With two numbers left, lo and mid are the same.",
+    "Looking for the break first and then searching. It works, but needs two searches."
+  ],
+  "say": "When I cut a rotated sorted array in the middle, at least one half is in order. I check which one by comparing its ends. If the target lies within that half, I go there, otherwise into the other one. Each step drops half of the range, so it is O(log n) time and O(1) memory.",
+  "time": "O(log n)",
+  "space": "O(1)"
+}

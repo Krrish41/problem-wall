@@ -1,0 +1,38 @@
+{
+  "ask": "Evaluate an expression of non-negative integers with + - * / and spaces, without brackets.",
+  "spot": [
+    "Some operations have to be done before others. Keep what can wait on a stack, and do the strong ones at once."
+  ],
+  "hints": [
+    "Which operations must be done at once, and which can wait until the end?",
+    "Keep the numbers to be added on a stack. * and / work on its top straight away.",
+    "Read digit by digit into n. At every operator and at the end, apply the operator before n: + push n, - push -n, * and / change the top. The answer is the sum of the stack."
+  ],
+  "why": [
+    "* and / bind tighter, so they combine with the previous number at once. + and - only mark the sign of what comes next.",
+    "Java's division rounds towards zero, as the problem asks, also for the negative top.",
+    "The stack can be replaced by two variables, the total and the last term."
+  ],
+  "lines": [
+    {
+      "at": "char op = '+';",
+      "note": "op is the operator before the number, not the one after it. The first number counts as added."
+    },
+    {
+      "at": "if ((!Character.isDigit(c) && c != ' ') || i == s.length() - 1) {",
+      "note": "A number ends at the next operator or at the end of the text."
+    },
+    {
+      "at": "else if (op == '*') terms.push(terms.pop() * n);",
+      "note": "The last term grows. Everything below it on the stack stays as it is."
+    }
+  ],
+  "mistakes": [
+    "Applying the operator you have just read. It belongs to the next number.",
+    "Forgetting the last number, or skipping the end when the text ends with a space.",
+    "Reading only one digit. Numbers can be longer."
+  ],
+  "say": "I read the text once and remember the operator before the current number. For plus and minus I push the number with its sign. For times and divided by I combine it with the top of the stack at once. At the end I add up the stack. That is O(n) time and O(n) memory, or O(1) if I keep only the total and the last term.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

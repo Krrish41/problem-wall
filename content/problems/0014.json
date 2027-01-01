@@ -1,0 +1,38 @@
+{
+  "ask": "Find the longest beginning that all strings of an array share.",
+  "spot": [
+    "Strings are compared letter by letter from the front. The first difference ends everything, so you need neither sorting nor a trie."
+  ],
+  "hints": [
+    "How long can the common beginning be at most? What ends it earlier?",
+    "Look at one position in all strings. If they all have the same letter there, go on to the next position.",
+    "For i from 0 to the end of the first string: take its letter at i. If another string is only i long, or has another letter at i, return the first i letters. After the loop, return the whole first string."
+  ],
+  "why": [
+    "The answer is a beginning of every string, so it is also one of the first string. That string can serve as the measure.",
+    "At the first position where one string differs or ends, no longer beginning can be shared.",
+    "In the worst case every letter is read once, which is O(total length)."
+  ],
+  "lines": [
+    {
+      "at": "char c = first.charAt(i);",
+      "note": "The first string is the measure for all others."
+    },
+    {
+      "at": "if (i == s.length() || s.charAt(i) != c) {",
+      "note": "The length is tested first. Otherwise charAt fails on a shorter string."
+    },
+    {
+      "at": "return first;",
+      "note": "Nobody objected, so the whole first string is shared."
+    }
+  ],
+  "mistakes": [
+    "Reading a letter of a string that is already at its end.",
+    "Building the answer with += in a loop. Each += copies the text. substring at the end does it once.",
+    "Returning null when nothing is shared. The answer is an empty string."
+  ],
+  "say": "I go through the positions of the first string and compare its letter with all other strings. At the first difference, or when one of them ends, I return what I have up to there. In the worst case I read every letter once, so it is linear in the total length, with O(1) extra memory.",
+  "time": "O(S), S the letters of all strings",
+  "space": "O(1) besides the answer"
+}

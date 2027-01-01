@@ -1,0 +1,37 @@
+{
+  "ask": "Find the length of the shortest stretch of positive numbers whose sum is at least the target, or 0.",
+  "spot": [
+    "You want the shortest stretch with a large enough sum, and all numbers are positive. That makes a sliding window possible."
+  ],
+  "hints": [
+    "All numbers are positive. What happens to the sum when a stretch gets longer, or shorter?",
+    "Grow a window to the right. As soon as the sum is large enough, shrink it from the left for as long as it stays large enough.",
+    "For each right: add the number. While sum >= target: record right - left + 1, subtract nums[left], move left. Return the smallest length, or 0 if none was recorded."
+  ],
+  "why": [
+    "With positive numbers, a longer stretch has a larger sum. So once a window is large enough, only a shorter one from a later start can beat it.",
+    "The inner loop is not a second factor of n: left moves at most n times in the whole run."
+  ],
+  "lines": [
+    {
+      "at": "int left = 0, sum = 0, best = nums.length + 1;",
+      "note": "Longer than any real answer, so it also tells at the end that nothing was found."
+    },
+    {
+      "at": "while (sum >= target) {",
+      "note": "While and not if: several numbers may be able to leave."
+    },
+    {
+      "at": "best = Math.min(best, right - left + 1);",
+      "note": "Write the length down before the left number leaves."
+    }
+  ],
+  "mistakes": [
+    "Using this window with negative numbers. A longer stretch can then have a smaller sum, and the idea fails.",
+    "Returning nums.length + 1 when no stretch is large enough. The answer is 0.",
+    "Calling it O(n²). The left edge moves at most n times in the whole run."
+  ],
+  "say": "All numbers are positive, so a window's sum grows when I extend it and falls when I shrink it. I extend to the right until the sum is large enough, then shrink from the left as long as it stays large enough, and note the length each time. Each number enters and leaves once, so it is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

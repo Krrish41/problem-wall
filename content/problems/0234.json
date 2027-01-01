@@ -1,0 +1,38 @@
+{
+  "ask": "Say whether a linked list reads the same from both ends, with O(1) extra memory.",
+  "spot": [
+    "A list has to be compared from both ends, but it only goes one way, and copying isn't allowed. Turn the second half round."
+  ],
+  "hints": [
+    "You can't walk a list backwards. Could you make half of it point the other way?",
+    "Find the middle with a slow and a fast pointer, reverse the second half, then compare the two halves.",
+    "Move slow and fast until fast runs out. Reverse the list from slow. Walk from head and from the new head of the reversed half together; if a value differs, return false. Else true."
+  ],
+  "why": [
+    "After the first loop slow is at the start of the second half, or on the single middle node.",
+    "The comparison runs as long as the reversed half, which is the shorter side or ends on the shared middle node.",
+    "This changes the list. In an interview, say that you can reverse the half back before returning."
+  ],
+  "lines": [
+    {
+      "at": "while (fast != null && fast.next != null) {   // find the middle",
+      "note": "Problem 876: slow stops at the middle."
+    },
+    {
+      "at": "while (slow != null) {                        // turn the second half",
+      "note": "Problem 206, starting in the middle."
+    },
+    {
+      "at": "for (; back != null; back = back.next, head = head.next) {",
+      "note": "The turned half ends on null. That is why it decides when to stop."
+    }
+  ],
+  "mistakes": [
+    "Copying all values into an array. It is right, but it needs O(n) memory.",
+    "Running the last loop until head is null. The first half goes on into the middle node.",
+    "Not mentioning that the list was changed. Offer to turn the half back."
+  ],
+  "say": "I find the middle with a slow and a fast pointer, reverse the second half in place, and compare it with the first half node by node. That is O(n) time and O(1) memory. It changes the list, so in real code I would reverse the half again before I return.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

@@ -1,0 +1,34 @@
+{
+  "ask": "Each number tells how far you can jump forward from its place at most. You start at the first place. Can you get to the last one?",
+  "spot": [
+    "You only want to know whether something is reachable, not how. One number is enough: the furthest place so far."
+  ],
+  "hints": [
+    "You stand at place i with the number 3. Which places can you reach from there?",
+    "All from i to i + 3. So together all places so far reach everything up to one furthest place, without a gap.",
+    "furthest = 0. For each i: if i > furthest, return false. Otherwise furthest = max(furthest, i + nums[i]). If the loop ends, return true."
+  ],
+  "why": [
+    "A jump may be shorter than the number. So if place f is reachable, all places before it are reachable too.",
+    "If i is greater than furthest, no place before i gets there. So everything behind it is lost as well.",
+    "We never have to decide which jump to take. We only keep what is possible."
+  ],
+  "lines": [
+    {
+      "at": "if (i > furthest) return false;             // nobody gets here",
+      "note": "Test before you use nums[i]. From a place you can't reach you can't jump."
+    },
+    {
+      "at": "furthest = Math.max(furthest, i + nums[i]);",
+      "note": "max, because an earlier place may reach further than this one."
+    }
+  ],
+  "mistakes": [
+    "Always taking the largest jump. You may land on a 0 and jump over the good place.",
+    "Thinking that every 0 is a dead end. Most of the time you can jump over it.",
+    "Filling a table with all jumps. That is O(n²) and not needed."
+  ],
+  "say": "I keep the furthest index I can reach. I go from left to right, and if an index lies beyond that, the answer is no. Otherwise I update the furthest index with i plus the jump length. All indexes up to the furthest are reachable, because jumps can be shorter. That is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

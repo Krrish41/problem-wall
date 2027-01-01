@@ -1,0 +1,34 @@
+{
+  "ask": "Find how many numbers the longest run of consecutive values has, such as 6, 7, 8, 9. The array isn't sorted, and O(n) is wanted.",
+  "spot": [
+    "Sorting would be the easy way, but O(n) is asked. You have to know whether x + 1 exists, and a hash set tells you at once."
+  ],
+  "hints": [
+    "From which numbers is it worth to start counting?",
+    "Only from the smallest one of a run, and you recognise it because x - 1 is missing.",
+    "Put all numbers into a HashSet. For each x in the set: if x - 1 is in it, skip x. Otherwise count upwards as long as the next number is in the set, and keep the longest run."
+  ],
+  "why": [
+    "Every run is counted exactly once, from its smallest number.",
+    "The while loop inside the for loop looks like O(n²). But each number is counted in one run only, so all runs together take O(n).",
+    "The loop goes over the set and not over the array, so a start that comes many times is used once."
+  ],
+  "lines": [
+    {
+      "at": "if (all.contains(x - 1)) continue;      // not the start of a run",
+      "note": "This line makes it O(n). Without it, a long run would be counted again from each of its numbers."
+    },
+    {
+      "at": "while (all.contains(end + 1)) end++;",
+      "note": "Runs only from a start."
+    }
+  ],
+  "mistakes": [
+    "Leaving out the check of x - 1. The result is right, but the time is O(n²) for one long run.",
+    "Going over the array with many equal numbers. Each copy of a start then counts the whole run again.",
+    "Counting equal numbers twice."
+  ],
+  "say": "I put all numbers into a hash set. I start counting only at numbers whose predecessor is missing, because those begin a run, and then walk upwards. Each number is visited once as part of its run, so it is O(n) time on average and O(n) memory. Sorting would be O(n log n).",
+  "time": "O(n) on average",
+  "space": "O(n)"
+}

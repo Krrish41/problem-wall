@@ -1,0 +1,45 @@
+{
+  "title": "Heaps",
+  "minutes": 10,
+  "spot": [
+    "The question asks for the k largest, smallest, closest or most frequent.",
+    "You keep needing the smallest or largest of a set that keeps changing.",
+    "Several sorted lists have to be merged."
+  ],
+  "idea": [
+    "A heap gives the smallest element at once and takes in or removes one in O(log n). In Java it is PriorityQueue.",
+    "To keep the k largest, use a min-heap of size k: its top is the weakest of the chosen, ready to be thrown out.",
+    "That costs O(n log k) instead of the O(n log n) of sorting everything, and it works on a stream."
+  ],
+  "mistakes": [
+    "Using a max-heap for the k largest. It keeps all n elements.",
+    "Writing a - b as a comparator. It overflows; use Integer.compare or Comparator.comparingInt.",
+    "Expecting the heap to be sorted when you loop over it. Only the top is guaranteed.",
+    "Forgetting to remove the top when the size passes k."
+  ],
+  "example": {
+    "title": "Worked example: smashing the heaviest stones",
+    "ask": "Take the two heaviest stones again and again; the difference goes back. What is left of [3, 9, 5, 2, 6]?",
+    "steps": [
+      "We need the two largest of a changing set: a max-heap.",
+      "9 and 6 leave, 3 goes back. Then 5 and 3 leave, 2 goes back.",
+      "Then 3 and 2 leave, 1 goes back. Then 2 and 1 leave, 1 goes back.",
+      "One stone of weight 1 is left."
+    ]
+  },
+  "say": "I keep a min-heap of the k best seen so far. A new element only comes in when it beats the top, which then leaves. That is O(n log k) time and O(k) memory.",
+  "animation": {
+    "type": "top-k",
+    "input": {
+      "values": [
+        5,
+        2,
+        9,
+        1,
+        7,
+        8
+      ],
+      "k": 3
+    }
+  }
+}

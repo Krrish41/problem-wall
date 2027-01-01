@@ -1,0 +1,38 @@
+{
+  "ask": "On old phones each key from 2 to 9 holds three or four letters. Return all texts that a row of digits can stand for.",
+  "spot": [
+    "All combinations are wanted, with one choice per digit: backtracking."
+  ],
+  "hints": [
+    "How would you write down all texts for 38 by hand, without forgetting one?",
+    "Take the first letter of the 3 and go through all letters of the 8. Then take the second letter of the 3, and so on.",
+    "write(text): if it is as long as the digits, store it. Otherwise, for each letter of the next digit: append it, call write, remove it again."
+  ],
+  "why": [
+    "The length of the text tells which digit is next. No extra counter is needed.",
+    "After the call the letter is removed. So the next letter starts with the same beginning.",
+    "With n digits there are at most 4ⁿ texts, and each one has n letters to copy."
+  ],
+  "lines": [
+    {
+      "at": "if (!digits.isEmpty()) write(digits, new StringBuilder(), found);",
+      "note": "Without this test the empty input would give a list with one empty text."
+    },
+    {
+      "at": "String letters = KEYS[digits.charAt(text.length()) - '0'];",
+      "note": "The place in the array is the digit itself. That is why 0 and 1 have empty texts."
+    },
+    {
+      "at": "text.deleteCharAt(text.length() - 1);",
+      "note": "Undo the choice before the next letter."
+    }
+  ],
+  "mistakes": [
+    "Returning a list with an empty text for an empty input. An empty list is wanted.",
+    "Forgetting to remove the letter, so the text grows too long.",
+    "Writing one loop per digit. The number of digits isn't known before."
+  ],
+  "say": "Each digit gives three or four choices, so I use backtracking. I append one letter for the current digit, recurse for the next one, and remove the letter afterwards. When the text is as long as the input, I store a copy. There are up to 4ⁿ combinations of length n, so it takes O(n · 4ⁿ) time, and O(n) memory besides the answer.",
+  "time": "O(n · 4ⁿ)",
+  "space": "O(n) besides the answer"
+}

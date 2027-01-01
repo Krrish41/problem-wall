@@ -1,0 +1,38 @@
+{
+  "ask": "Make a deep copy of a connected graph: new nodes with the same values and the same neighbours.",
+  "spot": [
+    "A structure with loops has to be copied or walked. You need a map from each old node to its copy, and the map is your \"visited\" as well."
+  ],
+  "hints": [
+    "Two nodes are neighbours of each other. What goes wrong if you copy the neighbours of the neighbours, and so on?",
+    "Remember in a map which copy belongs to which node. If a node is in the map, return its copy and don't walk on.",
+    "copy(node): if the map has the node, return its copy. Create a new node with the same value and put it into the map at once. Then add copy(neighbour) for every neighbour, and return the new node."
+  ],
+  "why": [
+    "Putting the copy into the map before visiting the neighbours ends every loop: the way back finds it there.",
+    "Every node gets exactly one copy, so two nodes that share a neighbour also share its copy.",
+    "Each node is created once and each edge is looked at from both ends."
+  ],
+  "lines": [
+    {
+      "at": "if (node == null) return null;",
+      "note": "The graph may be empty."
+    },
+    {
+      "at": "copies.put(node, copy);",
+      "note": "Before the neighbours, otherwise the recursion never ends."
+    },
+    {
+      "at": "for (Node other : node.neighbors) copy.neighbors.add(cloneGraph(other));",
+      "note": "Returns the finished copy, a new one, or one whose neighbours are still being added. All three are right."
+    }
+  ],
+  "mistakes": [
+    "Putting the copy into the map after the loop over the neighbours. Two neighbours then call each other until the stack overflows.",
+    "Adding the old neighbours to the new node. The copy would point into the old graph.",
+    "Using the value as the key without saying that values are different. The node itself is always safe."
+  ],
+  "say": "I walk through the graph depth first and keep a map from each node to its copy. The copy goes into the map before I visit the neighbours, so a loop finds it and stops. Every node and every edge is handled once, so it is O(V + E) time and O(V) memory for the map.",
+  "time": "O(V + E)",
+  "space": "O(V)"
+}

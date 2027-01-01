@@ -1,0 +1,38 @@
+{
+  "ask": "Balloons lie along a line, each from a start to an end. An arrow shot at place x bursts all balloons that cover x, edges included. How few arrows burst all of them?",
+  "spot": [
+    "Intervals, and as few points as possible that hit them all: sort by end and be greedy."
+  ],
+  "hints": [
+    "Take the balloon that ends first. It needs an arrow in any case. Where would you shoot it?",
+    "At its right edge. Further left never hits more, and further right misses it.",
+    "Sort by end. Keep the place of the last arrow. If a balloon starts after it, shoot a new arrow at the end of this balloon. Count the arrows."
+  ],
+  "why": [
+    "Every other balloon ends later. If it covers any place of the first balloon, it also covers the end of the first one. So this place is at least as good as all others.",
+    "After the shot, the balloons that start after it are a smaller problem of the same kind.",
+    "Balloons that only touch burst together. That is why the test is start <= last."
+  ],
+  "lines": [
+    {
+      "at": "Arrays.sort(points, (a, b) -> Integer.compare(a[1], b[1]));",
+      "note": "a[1] - b[1] can overflow here, because the numbers use the whole range of int."
+    },
+    {
+      "at": "long last = Long.MIN_VALUE;                 // where the last arrow flew",
+      "note": "A long, so that a balloon at the smallest int counts as not hit."
+    },
+    {
+      "at": "if (balloon[0] <= last) continue;           // it has burst already",
+      "note": "It ends later than the arrow and starts before it, so the arrow goes through it."
+    }
+  ],
+  "mistakes": [
+    "Comparing with a[1] - b[1]. With very large and very small numbers the order comes out wrong.",
+    "Using start < last. Balloons that only touch would then need two arrows.",
+    "Sorting by start without shrinking the common stretch. If you sort by start, you have to keep the smallest end."
+  ],
+  "say": "I sort the balloons by their right edge. The first one must be hit, and its right edge is the best place, because every other balloon that overlaps it also covers that point. I skip all balloons that are hit, and shoot again at the end of the next one. Sorting dominates, so it is O(n log n).",
+  "time": "O(n log n)",
+  "space": "O(log n) for the sorting, or O(n) in the worst case"
+}

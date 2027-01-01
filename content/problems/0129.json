@@ -1,0 +1,33 @@
+{
+  "ask": "Every way from the root to a leaf spells a number, one digit per node. Add up all these numbers.",
+  "spot": [
+    "Something is collected on the way from the root to each leaf. That is depth-first search with a value that is handed down."
+  ],
+  "hints": [
+    "You know the number down to a node. How do you get the number with its child's digit?",
+    "Times 10 plus the digit. So hand the number down in the recursion.",
+    "sum(node, number): an empty node returns 0. Otherwise number = number * 10 + node.val. A leaf returns this number. Any other node returns sum(left, number) + sum(right, number)."
+  ],
+  "why": [
+    "A new digit at the end moves all others one place to the left. That is what * 10 does.",
+    "number is a value of its own in every call. So nothing has to be undone on the way back.",
+    "Only a leaf returns its number. A node with one child isn't the end of a way, and its empty side adds 0."
+  ],
+  "lines": [
+    {
+      "at": "number = number * 10 + node.val;",
+      "note": "This changes only the copy in this call."
+    },
+    {
+      "at": "if (node.left == null && node.right == null) return number;",
+      "note": "Only here is a number finished."
+    }
+  ],
+  "mistakes": [
+    "Returning number at an empty node. Every leaf would then be counted twice, and a node with one child once although it is no leaf.",
+    "Collecting the digits in a text and parsing it. It works, but needs more time and memory."
+  ],
+  "say": "I walk down depth first and hand the number so far to each child: times ten plus the digit. A leaf returns its number, and every other node returns the sum of its two sides. Each node is visited once, so it is O(n) time, and the stack is as deep as the tree.",
+  "time": "O(n)",
+  "space": "O(h), the height of the tree"
+}

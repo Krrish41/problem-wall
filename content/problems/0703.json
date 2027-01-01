@@ -1,0 +1,37 @@
+{
+  "ask": "Build a class that takes numbers one at a time and always tells the k-th largest so far.",
+  "spot": [
+    "Numbers keep arriving, and you always need the k-th largest. A min-heap with the k largest has it on top."
+  ],
+  "hints": [
+    "Of all numbers seen, which ones can still matter for the k-th largest?",
+    "Only the k largest matter. Keep them in a min-heap: its top is the answer.",
+    "Constructor: remember k and add every number. add(val): offer val, if the size is above k remove the top, return the top."
+  ],
+  "why": [
+    "A number below the k-th largest can never become the k-th largest again, because numbers only arrive.",
+    "Each add costs O(log k)."
+  ],
+  "lines": [
+    {
+      "at": "for (int x : nums) add(x);",
+      "note": "The start uses the same method, so there is only one place where numbers come in."
+    },
+    {
+      "at": "if (heap.size() > k) heap.poll();",
+      "note": "The smallest of the k + 1 can never be the answer again."
+    },
+    {
+      "at": "return heap.peek();",
+      "note": "The smallest of the k largest is the k-th largest."
+    }
+  ],
+  "mistakes": [
+    "Using a max-heap. Its top is the largest number, not the k-th largest.",
+    "Sorting everything again for each new number.",
+    "Believing that equal numbers count once. They count separately: of 9, 9, 7 the second largest is 9."
+  ],
+  "say": "I keep a min-heap with the k largest numbers seen so far. A new number goes in, and if there are more than k, the smallest leaves. The top is the k-th largest. Each add costs O(log k), and the heap needs O(k) memory, however many numbers come.",
+  "time": "O(log k) per add, O(n log k) to build",
+  "space": "O(k)"
+}

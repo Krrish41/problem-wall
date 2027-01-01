@@ -1,0 +1,34 @@
+{
+  "ask": "Say whether one word can be made from another by putting its letters in a different order.",
+  "spot": [
+    "The order of the letters doesn't matter, only how often each one occurs. So count."
+  ],
+  "hints": [
+    "What do two such words have in common, whatever the order?",
+    "Every letter occurs equally often in both. Count them in an array with 26 places.",
+    "If the lengths differ, return false. For each position add 1 for the letter of s and take away 1 for the letter of t. At the end all 26 counts must be 0."
+  ],
+  "why": [
+    "The counts describe a word completely, except for the order.",
+    "One array is enough: what s adds, t has to take away again.",
+    "Sorting both words and comparing them is correct too, but takes O(n log n)."
+  ],
+  "lines": [
+    {
+      "at": "if (s.length() != t.length()) return false;",
+      "note": "Now one loop can read both words, and a shorter word can't slip through."
+    },
+    {
+      "at": "count[s.charAt(i) - 'a']++;",
+      "note": "A letter minus 'a' is a number from 0 to 25."
+    }
+  ],
+  "mistakes": [
+    "Comparing sets of letters. \"aab\" and \"abb\" have the same letters, but not equally often.",
+    "Leaving out the length check. charAt then fails if t is shorter, and extra letters go unnoticed if t is longer.",
+    "Using 26 places when any sign is allowed. Then take a HashMap. This is a common follow-up question."
+  ],
+  "say": "Two words are anagrams if every letter occurs equally often. I use one array of 26 counters, add for the first word and subtract for the second, and check that everything is zero. That is O(n) time and O(1) memory, because 26 is fixed. For Unicode text I would take a hash map.",
+  "time": "O(n)",
+  "space": "O(1), always 26 counters"
+}

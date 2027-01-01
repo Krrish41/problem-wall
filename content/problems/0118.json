@@ -1,0 +1,33 @@
+{
+  "ask": "Build the first rows of Pascal's triangle: every row starts and ends with 1, and each other number is the sum of the two above it.",
+  "spot": [
+    "Each value is made from two values of the row before. This is dynamic programming in its simplest form."
+  ],
+  "hints": [
+    "Which two numbers stand above place c of a row?",
+    "Those at c - 1 and c of the row before. Only the first and the last place have a single neighbour.",
+    "For each row r from 0 and each place c from 0 to r: add 1 if c is 0 or r, otherwise the sum of the places c - 1 and c of row r - 1."
+  ],
+  "why": [
+    "The row before is finished when we need it.",
+    "The edges are 1 by definition, so no place is read that doesn't exist.",
+    "The result has about n² / 2 numbers, and each one takes a single addition."
+  ],
+  "lines": [
+    {
+      "at": "boolean edge = c == 0 || c == r;",
+      "note": "Row 0 has only one place, and it is both edges at once."
+    },
+    {
+      "at": "row.add(edge ? 1 : above.get(c - 1) + above.get(c));",
+      "note": "Java computes the sum only if it isn't an edge."
+    }
+  ],
+  "mistakes": [
+    "Reading the row before for the edges. Place r doesn't exist there.",
+    "Computing each number with factorials. They get too large for an int very soon."
+  ],
+  "say": "I build the rows one after the other. The first and the last entry are one, and every other entry is the sum of the two entries above it. That takes O(n²) time, which is also the size of the result.",
+  "time": "O(n²)",
+  "space": "O(1) besides the answer"
+}

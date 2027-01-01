@@ -1,0 +1,45 @@
+{
+  "title": "Dynamic programming in one row",
+  "minutes": 11,
+  "spot": [
+    "You are asked for the number of ways, the largest or smallest total, or whether something is possible at all.",
+    "Every choice leaves a smaller problem of the same kind.",
+    "A plain recursion would work, but it solves the same small problems again and again."
+  ],
+  "idea": [
+    "Say in one sentence what box i of a row means, for example \"the cheapest way to stand on stair i\". This sentence is the hardest part.",
+    "Then look at the last decision. It leads from smaller boxes to box i, and that is your rule.",
+    "Fill in the smallest cases by hand and go from small to large. Every box is computed once and after that only read.",
+    "If the rule looks back only one or two boxes, two variables can replace the whole row."
+  ],
+  "mistakes": [
+    "Writing code before the sentence about box i is clear.",
+    "Wrong smallest cases. Write down the first three boxes by hand and compare.",
+    "Starting a minimum at 0. Start with a number that is larger than every possible answer.",
+    "Taking the best-looking next step without a proof. One cheap step can lead to an expensive one."
+  ],
+  "example": {
+    "title": "Worked example: the cheapest way up the stairs",
+    "ask": "The stairs cost 4, 1, 7, 2 and 3. You may start on the first or second one, and a step climbs one or two. What does it cost to get to the top?",
+    "steps": [
+      "Box i is the cheapest total with which you can stand on stair i.",
+      "The last step came from stair i - 1 or i - 2. So box i is the price of stair i plus the smaller of those two boxes.",
+      "You may start on stairs 0 and 1, so their boxes hold their own prices, 4 and 1.",
+      "The next ones are 1 + 7 = 8, then 1 + 2 = 3, then 3 + 3 = 6.",
+      "The top is free and is reached from one of the last two stairs, 3 or 6. The answer is 3: stairs 1 and 3."
+    ]
+  },
+  "say": "First I define what dp[i] means. Then I look at the last decision to get the recurrence, set the base cases, and fill the array from small to large. That turns an exponential recursion into O(n) states with a little work for each. If only the last two values are needed, I keep two variables and use O(1) memory.",
+  "animation": {
+    "type": "cheapest-stairs",
+    "input": {
+      "values": [
+        4,
+        1,
+        7,
+        2,
+        3
+      ]
+    }
+  }
+}

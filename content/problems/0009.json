@@ -1,0 +1,39 @@
+{
+  "ask": "Say whether a whole number reads the same from both sides, without turning it into a text.",
+  "spot": [
+    "You need the digits from behind. % 10 gives the last digit and / 10 removes it."
+  ],
+  "hints": [
+    "How do you get the last digit of a number, and how do you remove it?",
+    "With % 10 and / 10. So you can build the number from behind. Do you need all of it?",
+    "Negative numbers return false, and so do numbers that end in 0, except 0 itself. While x > back: back = back * 10 + x % 10, and x = x / 10. At the end x must be back, or back / 10 if the number of digits is odd."
+  ],
+  "why": [
+    "The back half, turned round, must be the front half. So half of the digits are enough.",
+    "When back is no longer smaller than x, the middle is reached.",
+    "With an odd number of digits the middle one ends up in back as its last digit. / 10 removes it.",
+    "Only half of the number is turned round, so back can't get too large for an int."
+  ],
+  "lines": [
+    {
+      "at": "if (x < 0 || x % 10 == 0 && x != 0) return false;",
+      "note": "A number with a 0 at the end would have to start with 0."
+    },
+    {
+      "at": "while (x > back) {",
+      "note": "x loses digits and back gains them, until they meet in the middle."
+    },
+    {
+      "at": "return x == back || x == back / 10;",
+      "note": "The first is for an even number of digits, the second for an odd one."
+    }
+  ],
+  "mistakes": [
+    "Turning round the whole number in an int without a thought about overflow.",
+    "Leaving out the numbers that end in 0. For 10 the loop ends with x = 0 and back = 1, and 1 / 10 is 0 as well: the answer would be true.",
+    "Taking a text although the follow-up question excludes it."
+  ],
+  "say": "I take digits off the end with modulo ten and build the reversed back half. I stop when it isn't smaller than what is left. Then both halves must be equal, or equal after I drop the middle digit. Negative numbers and numbers that end in zero are false at once. That is O(log x) time, one step for every two digits, and O(1) memory, and nothing can overflow.",
+  "time": "O(log x), half of the digits",
+  "space": "O(1)"
+}

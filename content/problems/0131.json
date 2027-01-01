@@ -1,0 +1,38 @@
+{
+  "ask": "Cut a text into pieces so that each piece reads the same forwards and backwards. Return all ways to do it.",
+  "spot": [
+    "All ways are wanted, and each step chooses where the next piece ends: backtracking."
+  ],
+  "hints": [
+    "How can the first piece look?",
+    "It starts at the front and may have any length, as long as it is a palindrome. What is left is the same problem with a shorter text.",
+    "cut(from): if from is the length, store a copy of the pieces. Otherwise for every end: if the part from..end is a palindrome, add it, call cut(end + 1), and remove it again."
+  ],
+  "why": [
+    "Every way to cut has exactly one first piece. So no way is missed and none comes twice.",
+    "We go on only after a palindrome. So each list that reaches the end is valid.",
+    "There are 2ⁿ⁻¹ ways to cut a text. For a text of equal letters all of them are right, so it can't be faster than that."
+  ],
+  "lines": [
+    {
+      "at": "if (!palindrome(s, from, end)) continue;",
+      "note": "Check first. This cuts off all ways that start with this piece."
+    },
+    {
+      "at": "pieces.add(s.substring(from, end + 1));",
+      "note": "The end of substring is not included, so + 1."
+    },
+    {
+      "at": "found.add(new ArrayList<>(pieces));",
+      "note": "A copy, because pieces goes on changing."
+    }
+  ],
+  "mistakes": [
+    "Storing the list itself. At the end all results are empty.",
+    "Cutting everything first and checking at the end. That tries far too many ways.",
+    "Forgetting to remove the piece after the call."
+  ],
+  "say": "I use backtracking over the start index. For each end, if the piece is a palindrome, I add it and recurse on the rest, then remove it. When the start reaches the end of the string, I store a copy. In the worst case, all characters equal, there are 2ⁿ⁻¹ partitions, so the time is O(n · 2ⁿ). The palindrome checks could be stored in a table.",
+  "time": "O(n · 2ⁿ)",
+  "space": "O(n) besides the answer"
+}

@@ -1,0 +1,38 @@
+{
+  "ask": "Put as few letters as possible in front of a text, so that it reads the same from both sides.",
+  "spot": [
+    "You may only add at the front. So the question is how much of the beginning is a palindrome already."
+  ],
+  "hints": [
+    "Which part of the text can stay as the middle of the new palindrome?",
+    "The longest palindrome that starts at the first letter. The rest behind it is turned round and put in front.",
+    "Write the text, a sign that occurs nowhere, and the text from behind: s + \"#\" + back. The longest piece at both ends of this is the palindrome at the front. Compute it with the border table from problem 1392. Then return the first n - keep letters of back, followed by s."
+  ],
+  "why": [
+    "The beginning of s stands at the end of back, read from behind. If both are equal, this beginning is a palindrome.",
+    "The sign in the middle stops the piece from getting longer than s.",
+    "Every letter after the palindrome needs a partner in front. So no shorter answer exists."
+  ],
+  "lines": [
+    {
+      "at": "String both = s + \"#\" + back;",
+      "note": "The task has only small letters, so # can't occur in s."
+    },
+    {
+      "at": "int keep = border[both.length() - 1];       // palindrome at the front",
+      "note": "How many letters at the front of s form the longest palindrome."
+    },
+    {
+      "at": "return back.substring(0, s.length() - keep) + s;",
+      "note": "The rest behind the palindrome, turned round. These are the first letters of back."
+    }
+  ],
+  "mistakes": [
+    "Searching the longest palindrome anywhere in the text. It has to start at the first letter.",
+    "Leaving out the #. For \"aaa\" the piece would be longer than the word.",
+    "Checking every beginning on its own. That is O(n²) in the worst case."
+  ],
+  "say": "I need the longest palindromic prefix, because the rest has to be mirrored in front. I build s, a separator and the reversed s, and compute the KMP prefix function. Its last value is the length of that prefix. Then I put the reversed rest in front. That is O(n) time and O(n) memory. The simple way tries every prefix and takes O(n²).",
+  "time": "O(n)",
+  "space": "O(n)"
+}

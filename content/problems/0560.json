@@ -1,0 +1,38 @@
+{
+  "ask": "Count the unbroken stretches of an array whose sum is exactly k.",
+  "spot": [
+    "You count stretches with an exact sum, and numbers can be negative. Running sums and a hash map do it, a window doesn't."
+  ],
+  "hints": [
+    "Write the sum of a stretch as the difference of two running sums. Which earlier running sum do you need?",
+    "At each position, count how often sum - k has appeared before. A hash map holds the counts.",
+    "map = {0: 1}. For each x: sum += x, add map[sum - k] to the answer, then raise map[sum] by one."
+  ],
+  "why": [
+    "Numbers can be negative, so a longer stretch can have a smaller sum and no window works.",
+    "Every earlier position with the running sum sum - k starts one stretch that ends here and adds up to k.",
+    "Look up before adding, or k = 0 would count the empty stretch."
+  ],
+  "lines": [
+    {
+      "at": "seen.put(0, 1);",
+      "note": "The empty beginning has the sum 0. Without it, stretches that start at the first number are missed."
+    },
+    {
+      "at": "count += seen.getOrDefault(sum - k, 0);",
+      "note": "Each earlier place with the sum \"sum - k\" starts a stretch that ends here."
+    },
+    {
+      "at": "seen.merge(sum, 1, Integer::sum);",
+      "note": "Only after the lookup. merge puts 1 or adds 1 to what is there."
+    }
+  ],
+  "mistakes": [
+    "Trying a sliding window. With negative numbers the sum can fall when the window grows.",
+    "Storing only whether a sum was seen. You need how often.",
+    "Adding the current sum to the map before the lookup. For k = 0 every place would count itself."
+  ],
+  "say": "A stretch from i to j has the sum prefix[j] minus prefix[i - 1]. So at each place I ask how many earlier prefix sums equal the current sum minus k. A hash map counts them, and it starts with sum 0 seen once. That is O(n) time and O(n) memory.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

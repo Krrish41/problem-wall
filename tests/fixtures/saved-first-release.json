@@ -1,0 +1,18 @@
+{
+ "app": "problem-wall",
+ "version": 2,
+ "saved": "2027-01-01T12:00:00.000Z",
+ "events": [
+  { "id": "past-206", "type": "past", "at": 1767182400000, "number": 206, "title": "Reverse Linked List", "level": "Easy", "slug": "reverse-linked-list", "topic": "linked-list", "tags": ["linked-list", "recursion"], "last": "2026-01-01", "solved": true, "submissions": 2 },
+  { "id": "day-2027-01-01", "type": "day", "at": 1798759800000, "date": "2027-01-01", "planDay": 1, "slots": [
+   { "number": 876, "role": "warm-up" }, { "number": 141, "role": "topic" }, { "number": 61, "role": "topic" },
+   { "number": 704, "role": "mix" }, { "number": 3, "role": "mix" }
+  ] },
+  { "id": "a1", "type": "timer", "at": 1798760000000, "number": 876, "seconds": 0, "since": 1798760000000 },
+  { "id": "a2", "type": "hint", "at": 1798760100000, "number": 876, "n": 1 },
+  { "id": "a3", "type": "tick", "at": 1798760600000, "number": 876, "date": "2027-01-01", "result": "solved", "seconds": 600, "hints": 1, "tries": 1, "note": "" },
+  { "id": "a4", "type": "tick", "at": 1798761000000, "number": 141, "date": "2027-01-01", "result": "not-yet", "seconds": 300, "hints": 0, "tries": 2, "note": "made-up note" },
+  { "id": "a5", "type": "undo", "at": 1798761100000, "number": 141, "ref": "a4" },
+  { "id": "a6", "type": "lesson", "at": 1798761200000, "day": 1, "date": "2027-01-01" }
+ ]
+}

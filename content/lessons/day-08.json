@@ -1,0 +1,47 @@
+{
+  "title": "Grid search with BFS and DFS",
+  "minutes": 11,
+  "spot": [
+    "The input is a grid, and neighbours are up, down, left and right.",
+    "The question is about connected areas: how many, how large, what is reachable.",
+    "Or about the fewest steps, or how long something takes to spread."
+  ],
+  "idea": [
+    "A grid is a graph: every cell is a node, and its neighbours are the edges.",
+    "Depth first goes as far as it can and then returns. It is short to write and enough for areas.",
+    "Breadth first uses a queue and visits in layers: first everything 1 step away, then 2. That gives the fewest steps.",
+    "Mark a cell as soon as you put it in the queue, so that it is never added twice."
+  ],
+  "mistakes": [
+    "Reading a neighbour before checking that it is inside the grid.",
+    "Marking a cell when it leaves the queue instead of when it enters. The queue then fills with copies.",
+    "Using DFS for the fewest steps. The first way it finds is not the shortest.",
+    "Changing the grid that was passed in without saying so."
+  ],
+  "example": {
+    "title": "Worked example: the way out of a maze",
+    "ask": "From a start cell, how few steps does it take to reach a free cell on the border?",
+    "steps": [
+      "Fewest steps means breadth first.",
+      "Put the start in the queue and mark it. The first layer is 0 steps away.",
+      "Take out a whole layer, then add its free, unmarked neighbours. One layer is one step.",
+      "The first border cell other than the start gives the answer. If the queue runs empty, there is no way out."
+    ]
+  },
+  "say": "I treat the grid as a graph. For the fewest steps I run a breadth first search and count the layers, marking cells when I queue them. Every cell is visited once, so it is O(rows times columns) time and memory.",
+  "animation": {
+    "type": "maze",
+    "input": {
+      "rows": [
+        "..#...",
+        ".##.#.",
+        "......",
+        ".#..#."
+      ],
+      "start": [
+        0,
+        0
+      ]
+    }
+  }
+}

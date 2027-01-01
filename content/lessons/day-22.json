@@ -1,0 +1,33 @@
+{
+  "title": "Shortest ways with weights",
+  "minutes": 11,
+  "spot": [
+    "The cheapest, fastest or easiest way is wanted, and the steps cost different amounts.",
+    "BFS would be right, if only every step had the same price.",
+    "A way gets worse, or stays equal, with each further step. It never gets better."
+  ],
+  "idea": [
+    "Dijkstra's algorithm is BFS with a priority queue. The next spot to come out is always the one with the cheapest way so far.",
+    "When a spot comes out, its way is final. Every other way to it would first have to go through a spot that is more expensive already.",
+    "For each neighbour compute the way over the present spot. If it is better than the one known so far, note it and put it into the queue.",
+    "Old entries stay in the queue. When one comes out and its cost is worse than the noted one, skip it. That is easier than deleting.",
+    "\"Cost of a way\" doesn't have to be a sum. It can also be the largest or the smallest edge on the way, as long as it never gets better on the way."
+  ],
+  "mistakes": [
+    "Using it with negative costs. A later step could then make a way cheaper, and nothing is final.",
+    "Calling a spot finished when it goes into the queue. With weights, only coming out counts.",
+    "Writing the comparator as a[1] - b[1]. For large numbers this can overflow. Use Integer.compare."
+  ],
+  "example": {
+    "title": "Worked example: how tall can the truck be?",
+    "ask": "Each road has a bridge with a maximum height: 0-1: 4, 0-2: 7, 1-2: 5, 1-3: 9, 2-3: 3, 3-4: 6. How tall may a truck be that drives from 0 to 4?",
+    "steps": [
+      "A way is as good as its lowest bridge. So the value of a way is the minimum of its edges, and we want the largest.",
+      "The queue gives the best spot first. From 0 we reach 2 with 7 and 1 with 4.",
+      "2 comes out with 7. Over 2 we reach 1 with min(7, 5) = 5, better than 4. And 3 with min(7, 3) = 3.",
+      "1 comes out with 5. Over 1 we reach 3 with min(5, 9) = 5, better than 3.",
+      "3 comes out with 5 and reaches 4 with min(5, 6) = 5. So 5 is the answer, by the way 0, 2, 1, 3, 4."
+    ]
+  },
+  "say": "With different edge costs I use Dijkstra: a priority queue always gives me the node with the smallest known distance, and that distance is final. Then I try to improve its neighbours and push every improvement. Outdated entries are skipped when they come out. With E edges that is O(E log E) time. It needs costs that aren't negative."
+}

@@ -1,0 +1,38 @@
+{
+  "ask": "Among n people, find the one whom everybody else trusts and who trusts nobody, or return -1.",
+  "spot": [
+    "People are nodes and trust is an arrow. The question is only how many arrows come in and go out, so you can count instead of searching."
+  ],
+  "hints": [
+    "Which two numbers about a person decide whether that person is the judge?",
+    "One number per person is enough: one point up for being trusted, one point down for trusting somebody.",
+    "Go through the pairs [a, b]: score[a]--, score[b]++. The judge is the person with n - 1 points. If there is none, return -1."
+  ],
+  "why": [
+    "At most n - 1 others can trust a person, so n - 1 points are the maximum. Only somebody who is trusted by all others and trusts nobody gets them.",
+    "Two people can't both be the judge, because each would have to trust the other, and a judge trusts nobody.",
+    "With one person and no pairs, n - 1 is 0, so person 1 is the judge. No special case is needed."
+  ],
+  "lines": [
+    {
+      "at": "int[] score = new int[n + 1];",
+      "note": "People are numbered from 1, so place 0 stays unused."
+    },
+    {
+      "at": "score[pair[0]]--;",
+      "note": "Whoever trusts somebody can no longer reach n - 1."
+    },
+    {
+      "at": "if (score[person] == n - 1) return person;",
+      "note": "Trusted by all others and trusting nobody."
+    }
+  ],
+  "mistakes": [
+    "Checking only that somebody trusts nobody. All others must trust that person as well.",
+    "Starting the last loop at 0. Person 0 doesn't exist, but with n = 1 its score of 0 would count as the judge.",
+    "Building a whole matrix of n times n. Counting needs one array."
+  ],
+  "say": "I see trust as an arrow in a graph. The judge has n - 1 arrows coming in and none going out. So I keep one score per person, plus one for being trusted and minus one for trusting, and look for n - 1. That is O(n + pairs) time and O(n) memory.",
+  "time": "O(n + p), p the number of pairs",
+  "space": "O(n)"
+}

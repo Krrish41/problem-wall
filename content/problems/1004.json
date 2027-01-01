@@ -1,0 +1,38 @@
+{
+  "ask": "In an array of 0s and 1s you may turn up to k zeros into ones. How long can the longest run of ones get?",
+  "spot": [
+    "The longest stretch with at most k zeros in it. That is a sliding window."
+  ],
+  "hints": [
+    "Don't think about turning zeros. What must be true of a stretch that can become all ones?",
+    "It holds at most k zeros. So look for the longest stretch with at most k zeros.",
+    "Move right by one and count zeros. While there are more than k, move left by one, and if a 0 leaves, count down. Then compare right - left + 1 with the best."
+  ],
+  "why": [
+    "If a stretch has too many zeros, a longer one with the same start has too many as well. So left never has to go back.",
+    "Each place enters the window once and leaves it once at most. So both pointers together take 2n steps at most.",
+    "Nothing in the array is changed. Counting is enough."
+  ],
+  "lines": [
+    {
+      "at": "while (zeros > k) {",
+      "note": "As long as there is one zero too many, the window has to shrink."
+    },
+    {
+      "at": "if (nums[left++] == 0) zeros--;",
+      "note": "Reads the place first and then moves left."
+    },
+    {
+      "at": "best = Math.max(best, right - left + 1);",
+      "note": "Only here is the window allowed again."
+    }
+  ],
+  "mistakes": [
+    "Really turning the zeros. Then you would have to undo it when the window moves on.",
+    "Starting the count again at every new left end. That is O(n²).",
+    "Counting the ones and forgetting that k = 0 is possible."
+  ],
+  "say": "Flipping up to k zeros means finding the longest window with at most k zeros. I extend the window to the right and count zeros. When there are more than k, I move the left end until one zero has left. The largest window size is the answer. Each index enters and leaves once, so it is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

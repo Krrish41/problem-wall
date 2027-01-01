@@ -1,0 +1,33 @@
+{
+  "ask": "A tree got one edge too many, so it now has a loop. Which edge can be removed so that it is a tree again? If several fit, return the one that comes last in the input.",
+  "spot": [
+    "An edge is one too many if its two ends were connected before. That is the question union-find answers."
+  ],
+  "hints": [
+    "You add the edges one by one. How do you notice the edge that closes the loop?",
+    "Its two ends are in the same group already, before the edge is added.",
+    "Give each spot itself as its parent. For every edge find both leaders. If they are the same, return this edge. Otherwise join them."
+  ],
+  "why": [
+    "Until the loop is closed, every edge joins two different groups.",
+    "The edge that closes the loop is the last of all edges of the loop in the input. Any of them could be removed, and the last one is asked for.",
+    "There is exactly one loop, so the first hit is the answer."
+  ],
+  "lines": [
+    {
+      "at": "int[] parent = new int[edges.length + 1];",
+      "note": "A tree with n spots has n - 1 edges. With one more there are n, and the spots are numbered from 1."
+    },
+    {
+      "at": "if (a == b) return edge;",
+      "note": "Connected already: this edge closes the loop."
+    }
+  ],
+  "mistakes": [
+    "Searching the whole graph for a loop after each edge. That is O(n²).",
+    "Making the array one too small, because the spots start with 1."
+  ],
+  "say": "I add the edges one at a time with union-find. The first edge whose two ends already have the same root closes the cycle, and it is the last edge of that cycle in the input, so it is the answer. That is almost linear time and O(n) memory.",
+  "time": "O(n log n) at most, close to O(n)",
+  "space": "O(n)"
+}

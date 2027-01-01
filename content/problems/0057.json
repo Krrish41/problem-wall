@@ -1,0 +1,38 @@
+{
+  "ask": "Put one more interval into a sorted list of separate intervals, and join everything it touches.",
+  "spot": [
+    "The list is sorted and free of overlaps already. So only one unbroken stretch of it can be affected, and one pass does it without sorting."
+  ],
+  "hints": [
+    "Divide the list into three parts, seen from the new interval. Which are they?",
+    "Those that end before it stay. Those that touch it melt into one. Those that start after it stay.",
+    "Copy while the end of an interval is smaller than the new start. Then, while an interval starts at or before the new end, widen the new one: smaller start, larger end. Add it, then copy the rest."
+  ],
+  "why": [
+    "The list is sorted, so the three parts lie one after the other and one index can walk through them.",
+    "The new interval may grow while intervals are joined, so the second loop compares with the grown end.",
+    "No sorting, so it is O(n) instead of O(n log n)."
+  ],
+  "lines": [
+    {
+      "at": "while (i < n && intervals[i][1] < from) out.add(intervals[i++]);",
+      "note": "Part one: they end before the new one starts."
+    },
+    {
+      "at": "while (i < n && intervals[i][0] <= to) {",
+      "note": "Part two: to can grow in this loop, and with <= touching counts."
+    },
+    {
+      "at": "out.add(new int[] {from, to});",
+      "note": "After the loop and not inside it, so that it is added once, also when nothing overlaps."
+    }
+  ],
+  "mistakes": [
+    "Adding the new interval and sorting everything again. It works, but it throws the sorted order away.",
+    "Forgetting the case that the new interval comes last, or that the list is empty.",
+    "Comparing with the new start in the second loop. An interval overlaps when it starts before the new end."
+  ],
+  "say": "The list is sorted, so I walk through it in three parts. I copy what ends before the new interval, I join what overlaps it by taking the smaller start and the larger end, and I copy the rest. That is one pass, O(n) time, and no sorting.",
+  "time": "O(n)",
+  "space": "O(n) for the answer"
+}

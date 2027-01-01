@@ -1,0 +1,45 @@
+{
+  "title": "Two pointers",
+  "minutes": 10,
+  "spot": [
+    "The array is sorted, or may be sorted without losing anything.",
+    "You look for a pair or a triple with a certain sum, or for the best pair of ends.",
+    "Something has to be rearranged in place, without a second array."
+  ],
+  "idea": [
+    "Put one pointer at each end. Every step rules out one element for good and moves that pointer inwards.",
+    "For a sum in a sorted array: too small means the left number can't be in any pair, too large means the right one can't.",
+    "So n steps replace the n² pairs. The hard part in an interview is saying why the dropped element is safe to drop."
+  ],
+  "mistakes": [
+    "Using two pointers for a pair sum on an unsorted array. Sort first, or use a hash map.",
+    "Writing left <= right when a pair needs two different elements.",
+    "Forgetting to skip equal values, so the same answer is listed twice.",
+    "Moving both pointers at once without a reason. Each move needs its own argument."
+  ],
+  "example": {
+    "title": "Worked example: drop repeats from a sorted array, in place",
+    "ask": "Keep one of each value at the front of [1, 1, 2, 2, 2, 3] and return how many there are.",
+    "steps": [
+      "Two pointers that move the same way: one reads, one marks where to write.",
+      "The array is sorted, so a value is new exactly when it differs from the last one written.",
+      "Read 1 and write it. The second 1 is the same: skip. Write 2, skip the other 2s, write 3.",
+      "The front is now 1, 2, 3 and the answer is 3."
+    ]
+  },
+  "say": "The array is sorted, so I put a pointer at each end. Comparing with the target tells me which end can never be part of an answer, and I drop it. That is O(n) time and O(1) extra memory after sorting.",
+  "animation": {
+    "type": "pair-sum",
+    "input": {
+      "values": [
+        2,
+        3,
+        5,
+        8,
+        12,
+        14
+      ],
+      "target": 13
+    }
+  }
+}

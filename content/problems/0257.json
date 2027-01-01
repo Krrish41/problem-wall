@@ -1,0 +1,37 @@
+{
+  "ask": "List every path from the root of a binary tree to a leaf, written like \"7->3->8\".",
+  "spot": [
+    "You need all paths, not only one number. Walk depth first, carry the path along, and take the last step back on the way out."
+  ],
+  "hints": [
+    "What do you need to carry with you while walking down the tree?",
+    "Walk depth first with the path so far. At a leaf, record it.",
+    "walk(node, path): add the value to the path. If node has no children, add the path to the answer. Else add \"->\" and walk each child. Cut the path back to its old length when you leave."
+  ],
+  "why": [
+    "Each leaf is reached by exactly one path, so each is recorded once.",
+    "Remembering the length before adding lets one StringBuilder serve all branches. That is the take-back step."
+  ],
+  "lines": [
+    {
+      "at": "int length = path.length();",
+      "note": "Remember how long the path was before this node."
+    },
+    {
+      "at": "if (node.left == null && node.right == null) {",
+      "note": "Only a leaf ends a path. A node with one child goes on."
+    },
+    {
+      "at": "path.setLength(length);     // take it back",
+      "note": "The other branches start with the same beginning as before."
+    }
+  ],
+  "mistakes": [
+    "Recording at null. A leaf has two empty children, so its path would be listed twice.",
+    "Forgetting to take the step back. The next path then still contains this branch.",
+    "Cutting off exactly one character. Values can have several digits or a minus sign."
+  ],
+  "say": "I walk depth first and keep the path in one StringBuilder. At a leaf I add a copy to the answer. When I leave a node, I cut the builder back to its old length, so the next branch starts clean. Visiting takes O(n), writing the paths O(n times h) in the worst case.",
+  "time": "O(n·h) for writing the paths, h the height",
+  "space": "O(h) besides the answer"
+}

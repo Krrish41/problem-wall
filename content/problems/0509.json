@@ -1,0 +1,34 @@
+{
+  "ask": "Compute the n-th Fibonacci number. The row starts with 0 and 1, and each further number is the sum of the two before.",
+  "spot": [
+    "A value is made from smaller values of the same kind, and they are needed again and again. That is the smallest example of dynamic programming."
+  ],
+  "hints": [
+    "Write down the first numbers by hand. Which ones do you look at for the next?",
+    "Only the last two. So two variables are enough.",
+    "a = 0 and b = 1. Repeat n times: next = a + b, a = b, b = next. Return a."
+  ],
+  "why": [
+    "After i turns a is the number i of the row and b the number i + 1. That holds at the start, and every turn keeps it.",
+    "The plain recursion computes the same numbers many times over. For n = 30 it already makes 2,692,537 calls.",
+    "An array with all numbers works as well, but only the last two boxes are ever read."
+  ],
+  "lines": [
+    {
+      "at": "int a = 0, b = 1;                   // number 0 and number 1",
+      "note": "With this start, n = 0 and n = 1 need no case of their own."
+    },
+    {
+      "at": "int next = a + b;",
+      "note": "It is computed before a changes."
+    }
+  ],
+  "mistakes": [
+    "Writing a = b and then b = a + b. a is the new value by then.",
+    "Returning b. That is the number n + 1.",
+    "Recursion without a memory. The time grows exponentially."
+  ],
+  "say": "Each number depends only on the two before it, so I keep two variables and move them forward n times. That is O(n) time and O(1) memory. Naive recursion is exponential, because it solves the same subproblems again, and a memo would fix that with O(n) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

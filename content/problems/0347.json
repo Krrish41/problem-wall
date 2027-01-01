@@ -1,0 +1,37 @@
+{
+  "ask": "Return the k values that appear most often in an array.",
+  "spot": [
+    "\"The k most frequent\" has two parts: count with a map, then choose the k largest counts."
+  ],
+  "hints": [
+    "What do you need to know about every value before you can choose?",
+    "Count with a hash map. Then keep the k best counts in a min-heap ordered by count.",
+    "Count. For each value: add it to a heap compared by its count, poll when the size passes k. Empty the heap into the answer."
+  ],
+  "why": [
+    "The heap throws out the least frequent of the chosen, so the k most frequent stay.",
+    "Buckets indexed by count, from n down to 1, give O(n). Mention it when asked to do better."
+  ],
+  "lines": [
+    {
+      "at": "for (int x : nums) count.merge(x, 1, Integer::sum);",
+      "note": "merge puts 1, or adds 1 to the count that is there."
+    },
+    {
+      "at": "new PriorityQueue<>(Comparator.comparingInt(count::get));",
+      "note": "The heap holds values but orders them by their count."
+    },
+    {
+      "at": "if (heap.size() > k) heap.poll();",
+      "note": "The value with the smallest count leaves."
+    }
+  ],
+  "mistakes": [
+    "Ordering the heap by the values themselves.",
+    "Sorting all counts without saying that O(n log k) is possible.",
+    "Changing a count while its value is in the heap. Java doesn't sort it in again. Here all counting is finished before."
+  ],
+  "say": "First I count every value with a hash map. Then I keep a min-heap of size k, ordered by count, so the least frequent of the chosen leaves first. That is O(n log k) time and O(n) memory. With buckets indexed by count it is O(n), because no count can be larger than n.",
+  "time": "O(n log k)",
+  "space": "O(n)"
+}

@@ -1,0 +1,10 @@
+.env*
+!.env.example
+*.log
+AGENTS.md
+CLAUDE.md
+HANDOFF.md
+.claude/
+.agents/
+node_modules/
+dist/

@@ -1,0 +1,33 @@
+{
+  "ask": "For each number of an array find the next larger one to its right. After the last place it goes on with the first. -1 if there is none.",
+  "spot": [
+    "\"The next larger one\" is a monotonic stack. The circle means that you walk through the array twice."
+  ],
+  "hints": [
+    "How would you solve it without the circle?",
+    "With a stack of places that wait for a larger number. In the circle, the numbers at the end may still find theirs at the beginning.",
+    "Let i run from 0 to 2 * n - 1 and use nums[i % n]. While the top of the stack is smaller, pop it and note the number. Push i only in the first round. Start with -1 in all answers."
+  ],
+  "why": [
+    "In the second round each waiting place sees all the numbers before it. More isn't needed.",
+    "Nothing new is pushed in the second round, because every place waits already or has its answer.",
+    "Only the largest numbers stay on the stack. They keep -1."
+  ],
+  "lines": [
+    {
+      "at": "int x = nums[i % n];",
+      "note": "i % n starts again at the front in the second round."
+    },
+    {
+      "at": "if (i < n) waiting.push(i);",
+      "note": "Each place waits once."
+    }
+  ],
+  "mistakes": [
+    "Writing the array twice into a new one. It works, but i % n needs no memory.",
+    "Pushing values. Equal numbers then can't be told apart, and the answer needs the place."
+  ],
+  "say": "It is the next greater element with a stack of waiting indices, and because the array is circular I go through it twice with i modulo n. In the second pass I only pop and don't push. Each index is pushed and popped at most once, so it is O(n) time and memory.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

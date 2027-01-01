@@ -1,0 +1,38 @@
+{
+  "ask": "List all subsets of an array in which numbers can occur more than once. No subset may appear twice.",
+  "spot": [
+    "All subsets means backtracking. Equal numbers would give the same subset twice, and sorting puts them side by side so that you can skip them."
+  ],
+  "hints": [
+    "How do two equal subsets come about if the input has two equal numbers?",
+    "Once with the first of them and once with the second, in the same place. So at each place take only the first one of equal numbers.",
+    "Sort. choose(from): note the present choice. Then for i from \"from\": if i > from and nums[i] equals nums[i - 1], skip it. Otherwise add nums[i], call choose(i + 1), and take it out again."
+  ],
+  "why": [
+    "In one call all numbers compete for the same place in the subset. Two equal ones there would lead to the same results.",
+    "i > from means: not the first candidate for this place. So 3, 3 in one subset is still possible, one call deeper.",
+    "Every call notes one subset. So no subset is missing and none comes twice."
+  ],
+  "lines": [
+    {
+      "at": "all.add(new ArrayList<>(chosen));",
+      "note": "A copy. The list itself goes on changing."
+    },
+    {
+      "at": "if (i > from && nums[i] == nums[i - 1]) continue;",
+      "note": "i > from and not i > 0. Otherwise a second 3 could never follow the first."
+    },
+    {
+      "at": "chosen.remove(chosen.size() - 1);",
+      "note": "Take the number back before the next one is tried."
+    }
+  ],
+  "mistakes": [
+    "Forgetting to sort. Equal numbers are then not side by side, and the check misses them.",
+    "Writing i > 0. Subsets with two equal numbers are then missing.",
+    "Collecting everything in a set of lists. It works, but it builds many subsets for nothing."
+  ],
+  "say": "I sort the array and use backtracking: each call records the current subset and then tries every later number as the next element. If a number equals the one before it in the same loop, I skip it, because it would produce the same subsets. There are up to 2 to the n subsets, and copying takes up to n, so it is O(n · 2^n).",
+  "time": "O(n · 2ⁿ)",
+  "space": "O(n) for the calls, without the answer"
+}

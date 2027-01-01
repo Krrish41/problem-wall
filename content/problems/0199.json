@@ -1,0 +1,38 @@
+{
+  "ask": "You stand to the right of a binary tree. List the values you see from top to bottom, one for each level.",
+  "spot": [
+    "One value per level is wanted. That is breadth-first search, level by level."
+  ],
+  "hints": [
+    "How many nodes do you see on each level, and which ones?",
+    "One: the last node of the level. So walk through the tree level by level with a queue.",
+    "Put the root into the queue. As long as the queue isn't empty: remember its size, and take out exactly that many nodes. Put their children in, left before right. The last node of the level goes into the answer."
+  ],
+  "why": [
+    "At the start of each turn the queue holds exactly one level, from left to right.",
+    "The size is read before the children come in. So the levels don't mix.",
+    "The node you see can also lie in the left half, if the right half isn't as deep.",
+    "Depth-first search works too: visit right before left, and note the first node you meet on every new level."
+  ],
+  "lines": [
+    {
+      "at": "if (root != null) queue.add(root);",
+      "note": "ArrayDeque doesn't allow null, and an empty tree gives an empty list."
+    },
+    {
+      "at": "for (int open = queue.size(); open > 0; open--) {",
+      "note": "The size is read once, at the start of the level."
+    },
+    {
+      "at": "if (open == 1) seen.add(node.val);",
+      "note": "The last node of this level, so the one that you see."
+    }
+  ],
+  "mistakes": [
+    "Walking root, right, right, right and nothing else. If the left half is deeper, its lower nodes are missing.",
+    "Counting up to queue.size() in the loop condition. The size changes while the children come in."
+  ],
+  "say": "I do a breadth-first search level by level and take the last node of each level. I read the queue size before each level, so I know where it ends. That is O(n) time and O(w) memory for the widest level. Alternatively a depth-first search that goes right first and records the first node of each depth.",
+  "time": "O(n)",
+  "space": "O(w), w the widest level"
+}

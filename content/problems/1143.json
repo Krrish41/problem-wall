@@ -1,0 +1,38 @@
+{
+  "ask": "You may delete letters from both texts, but not change their order. How long is the longest text that can be left over from both?",
+  "spot": [
+    "Two texts, letters may be left out, the order counts: a table over both texts."
+  ],
+  "hints": [
+    "Look only at the last letters of both texts. What do you know if they are the same?",
+    "Then both belong to the answer: 1 plus the answer for the two texts without them. If they differ, at least one of them is not needed.",
+    "best[i][j] is the answer for the first i and the first j letters. Same letters: best[i-1][j-1] + 1. Otherwise the larger one of best[i-1][j] and best[i][j-1]. Row 0 and column 0 are 0."
+  ],
+  "why": [
+    "If the last letters are the same, using both is never worse than leaving one of them out.",
+    "If they differ, they can't both be the end of the common text. So we may drop one, and we try both ways.",
+    "Every cell needs only cells above and on the left, so the rows can be filled from top to bottom."
+  ],
+  "lines": [
+    {
+      "at": "int[][] best = new int[n + 1][m + 1];           // 0 if one text is empty",
+      "note": "One row and one column more than there are letters. So the borders need no special case."
+    },
+    {
+      "at": "if (text1.charAt(i - 1) == text2.charAt(j - 1)) {",
+      "note": "The letter number i stands at place i - 1."
+    },
+    {
+      "at": "best[i][j] = Math.max(best[i - 1][j], best[i][j - 1]);",
+      "note": "Drop the last letter of the one text or of the other."
+    }
+  ],
+  "mistakes": [
+    "Confusing this with the longest common stretch. Here gaps are allowed, so a cell keeps the best value and doesn't fall back to 0.",
+    "Taking matching letters greedily from the left. With \"cab\" and \"abc\" you would take the c first, and nothing comes after it. But ab has two letters.",
+    "Trying all subsequences of one text. That is 2ⁿ."
+  ],
+  "say": "I compare prefixes. If the last characters match, the answer is one plus the answer for both prefixes without them. If not, I drop one of the two characters and take the better result. Filling the table row by row takes O(n · m) time. I only need the previous row, so the memory can go down to O(m).",
+  "time": "O(n · m)",
+  "space": "O(n · m), or O(m) with two rows"
+}

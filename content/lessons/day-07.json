@@ -1,0 +1,43 @@
+{
+  "title": "Backtracking",
+  "minutes": 11,
+  "spot": [
+    "The question asks for all solutions: every subset, arrangement, combination or path.",
+    "The limits are tiny, such as n up to 10 or 20.",
+    "A solution is built by a series of choices, and a bad choice can be undone."
+  ],
+  "idea": [
+    "Walk a tree of choices depth first. Each node is what has been chosen so far.",
+    "Three lines repeat: choose, go deeper, take the choice back. The same list is used the whole time.",
+    "Stop a branch as soon as it can no longer lead to a solution. That is called pruning."
+  ],
+  "mistakes": [
+    "Adding the list itself to the answers. It changes afterwards, so add a copy.",
+    "Forgetting to remove the last choice after the recursive call.",
+    "Starting every loop at 0 when order does not matter: the same set comes out many times.",
+    "Calling with i + 1 when an element may be used again, or with i when it may not."
+  ],
+  "example": {
+    "title": "Worked example: all correct brackets",
+    "ask": "List every correct string of 3 pairs of brackets.",
+    "steps": [
+      "The choice at each place is an opening or a closing bracket.",
+      "Prune: open only while fewer than 3 are open in total. Close only while more have been opened than closed.",
+      "Every string that reaches length 6 is then correct, and nothing has to be checked afterwards.",
+      "The result is ((())), (()()), (())(), ()(()) and ()()()."
+    ]
+  },
+  "say": "I build the solutions one choice at a time with recursion, and undo each choice before trying the next. I cut branches that can't lead to a solution. The time is the number of solutions times the work to copy one, which is exponential.",
+  "animation": {
+    "type": "combinations",
+    "input": {
+      "values": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "size": 2
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "ask": "Replace every number of an array by the sum of all numbers up to and including it.",
+  "spot": [
+    "Every answer contains the one before it. So carry the sum along instead of adding up again."
+  ],
+  "hints": [
+    "Is any addition repeated if you add up from the start for every position?",
+    "Each answer is the previous answer plus the current number.",
+    "For i from 1 to the end: nums[i] += nums[i - 1]. Return nums."
+  ],
+  "why": [
+    "The running sum up to i is the running sum up to i - 1 plus nums[i].",
+    "Working in the array itself needs no extra memory. In an interview, ask whether the input may be changed."
+  ],
+  "lines": [
+    {
+      "at": "for (int i = 1; i < nums.length; i++) nums[i] += nums[i - 1];",
+      "note": "nums[i - 1] is a running sum already. The loop starts at 1, because the first number is its own sum."
+    }
+  ],
+  "mistakes": [
+    "Adding up from the start for every place. That is O(n²).",
+    "Starting at i = 0 and reading nums[-1].",
+    "Changing the array of the caller without asking."
+  ],
+  "say": "Each running sum is the one before plus the current number. One pass is enough, O(n) time. Here I write into the array itself, so there is no extra memory. If the input must stay as it is, I use a new array.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

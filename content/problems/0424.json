@@ -1,0 +1,38 @@
+{
+  "ask": "In a string of capital letters you may change at most k of them. Find the longest run of one letter you can get.",
+  "spot": [
+    "You look for the longest stretch that is nearly uniform, with at most k exceptions. That is a window with counts inside."
+  ],
+  "hints": [
+    "Take any stretch. Which of its letters would you change, and how many is that?",
+    "A stretch works when its length minus the count of its most common letter is at most k. Grow a window and move its left edge when it stops working.",
+    "Count the letters in the window and remember the highest count seen. For each right: add the letter. If length - highest > k, remove the left letter and move left. The answer is the largest length."
+  ],
+  "why": [
+    "Keep the most common letter, change the others: that costs length - count changes.",
+    "The highest count is never lowered. A stale value can't make the answer wrong, because the answer only grows when a letter reaches a new highest count.",
+    "So the window never shrinks: it slides at its best length until it can grow again."
+  ],
+  "lines": [
+    {
+      "at": "most = Math.max(most, ++count[s.charAt(right) - 'A']);",
+      "note": "The highest count that any letter ever had in the window."
+    },
+    {
+      "at": "if (right - left + 1 - most > k) count[s.charAt(left++) - 'A']--;",
+      "note": "Too many letters to change: the window slides by one. An if is enough, because it never has to shrink below its best length."
+    },
+    {
+      "at": "best = Math.max(best, right - left + 1);",
+      "note": "The window has the best length that was possible so far."
+    }
+  ],
+  "mistakes": [
+    "Counting again all letters of every window.",
+    "Believing that \"most\" has to go down when the left edge moves. A smaller value can't make the answer better.",
+    "Using only one letter as the goal. The most common letter can change along the way."
+  ],
+  "say": "In a window I keep the most common letter and change all others, so it is valid if its length minus the highest count is at most k. I extend it to the right, and when it is not valid I move the left edge by one. The window never gets shorter, so its final size is the answer. That is O(n) time with 26 counters.",
+  "time": "O(n)",
+  "space": "O(1), 26 counters"
+}

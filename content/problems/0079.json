@@ -1,0 +1,41 @@
+{
+  "ask": "Say whether a word can be spelled by walking through neighbouring cells of a letter grid, each cell once.",
+  "spot": [
+    "A word has to be found as a path in a grid, and no cell may be used twice. Depth first search that marks its path and takes the marks back."
+  ],
+  "hints": [
+    "Where can the word start, and what may the next letter be?",
+    "From every cell, search depth first for the next letter. Mark cells on the current path and unmark them when you go back.",
+    "find(r, c, i): if i is the length, true. Fail if outside or the letter differs. Blank the cell, try four neighbours with i + 1, put the letter back, return the result."
+  ],
+  "why": [
+    "Marking only the current path lets another path use the cell again. That is backtracking, not a plain search.",
+    "Each step has at most three new neighbours, which gives the bound."
+  ],
+  "lines": [
+    {
+      "at": "if (i == word.length()) return true;",
+      "note": "Checked before the borders: the last letter was found one step earlier."
+    },
+    {
+      "at": "b[r][c] = '#';                      // on the path",
+      "note": "No letter is equal to #, so the path can't come here again."
+    },
+    {
+      "at": "boolean found = find(b, r + 1, c, word, i + 1)",
+      "note": "With || the search stops at the first neighbour that leads to the end."
+    },
+    {
+      "at": "b[r][c] = letter;                   // take it back",
+      "note": "Another path may need this cell."
+    }
+  ],
+  "mistakes": [
+    "Using a table of visited cells that is never taken back. Later paths are then blocked.",
+    "Returning true before the letter was restored. The grid stays damaged for the caller.",
+    "Starting only at the first matching cell. Every cell with the first letter is a possible start."
+  ],
+  "say": "From every cell I run a depth first search that matches the word letter by letter. I mark the cell while it is on the current path and restore it when I go back. After the first step each cell has at most three new neighbours, so the worst case is the number of cells times 3 to the power of the word's length. The recursion is as deep as the word is long.",
+  "time": "O(cells · 3ᴸ), L the length of the word",
+  "space": "O(L)"
+}

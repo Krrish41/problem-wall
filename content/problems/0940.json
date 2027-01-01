@@ -1,0 +1,38 @@
+{
+  "ask": "Count the different non-empty subsequences of a word. The same text counts once, even if it can be picked in several ways. Return the count modulo 1,000,000,007.",
+  "spot": [
+    "Count all choices, but no text twice. Dynamic programming works if every text belongs to exactly one box."
+  ],
+  "hints": [
+    "In which groups can you put all subsequences, so that none is in two of them?",
+    "By their last letter. So keep 26 counts: how many different ones end with a, with b, and so on.",
+    "For each letter c of the word: every subsequence found so far can get c at its end, and c can stand alone. So the new count for c is 1 plus the sum of all 26 counts. It replaces the old count. At the end add up all 26."
+  ],
+  "why": [
+    "Every text that ends with c can use this latest c. So the new count holds all of them, and the old ones are part of it.",
+    "Replacing instead of adding is what removes the repeats.",
+    "The counts of the other letters don't change, because no new text ends with them."
+  ],
+  "lines": [
+    {
+      "at": "long all = 1;                   // the letter alone",
+      "note": "Like the empty text with c added."
+    },
+    {
+      "at": "end[c - 'a'] = all % mod;",
+      "note": "= and not +=. The texts of the old count are in the new one."
+    },
+    {
+      "at": "return (int) (sum % mod);",
+      "note": "26 counts below the modulus fit easily into a long."
+    }
+  ],
+  "mistakes": [
+    "Adding to the old count. Then the same text is counted several times.",
+    "Collecting all texts in a set. A word with 2,000 letters has far too many.",
+    "Leaving out the modulo until the end. The counts can double with every letter."
+  ],
+  "say": "I group the subsequences by their last letter and keep 26 counts. For a letter c, each subsequence so far can be extended by c, plus c alone, so the new count is one plus the sum of all counts. I overwrite the old value, because those strings are all included, and this avoids duplicates. That is O(26 n) time, which is O(n), and O(1) memory.",
+  "time": "O(n), with 26 steps per letter",
+  "space": "O(1), always 26 counts"
+}

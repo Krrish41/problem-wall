@@ -1,0 +1,33 @@
+{
+  "ask": "Two rows are given: the order in which numbers are pushed, and an order in which they shall be popped. Is this possible with one stack?",
+  "spot": [
+    "You are asked whether a sequence of stack steps can work. So play it through with a real stack."
+  ],
+  "hints": [
+    "When do you have to pop, and when do you have to push?",
+    "If the top is the number that shall come out next, pop it at once. Otherwise only a push can help.",
+    "Push the numbers one by one. After each push: while the top of the stack is popped[next], pop it and raise next. At the end the order is possible exactly if the stack is empty."
+  ],
+  "why": [
+    "All numbers are different. If the right one is on top, waiting brings nothing: a push would only cover it.",
+    "If another one is on top, no pop is allowed. So there is never a choice, and one simulation is enough.",
+    "Each number is pushed once and popped at most once."
+  ],
+  "lines": [
+    {
+      "at": "while (!stack.isEmpty() && stack.peek() == popped[next]) {",
+      "note": "Several numbers can come out in a row. Comparing with an int unboxes the Integer, so == is safe here."
+    },
+    {
+      "at": "return stack.isEmpty();",
+      "note": "What is left lies in the wrong order and never gets out."
+    }
+  ],
+  "mistakes": [
+    "Using if instead of while. Then only one number comes out after each push.",
+    "Comparing two Integer objects with ==. From 128 on this fails, because Java then makes separate objects."
+  ],
+  "say": "I simulate it. I push each number and then pop as long as the top is the next expected one. Popping early is never wrong, because all numbers are different and a push would only bury it. If the stack is empty at the end, the order is valid. Each element goes in and out once, so it is O(n) time and O(n) memory.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

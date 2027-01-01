@@ -1,0 +1,37 @@
+{
+  "ask": "Find the k-th smallest value in a binary search tree.",
+  "spot": [
+    "\"The k-th smallest\" in a search tree: an in-order walk gives the values sorted, so stop at the k-th."
+  ],
+  "hints": [
+    "In which order do you have to visit the nodes so that the values come out sorted?",
+    "Left side, node, right side. Count the nodes and stop at number k.",
+    "Use a stack. Go left as far as you can and push every node. Pop one: this is the next smallest. If it is number k, return its value. Otherwise go to its right child and start again."
+  ],
+  "why": [
+    "The next node to come off the stack always has the smallest value that wasn't visited yet.",
+    "Everything in the stack is larger and waits for its turn.",
+    "With the stack you can stop at once. That takes O(h + k) steps and not O(n)."
+  ],
+  "lines": [
+    {
+      "at": "while (node != null) {",
+      "note": "Down the left edge. The last node pushed is the smallest one."
+    },
+    {
+      "at": "if (--k == 0) return node.val;",
+      "note": "k counts down to the wanted node."
+    },
+    {
+      "at": "node = node.right;",
+      "note": "Everything here lies between this node and the next one in the stack."
+    }
+  ],
+  "mistakes": [
+    "Collecting all values first. It is correct, but visits the whole tree even for k = 1.",
+    "Counting from 0. Here k starts with 1."
+  ],
+  "say": "An in-order walk visits a search tree in sorted order, so I walk with an explicit stack and stop at the k-th node. That is O(h + k) time and O(h) memory. If the question comes often and the tree changes, I would store the size of each subtree in its node, and then it is O(h) per query.",
+  "time": "O(h + k)",
+  "space": "O(h), the height of the tree"
+}

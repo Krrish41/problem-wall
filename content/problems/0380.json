@@ -1,0 +1,38 @@
+{
+  "ask": "Build a set with insert, remove and getRandom, each in O(1) on average. getRandom has to return every element with the same chance.",
+  "spot": [
+    "A random element needs an array with places from 0 to n - 1. Finding a value needs a map. So take both."
+  ],
+  "hints": [
+    "A HashSet can insert and remove. Why is it bad at giving a random element?",
+    "It has no places with numbers. An ArrayList has them, but removing from its middle is O(n). Is the order of the elements important?",
+    "No. So to remove x, write the last element to the place of x and remove the last place. The map holds the place of each value and has to follow."
+  ],
+  "why": [
+    "The list never has gaps. So a random place from 0 to n - 1 gives every element with the same chance.",
+    "Removing at the end of an ArrayList is O(1), because nothing has to move up.",
+    "Only one other element changes its place. So only one entry of the map has to be corrected."
+  ],
+  "lines": [
+    {
+      "at": "Integer place = placeOf.remove(val);",
+      "note": "Gives the place and removes the entry, or null if the value isn't there."
+    },
+    {
+      "at": "int last = values.remove(values.size() - 1);",
+      "note": "The number in the brackets is a place here, and it is the last one."
+    },
+    {
+      "at": "if (place < values.size()) {            // it wasn't the last one itself",
+      "note": "If val was the last element, everything is done already."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the new place of the moved element in the map.",
+    "Not thinking of the case that the removed value is the last one. Then the map could get it back.",
+    "Calling values.remove(val) with an int. Java takes it as a place, not as a value."
+  ],
+  "say": "I store the values in an array list and keep a map from value to index. Insert appends, and getRandom picks a random index. To remove in constant time, I move the last element into the gap, update its index in the map, and drop the last slot. The order doesn't matter, so that is fine. All three are O(1) on average.",
+  "time": "O(1) on average for each method",
+  "space": "O(n)"
+}

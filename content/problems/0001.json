@@ -1,0 +1,38 @@
+{
+  "ask": "Find the two places in an array whose numbers add up to a target. Exactly one pair fits.",
+  "spot": [
+    "You look for a partner of each number, and you know exactly what the partner must be. A hash map finds it in one step."
+  ],
+  "hints": [
+    "You stand at one number. Which other number do you need?",
+    "You need target minus this number. Remember in a map the numbers you have passed, each with its index.",
+    "Go through the array once. Look up target - nums[i] in the map. If it is there, return its index and i. If not, put nums[i] with the index i into the map."
+  ],
+  "why": [
+    "Every pair has a later number. When the loop stands there, the earlier one is in the map already.",
+    "Looking first and storing afterwards means that a number never finds itself.",
+    "A sorted array would allow two pointers, but sorting loses the indices and takes O(n log n)."
+  ],
+  "lines": [
+    {
+      "at": "Map<Integer, Integer> seen = new HashMap<>();   // number, index",
+      "note": "The number is the key, because the number is what we search for."
+    },
+    {
+      "at": "Integer other = seen.get(target - nums[i]);",
+      "note": "An Integer and not an int: get returns null if the number is missing."
+    },
+    {
+      "at": "seen.put(nums[i], i);",
+      "note": "Only now, so that nums[i] can't be its own partner."
+    }
+  ],
+  "mistakes": [
+    "Putting all numbers into the map first and then finding the same place twice, for example 4 with itself for the target 8.",
+    "Returning the numbers. The question asks for their indices.",
+    "Using a set. It knows that the partner exists, but not where."
+  ],
+  "say": "For each number I know which partner I need: the target minus the number. So I go through the array once and keep a hash map from the numbers I have seen to their indices. I look up the partner before I store the current number. That is O(n) time and O(n) memory, and two nested loops would be O(n²).",
+  "time": "O(n) on average",
+  "space": "O(n)"
+}

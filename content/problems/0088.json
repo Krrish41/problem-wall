@@ -1,0 +1,33 @@
+{
+  "ask": "Two sorted arrays are given. The first one has enough empty places at its end for the second one. Merge both into the first array, in order.",
+  "spot": [
+    "Two sorted arrays and free space at the end: two pointers, and fill from the back."
+  ],
+  "hints": [
+    "If you start at the front, what happens to the numbers of the first array that are still needed?",
+    "They would be overwritten. But at the back the places are free. Which number belongs to the last place?",
+    "The larger one of both last numbers. i = m - 1, j = n - 1, to = m + n - 1. As long as j >= 0: write the larger one of nums1[i] and nums2[j] to place to, and move its pointer. If i < 0, take nums2[j]."
+  ],
+  "why": [
+    "The place to write is never to the left of i. There are always as many free places between them as numbers are left in nums2.",
+    "When nums2 is empty, the rest of nums1 stands in the right places already. So the loop can stop."
+  ],
+  "lines": [
+    {
+      "at": "for (int to = m + n - 1; j >= 0; to--) {",
+      "note": "Only nums2 has to be used up. What is left of nums1 stays where it is."
+    },
+    {
+      "at": "if (i >= 0 && nums1[i] > nums2[j]) nums1[to] = nums1[i--];",
+      "note": "The test i >= 0 comes first. nums1 can be used up earlier."
+    }
+  ],
+  "mistakes": [
+    "Merging from the front. You overwrite numbers or have to move everything along.",
+    "Forgetting the case that nums1 is used up first, for example with m = 0.",
+    "Copying nums2 to the end and sorting. It works, but it doesn't use that both are sorted."
+  ],
+  "say": "I fill the first array from the back. I compare the last remaining elements of both arrays and write the larger one to the last free place. Nothing is overwritten that I still need, because the free space is at the end. I stop when the second array is used up. That is O(m + n) time and O(1) extra memory.",
+  "time": "O(m + n)",
+  "space": "O(1)"
+}

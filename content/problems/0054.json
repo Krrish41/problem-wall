@@ -1,0 +1,38 @@
+{
+  "ask": "Read all numbers of a grid in a spiral: along the top to the right, down the right side, back along the bottom, up the left side, and then further inside.",
+  "spot": [
+    "A way around the outside, again and again. Four borders that move inwards."
+  ],
+  "hints": [
+    "What do you know after you have read the top row?",
+    "You never need it again. So top moves down by one. The same is true for the right side, the bottom and the left side.",
+    "While top <= bottom and left <= right: read the top row, top++. Read the right column, right--. If a row is left, read the bottom row backwards, bottom--. If a column is left, read the left column upwards, left++."
+  ],
+  "why": [
+    "Each side is read only between the borders. So no corner comes twice.",
+    "After the first two sides there may be no row or no column left. Without the two extra tests a single row would be read there and back.",
+    "Every cell is read exactly once."
+  ],
+  "lines": [
+    {
+      "at": "for (int c = left; c <= right; c++) out.add(matrix[top][c]);",
+      "note": "The whole top row, with both corners."
+    },
+    {
+      "at": "if (top <= bottom) {",
+      "note": "Is there a row left? top has moved already."
+    },
+    {
+      "at": "if (left <= right) {",
+      "note": "Is there a column left? right has moved already."
+    }
+  ],
+  "mistakes": [
+    "Leaving out the two tests in the middle. With a grid of one row the numbers come twice.",
+    "Moving the borders only at the end of a round. Then the corners come twice.",
+    "Testing only square grids."
+  ],
+  "say": "I keep four boundaries. In each round I read the top row, the right column, the bottom row and the left column, and move each boundary inward right after its side is read. Before the bottom row and the left column I check whether there is still something left. Every cell is read once, so it is O(R · C) time and O(1) memory besides the answer.",
+  "time": "O(R · C)",
+  "space": "O(1) besides the answer"
+}

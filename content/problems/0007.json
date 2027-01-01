@@ -1,0 +1,34 @@
+{
+  "ask": "Turn the digits of a whole number round and keep its sign. Return 0 if the result doesn't fit into an int.",
+  "spot": [
+    "Digits come off the end with % 10 and go onto the result with * 10. The real question is the overflow."
+  ],
+  "hints": [
+    "Take the last digit off x and put it at the end of the result. Which two operations do that?",
+    "digit = x % 10 and out = out * 10 + digit. When does this step leave the range of an int?",
+    "Before each step check out. If it is larger than Integer.MAX_VALUE / 10 or smaller than Integer.MIN_VALUE / 10, return 0. Otherwise out = out * 10 + digit and x = x / 10, until x is 0."
+  ],
+  "why": [
+    "In Java -38 % 10 is -8 and -38 / 10 is -3. So negative numbers need no case of their own.",
+    "After an overflow the wrong number looks normal. So the check has to come before the multiplication.",
+    "out can also be exactly MAX_VALUE / 10. Then the digit decides. But it would be the tenth digit of out and the first one of x, and that is 1 or 2 in an int with ten digits. So it always fits."
+  ],
+  "lines": [
+    {
+      "at": "int digit = x % 10;",
+      "note": "Negative if x is negative."
+    },
+    {
+      "at": "if (out > Integer.MAX_VALUE / 10) return 0;",
+      "note": "Look first, multiply later. The next line is the same for negative numbers."
+    }
+  ],
+  "mistakes": [
+    "Multiplying first and checking for a strange result afterwards.",
+    "Using a long. It works, but the task says that only 32 bits are there.",
+    "Math.abs for the sign. Math.abs(Integer.MIN_VALUE) is still negative."
+  ],
+  "say": "I take the last digit with modulo ten and append it to the result by multiplying with ten. Before I multiply, I check whether the result is already beyond the largest int divided by ten, or below the smallest one divided by ten, and return zero then. In Java this also works for negative numbers. It takes one step per digit, so O(log x) time and O(1) memory.",
+  "time": "O(log x), one step per digit",
+  "space": "O(1)"
+}

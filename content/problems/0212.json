@@ -1,0 +1,42 @@
+{
+  "ask": "Find all words of a list that can be spelled by walking through neighbouring cells of a letter grid, using each cell once per word.",
+  "spot": [
+    "Many words are searched in the same grid. A trie lets one walk look for all of them at the same time."
+  ],
+  "hints": [
+    "Searching each word alone works, as in problem 79. What is done twice when two words begin in the same way?",
+    "Put all words into a trie and walk through grid and trie together. Where the trie has no child for a letter, no word goes on, so turn back.",
+    "Build the trie and store each word at its last node. From every cell: take the child for its letter, or return. If a word is stored there, add it and delete it from the node. Mark the cell, try the four neighbours, take the mark away."
+  ],
+  "why": [
+    "The walk follows only letters that lead to some word. That cuts off most ways after one or two steps.",
+    "Deleting a found word from its node avoids repeats without a set.",
+    "Marks on the grid are taken back on the way out, so the next path may use the cell again."
+  ],
+  "lines": [
+    {
+      "at": "at.word = w;",
+      "note": "The whole word at its last node saves building it letter by letter on the way."
+    },
+    {
+      "at": "if (letter == '#' || from.next[letter - 'a'] == null) return;",
+      "note": "The cell is in use, or no word goes on with this letter."
+    },
+    {
+      "at": "at.word = null;                    // report it only once",
+      "note": "The walk goes on from here, because a longer word may follow."
+    },
+    {
+      "at": "board[r][c] = letter;",
+      "note": "Going back: the cell is free again."
+    }
+  ],
+  "mistakes": [
+    "Running the search of problem 79 once per word. With thousands of words that is too slow.",
+    "Returning as soon as a word is found. \"car\" can go on to \"card\".",
+    "Reporting a word twice because it can be spelled in two ways."
+  ],
+  "say": "I put all words into a trie and start a depth first search from every cell. The search moves through the grid and the trie at the same time and stops when the trie has no child for the letter. Words are stored at their end nodes and removed when found. In the worst case it is O(cells times 4 times 3 to the power of L - 1), with L the longest word.",
+  "time": "O(cells · 4 · 3ᴸ⁻¹), L the longest word",
+  "space": "O(letters of all words)"
+}

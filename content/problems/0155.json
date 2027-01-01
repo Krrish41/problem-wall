@@ -1,0 +1,37 @@
+{
+  "ask": "Build a stack that can also tell its smallest element, with every operation in O(1).",
+  "spot": [
+    "You need a fact about everything on a stack, such as its minimum, and it must survive a pop. Store the fact beside every element."
+  ],
+  "hints": [
+    "One variable for the minimum breaks when that minimum is popped. What would you have to know at that moment?",
+    "When an element is pushed, the minimum of everything below and including it is fixed. Write it beside the element.",
+    "push(val): store the pair of val and the smaller of val and the minimum on top. pop removes the pair. top reads the first part, getMin the second."
+  ],
+  "why": [
+    "An element leaves only after everything above it has left. So the minimum written beside it is right again as soon as it is on top.",
+    "Nothing is searched, so all four operations take O(1)."
+  ],
+  "lines": [
+    {
+      "at": "private final Deque<int[]> stack = new ArrayDeque<>();",
+      "note": "Every entry is a pair: the value and the smallest value up to here."
+    },
+    {
+      "at": "int least = stack.isEmpty() ? val : Math.min(val, stack.peek()[1]);",
+      "note": "The old top already knows the minimum of everything below."
+    },
+    {
+      "at": "return stack.peek()[1];",
+      "note": "No search: the answer lies on top."
+    }
+  ],
+  "mistakes": [
+    "Keeping one minimum in a field. After it is popped you would have to search the whole stack.",
+    "With a second stack that only holds new minimums, pushing on < instead of <=. An equal minimum is then missing after one pop.",
+    "With Integer objects, comparing by ==. It compares objects, not numbers, and fails above 127."
+  ],
+  "say": "With each value I store the minimum of the stack at that moment. What lies below an element can't change while it is there, so that minimum stays right until it is popped. All operations are O(1), and the price is O(n) extra memory.",
+  "time": "O(1) per operation",
+  "space": "O(n)"
+}

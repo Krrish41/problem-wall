@@ -1,0 +1,34 @@
+{
+  "ask": "List all ways to write n pairs of round brackets so that every bracket is closed correctly.",
+  "spot": [
+    "\"List all\" means backtracking. And two small rules keep you from ever writing a wrong text."
+  ],
+  "hints": [
+    "You have written a part. When may an opening bracket come next, and when a closing one?",
+    "An opening one as long as fewer than n were used. A closing one as long as more are open than closed.",
+    "write(text, open, closed): if the text has 2 * n signs, note it. If open < n, add \"(\", go on, and take it away again. If closed < open, add \")\", go on, and take it away again."
+  ],
+  "why": [
+    "With these two rules every started text can be finished. So no step is for nothing.",
+    "Every correct text follows the rules from left to right. So none is missing.",
+    "Two texts from different branches differ in at least one place. So none comes twice."
+  ],
+  "lines": [
+    {
+      "at": "if (open < n) {",
+      "note": "There is still an opening bracket left."
+    },
+    {
+      "at": "if (closed < open) {",
+      "note": "There is something that can be closed."
+    }
+  ],
+  "mistakes": [
+    "Writing all texts with 2 * n signs and checking them afterwards. Most of them are wrong.",
+    "Checking closed < n. This lets \")(\" through.",
+    "Forgetting to take the bracket away before the second case."
+  ],
+  "say": "I build the text sign by sign with backtracking. I may add an opening bracket while fewer than n are used, and a closing one while there are more open than closed. So only valid prefixes are built. The number of results is the n-th Catalan number, which grows roughly like 4 to the n, and each has the length 2n.",
+  "time": "O(4ⁿ / √n)",
+  "space": "O(n) for the calls, without the answer"
+}

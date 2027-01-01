@@ -1,0 +1,33 @@
+{
+  "ask": "Choose two lines of different heights so that the water between them is as much as possible.",
+  "spot": [
+    "You look for the best pair of ends, and width counts. Start with the widest pair and give up width only for a reason."
+  ],
+  "hints": [
+    "Start with the widest pair. The width can only shrink from here. What would have to grow?",
+    "The water is limited by the shorter line. Move the pointer at the shorter one inwards.",
+    "left = 0, right = last. Area = (right - left) * min of the two heights. Keep the largest. Move the shorter side inwards until the pointers meet."
+  ],
+  "why": [
+    "With the shorter line kept, every narrower container using it holds less: less width and no more height. So it can be dropped.",
+    "Moving the taller line can never help, because the shorter one still limits the height."
+  ],
+  "lines": [
+    {
+      "at": "best = Math.max(best, (right - left) * Math.min(height[left], height[right]));",
+      "note": "The water reaches only as high as the shorter line."
+    },
+    {
+      "at": "if (height[left] < height[right]) left++;",
+      "note": "The shorter line has already had its widest partner. It can be dropped."
+    }
+  ],
+  "mistakes": [
+    "Moving the taller line. The width shrinks, and the shorter line still limits the height.",
+    "Confusing this with problem 42. Here only two lines count, and those between them don't matter.",
+    "Saying \"I move the shorter one\" without a reason. The interviewer will ask why this is safe."
+  ],
+  "say": "I start with the two outermost lines, which gives the largest width. The area is limited by the shorter line. With any line further in, that shorter one can only hold less, so I can drop it and move its pointer. Each step drops one line, which makes O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

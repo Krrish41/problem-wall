@@ -1,0 +1,38 @@
+{
+  "ask": "Change one word into another. Each step replaces one letter, and every word on the way has to be in a given list. How many words does the shortest chain have, with both ends? 0 if there is none.",
+  "spot": [
+    "\"The shortest chain of changes\": words are spots, and two words are neighbours if they differ in one letter. Each step costs the same, so it is BFS."
+  ],
+  "hints": [
+    "If words are spots on a map, when does a road lead from one to another?",
+    "When exactly one letter is different. Then you look for the shortest way from the first to the last word.",
+    "Put all words into a set. BFS from the first word: for each of its letters try all 26 letters. If the new word is in the set, take it out of the set and put it into the queue. Count the levels, and return the count when the last word comes out."
+  ],
+  "why": [
+    "BFS reaches the words in the order of their distance. So the first time is the shortest chain.",
+    "Taking a word out of the set marks it as visited.",
+    "Trying 26 letters at each of k places is faster than comparing with every word, if the list is long."
+  ],
+  "lines": [
+    {
+      "at": "Set<String> unused = new HashSet<>(wordList);",
+      "note": "A set, because we ask for words very often. In a list each question would take O(n)."
+    },
+    {
+      "at": "if (unused.remove(next)) queue.add(next);",
+      "note": "remove says whether the word was there: check and mark in one step."
+    },
+    {
+      "at": "letters[i] = old;",
+      "note": "Put the letter back before the next place is tried."
+    }
+  ],
+  "mistakes": [
+    "Counting steps and not words. The chain with both ends is one longer.",
+    "Forgetting that the last word has to be in the list, too. Here the answer is then 0 by itself.",
+    "Searching with wordList.contains."
+  ],
+  "say": "Each word is a node, and words that differ in one letter are connected. BFS from the start gives the shortest chain. I find neighbours by trying 26 letters at every position and looking them up in a hash set, and I remove words from the set when I visit them. With n words of length k that is O(26 · n · k²). A search from both ends would be faster.",
+  "time": "O(n · k²), k the word length",
+  "space": "O(n · k)"
+}

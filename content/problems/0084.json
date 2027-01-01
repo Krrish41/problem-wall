@@ -1,0 +1,43 @@
+{
+  "ask": "Bars of width 1 stand side by side. Find the area of the largest rectangle that fits inside them.",
+  "spot": [
+    "For every bar you need the nearest lower bar on both sides. Two such searches at once are done by one stack of rising heights."
+  ],
+  "hints": [
+    "Take one bar as the height of a rectangle. How far to the left and right can it reach?",
+    "Up to the nearest lower bar on each side. Keep positions with rising heights on a stack: then the lower bar on the left is always the one below.",
+    "For each position, and once more with height 0 at the end: while the top is higher than the new bar, pop it. Its rectangle ends just before the new bar and starts just after the new top, or at 0 if the stack is empty. Keep the largest area. Then push the position."
+  ],
+  "why": [
+    "The largest rectangle is as high as its lowest bar. So it is enough to check one rectangle for every bar.",
+    "When a bar is popped, the new bar is the first lower one on its right, and the bar below it in the stack is the nearest one on its left that isn't higher.",
+    "Of two equal bars the later one gets a width that is too small. The earlier one gets the full width, so the largest area is still found.",
+    "The height 0 at the end pops everything, so no second loop is needed."
+  ],
+  "lines": [
+    {
+      "at": "int now = i == n ? 0 : heights[i];",
+      "note": "An imaginary bar of height 0 after the last one clears the stack."
+    },
+    {
+      "at": "int height = heights[rising.pop()];",
+      "note": "The lowest bar of this rectangle."
+    },
+    {
+      "at": "int left = rising.isEmpty() ? -1 : rising.peek();",
+      "note": "The bar on the left that stops it, or the edge."
+    },
+    {
+      "at": "best = Math.max(best, height * (i - left - 1));",
+      "note": "The width lies between the two bars that stop it."
+    }
+  ],
+  "mistakes": [
+    "Using the position of the popped bar as the left edge. Higher bars before it were popped earlier, and the rectangle reaches over them.",
+    "Forgetting what is still on the stack at the end. In rising heights nothing is ever popped.",
+    "Being off by one in the width. Between the two stopping positions l and r there are r - l - 1 bars."
+  ],
+  "say": "Every bar is the height of one candidate, which reaches to the nearest lower bar on each side. I keep a stack of positions with rising heights. When a lower bar comes, I pop: the new bar is the right border, and the new top is the left border. A height of 0 at the end empties the stack. Each bar is pushed and popped once, so it is O(n).",
+  "time": "O(n)",
+  "space": "O(n)"
+}

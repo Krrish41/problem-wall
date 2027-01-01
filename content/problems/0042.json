@@ -1,0 +1,38 @@
+{
+  "ask": "Given the heights of bars of width 1, say how much rain water stays between them.",
+  "spot": [
+    "Every place depends on the highest bar to its left and to its right. Two pointers need only the lower of the two."
+  ],
+  "hints": [
+    "Look at one position only. What decides how high the water stands above it?",
+    "The water at i reaches the smaller of the highest bar to its left and to its right. Two pointers can know which of the two is smaller.",
+    "Keep left, right and the highest bar seen from each side. Work on the side with the lower current bar: update its highest, add highest - height, move it inwards."
+  ],
+  "why": [
+    "The water above a bar is min(highest on the left, highest on the right) minus its height.",
+    "If the left bar is lower than the right bar, there is a wall on the right at least as high, so the left maximum decides.",
+    "Two arrays of maxima give the same answer with O(n) memory. Say that first, then improve it."
+  ],
+  "lines": [
+    {
+      "at": "if (height[left] < height[right]) {",
+      "note": "On the right there is a bar at least this high. So the left side decides here."
+    },
+    {
+      "at": "leftMax = Math.max(leftMax, height[left]);",
+      "note": "Update first. Then the water can never be negative."
+    },
+    {
+      "at": "water += leftMax - height[left++];",
+      "note": "The water above this bar is settled for good."
+    }
+  ],
+  "mistakes": [
+    "Looking for pools as a whole. It is easier to ask how much water stands above each single bar.",
+    "Updating the maximum after adding the water. A new highest bar would then give a negative amount.",
+    "Starting with this version in an interview. Explain the two arrays of maxima first, then save the memory."
+  ],
+  "say": "Above each bar the water reaches up to the smaller of the highest bar on its left and on its right. I move two pointers inwards and always handle the side with the lower bar, because there its own side's maximum decides. That is one pass with O(1) memory. The version with two arrays of maxima needs O(n).",
+  "time": "O(n)",
+  "space": "O(1)"
+}

@@ -1,0 +1,42 @@
+{
+  "ask": "Store words and look them up, where a dot in the question stands for any one letter.",
+  "spot": [
+    "Words are looked up with wildcards. In a trie a dot means: try every child."
+  ],
+  "hints": [
+    "For a word without dots a trie is enough. What changes at a dot?",
+    "A dot can be any letter, so follow every child that exists. One success is enough.",
+    "find(node, word, i): if the node is null, false. If i is the length, return the mark. If the letter is a dot, try find(child, word, i + 1) for all children. Otherwise go to the one child."
+  ],
+  "why": [
+    "The trie holds only letters that occur, so a dot tries the real possibilities and not all 26 to the power of the dots.",
+    "Recursion remembers where to go on when one child leads nowhere.",
+    "The test for null at the start covers both cases: a missing letter and a missing child at a dot."
+  ],
+  "lines": [
+    {
+      "at": "if (at == null) return false;",
+      "note": "The path has ended. This line covers the normal letter and the dot."
+    },
+    {
+      "at": "if (i == word.length()) return at.word;",
+      "note": "All letters are used. Now a word has to end here."
+    },
+    {
+      "at": "if (c != '.') return find(at.next[c - 'a'], word, i + 1);",
+      "note": "A normal letter has only one way to go."
+    },
+    {
+      "at": "if (find(child, word, i + 1)) return true;",
+      "note": "The first child that works ends the search."
+    }
+  ],
+  "mistakes": [
+    "Returning the result of the first child at a dot. If it is false, the others still have to be tried.",
+    "Answering true at the end of the path without looking at the mark.",
+    "Comparing the question with every stored word. That works, but the time grows with the number of words."
+  ],
+  "say": "I store the words in a trie. Searching is a depth first search: a normal letter follows one child, a dot tries all of them, and at the end a word has to be marked. Without dots it is O(L). In the worst case, with dots everywhere, every node of the trie is visited once.",
+  "time": "O(L) to add or to search without dots, at worst O(N) for N nodes",
+  "space": "O(26 · N)"
+}

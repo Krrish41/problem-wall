@@ -1,0 +1,38 @@
+{
+  "ask": "Merge two sorted linked lists into one sorted list, out of the nodes that are there.",
+  "spot": [
+    "Both inputs are sorted. So the smallest remaining node is always at the front of one of the two lists."
+  ],
+  "hints": [
+    "Which two nodes can be the first one of the result?",
+    "Only the two heads. Take the smaller one, hang it on the end of the result, and ask the same question again.",
+    "Start with a dummy node and a tail that points to it. While both lists have nodes: hang the smaller head on tail.next, move that list on, and move tail on. At the end hang on what is left of the other list. Return dummy.next."
+  ],
+  "why": [
+    "The result stays sorted, because every node we take is the smallest one that is left.",
+    "The dummy node means that the first node needs no case of its own.",
+    "When one list is empty, the rest of the other one is sorted and linked already. One link is enough."
+  ],
+  "lines": [
+    {
+      "at": "ListNode dummy = new ListNode(), tail = dummy;",
+      "note": "dummy stays at the front, tail is always the last node of the result."
+    },
+    {
+      "at": "if (list1.val <= list2.val) {",
+      "note": "<= takes the node of list1 first if both are equal."
+    },
+    {
+      "at": "tail.next = list1 != null ? list1 : list2;",
+      "note": "At most one list still has nodes. If both are empty, this writes null."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the rest of the longer list.",
+    "Forgetting to move tail on. Each new node would then replace the one before.",
+    "Returning dummy instead of dummy.next. The result would start with a 0 that nobody asked for."
+  ],
+  "say": "I keep a dummy node and a tail pointer. I compare the two heads, hang the smaller one on the tail, and move on in that list. When one list is empty, I attach the rest of the other. That is O(n + m) time and O(1) extra memory, because I only change links. This is also the merge step of merge sort.",
+  "time": "O(n + m)",
+  "space": "O(1)"
+}

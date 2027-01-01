@@ -1,0 +1,38 @@
+{
+  "ask": "Say whether a binary tree is a valid binary search tree.",
+  "spot": [
+    "Each node has to fit to all nodes above it, not only to its parent. Hand the allowed range down the tree."
+  ],
+  "hints": [
+    "Is it enough that every node is larger than its left child and smaller than its right child?",
+    "Every node has to lie inside a range that all its ancestors set. Pass the range down.",
+    "check(node, low, high): null is true. If node.val <= low or >= high, false. Then check the left side with high = node.val and the right side with low = node.val."
+  ],
+  "why": [
+    "A node deep in the left part must also be smaller than its grandparents, which comparing with children misses.",
+    "The bounds are long, because a node may hold the smallest or the largest int.",
+    "Another way: an in-order walk of a search tree must give strictly rising values."
+  ],
+  "lines": [
+    {
+      "at": "return check(root, Long.MIN_VALUE, Long.MAX_VALUE);",
+      "note": "The root may hold any int, so the limits lie outside the range of int."
+    },
+    {
+      "at": "if (node.val <= low || node.val >= high) return false;",
+      "note": "Equal values are not allowed either."
+    },
+    {
+      "at": "return check(node.left, low, node.val) && check(node.right, node.val, high);",
+      "note": "Going left lowers the upper limit, going right raises the lower one. The other limit stays."
+    }
+  ],
+  "mistakes": [
+    "Comparing a node only with its two children.",
+    "Using Integer.MIN_VALUE and MAX_VALUE as limits. A node may hold exactly these values.",
+    "Allowing equal values."
+  ],
+  "say": "I pass a range down the tree. On the left, a node's value becomes the upper limit, on the right the lower limit. A node outside its range makes the tree invalid. So each node is checked against all its ancestors. It visits every node once: O(n) time, and O(h) memory for the recursion. An in-order walk that must be strictly increasing works as well.",
+  "time": "O(n)",
+  "space": "O(h), h the height"
+}

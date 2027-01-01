@@ -1,0 +1,49 @@
+{
+  "title": "Binary search",
+  "minutes": 11,
+  "spot": [
+    "The data is sorted, or sorted and then rotated.",
+    "The question asks for the first or last place where something holds.",
+    "The limits are large and the answer has to come in O(log n)."
+  ],
+  "idea": [
+    "Keep a range that is certain to hold the answer. Look at its middle and throw away the half that can no longer hold it.",
+    "It works whenever the answers look like no, no, no, yes, yes: you are looking for the first yes.",
+    "Every step halves the range, so a million elements need about 20 looks."
+  ],
+  "mistakes": [
+    "Writing (lo + hi) / 2, which can overflow an int. Write lo + (hi - lo) / 2.",
+    "Setting lo = mid with a middle that rounds down. With two elements left the loop never ends.",
+    "Mixing two styles: hi = length goes with while (lo < hi), hi = length - 1 goes with while (lo <= hi).",
+    "Forgetting that lo can end at length, when every element is smaller. Check it before reading a[lo]."
+  ],
+  "example": {
+    "title": "Worked example: the first bad version",
+    "ask": "Versions 1 to n are built one after another. From some version on, all are bad. Find that version with few tests.",
+    "steps": [
+      "The answers are good, good, ..., good, bad, bad: one border. So binary search for the first bad one.",
+      "With n = 8 and version 6 as the first bad one, start with lo = 1 and hi = 8.",
+      "mid = 4 is good, so the border is to the right: lo = 5.",
+      "mid = 6 is bad. It may be the first bad one, so keep it: hi = 6.",
+      "mid = 5 is good: lo = 6. Now lo equals hi, and 6 is the answer."
+    ]
+  },
+  "say": "I keep a range that must contain the answer and halve it each step. The condition is false up to some point and true after it, so I am searching for the first true. That takes O(log n) time and O(1) memory.",
+  "animation": {
+    "type": "lower-bound",
+    "input": {
+      "values": [
+        3,
+        7,
+        8,
+        14,
+        18,
+        21,
+        30,
+        44,
+        59
+      ],
+      "target": 20
+    }
+  }
+}

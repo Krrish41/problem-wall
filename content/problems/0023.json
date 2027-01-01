@@ -1,0 +1,38 @@
+{
+  "ask": "Several linked lists are given, each of them sorted. Join their nodes to one sorted list.",
+  "spot": [
+    "Many sorted lists become one: a heap with the first node of each list."
+  ],
+  "hints": [
+    "Which nodes can come next in the result?",
+    "Only the first node of each list. Searching all k of them each time costs O(k). What gives you the smallest one faster?",
+    "Put the first node of every list that isn't empty into a heap sorted by value. As long as it isn't empty: take the smallest, hang it at the end of the result, and put its next node into the heap."
+  ],
+  "why": [
+    "The lists are sorted. So no node can be smaller than all the first nodes.",
+    "The heap holds one node per list at most. So each step costs O(log k).",
+    "The last node taken out has no next one, otherwise that one would be in the heap. So the result ends correctly."
+  ],
+  "lines": [
+    {
+      "at": "if (head != null) fronts.add(head);",
+      "note": "Some lists may be empty. null in a PriorityQueue throws an error."
+    },
+    {
+      "at": "ListNode start = new ListNode(), last = start;",
+      "note": "A helper node in front, so that the first real node is no special case."
+    },
+    {
+      "at": "if (node.next != null) fronts.add(node.next);",
+      "note": "The next one of the same list takes the free place."
+    }
+  ],
+  "mistakes": [
+    "Joining the lists one after the other onto the result. With k lists this is O(n · k), because the result is read again and again.",
+    "Comparing with a.val - b.val. Integer.compare is safe for all values.",
+    "Putting all nodes into the heap at once. It works, but needs O(n) memory and O(n log n)."
+  ],
+  "say": "I keep a min-heap with the current head of each list. I pop the smallest node, append it to the result, and push its successor. Every node goes in and out once, and the heap has at most k entries, so it is O(n log k) time and O(k) memory. Merging the lists in pairs, as in merge sort, has the same time.",
+  "time": "O(n log k), n nodes in k lists",
+  "space": "O(k)"
+}

@@ -1,0 +1,38 @@
+{
+  "ask": "Find a place in an array whose number is larger than both neighbours. Neighbours are always different, and outside the array everything counts as smaller. One such place is enough, in O(log n).",
+  "spot": [
+    "O(log n) without a sorted array: a binary search is possible if one look tells you in which half an answer must lie."
+  ],
+  "hints": [
+    "You stand in the middle and see that the next number on the right is larger. What do you know about the right side?",
+    "Go uphill: the numbers on the right either rise up to the end or fall somewhere. In both cases there is a peak there.",
+    "lo = 0 and hi = n - 1. While lo < hi: if nums[mid] < nums[mid + 1], lo = mid + 1, otherwise hi = mid. Return lo."
+  ],
+  "why": [
+    "The side that goes uphill always holds a peak, because the array counts as falling behind its end.",
+    "If nums[mid] is larger than its right neighbour, mid itself can be the peak. So hi = mid and not mid - 1.",
+    "Nothing is said about the other half. It can also hold peaks, but one is enough."
+  ],
+  "lines": [
+    {
+      "at": "while (lo < hi) {",
+      "note": "With lo < hi, mid + 1 always exists."
+    },
+    {
+      "at": "if (nums[mid] < nums[mid + 1]) lo = mid + 1;",
+      "note": "Uphill to the right. mid itself can't be a peak."
+    },
+    {
+      "at": "else hi = mid;",
+      "note": "mid stays in the game."
+    }
+  ],
+  "mistakes": [
+    "Searching the largest number. That takes O(n), and it isn't asked for.",
+    "Reading nums[mid - 1] as well. It isn't needed and fails for mid = 0.",
+    "Saying that binary search needs a sorted array. It needs only a safe rule for which half to drop."
+  ],
+  "say": "I compare the middle with its right neighbour. If the right one is larger, there must be a peak to the right, because the numbers have to come down at the end at the latest. Otherwise there is one at the middle or to the left. So each step halves the range: O(log n) time, O(1) memory.",
+  "time": "O(log n)",
+  "space": "O(1)"
+}

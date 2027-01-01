@@ -1,0 +1,38 @@
+{
+  "ask": "Two nodes of a binary tree are given. Find the lowest node that has both of them in its subtree. A node counts as part of its own subtree.",
+  "spot": [
+    "Every node needs to know whether one of the two lies on its left, on its right, or both. That is an answer from below."
+  ],
+  "hints": [
+    "You stand at a node. What do the two subtrees have to tell you?",
+    "Whether they contain p or q. If one is on each side, you stand at the answer.",
+    "If the node is empty, or is p, or is q, return it. Ask both sides. If both return a node, return the current node. If only one does, pass it on upwards."
+  ],
+  "why": [
+    "Below the answer, each call passes on the one node it has found. At the answer two of them meet for the first time.",
+    "Above the answer, only one side returns something: the finished answer, which is passed on.",
+    "If p lies above q, the call stops at p. That is right, because p is the answer, and we know that q exists."
+  ],
+  "lines": [
+    {
+      "at": "if (root == null || root == p || root == q) return root;",
+      "note": "Found one, or found nothing. Nobody has to look below p or q."
+    },
+    {
+      "at": "if (left != null && right != null) return root;",
+      "note": "One on each side: they meet here."
+    },
+    {
+      "at": "return left != null ? left : right;",
+      "note": "Pass on what was found. null if there was nothing."
+    }
+  ],
+  "mistakes": [
+    "Comparing values. The task gives nodes, so compare with ==.",
+    "Using the order of a search tree. This tree has none. In a search tree, problem 235, you can walk down without recursion.",
+    "Storing the two ways from the root and comparing them. It is correct, but needs more code and O(h) memory."
+  ],
+  "say": "The function returns p or q if it is found in the subtree, or the common ancestor once it is known. I ask both sides. If both return something, the current node is the lowest common ancestor. Otherwise I pass up the one that isn't null. Each node is visited at most once: O(n) time, O(h) stack.",
+  "time": "O(n)",
+  "space": "O(h), the height of the tree"
+}

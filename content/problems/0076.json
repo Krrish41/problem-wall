@@ -1,0 +1,38 @@
+{
+  "ask": "Find the shortest part of s that contains every character of t, repeats included.",
+  "spot": [
+    "You want the shortest stretch that contains everything you need. Grow a window until it is complete, then shrink it."
+  ],
+  "hints": [
+    "Grow a window until it holds everything. What can you then do with its left side?",
+    "Keep counts of what is still missing. When nothing is missing, shrink from the left until something is.",
+    "need[c] = count in t, missing = length of t. For each right: if need[c]-- > 0, missing--. While missing == 0: record the window; if ++need[s[left]] > 0, missing++; left++."
+  ],
+  "why": [
+    "A count below zero means the window holds more of that character than t needs, so one can be given up.",
+    "For every right end the loop finds the shortest window that still works.",
+    "left and right only move forward, so the walk is linear."
+  ],
+  "lines": [
+    {
+      "at": "if (need[s.charAt(right)]-- > 0) missing--;",
+      "note": "It was needed: one less is missing. The count goes down in any case, below 0 for what is too many."
+    },
+    {
+      "at": "while (missing == 0) {",
+      "note": "The window is complete. Note it and try to make it shorter."
+    },
+    {
+      "at": "if (++need[s.charAt(left++)] > 0) missing++;",
+      "note": "If the count rises above 0, we gave away something we needed."
+    }
+  ],
+  "mistakes": [
+    "Comparing two whole tables in every step. One counter, \"missing\", tells the same.",
+    "Forgetting that a character can be needed more than once.",
+    "Cutting out the text each time a shorter window is found. Keep start and length, and call substring once."
+  ],
+  "say": "I grow a window to the right until it contains all characters of t, with their numbers. Then I shrink it from the left as long as it stays complete and remember the shortest one. A table holds how many of each character are still needed, and a counter tells when nothing is missing. Both edges only move forward, so it is O(n + m).",
+  "time": "O(n + m)",
+  "space": "O(1), a table of 128"
+}

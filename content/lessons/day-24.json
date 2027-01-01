@@ -1,0 +1,33 @@
+{
+  "title": "Dynamic programming with two texts",
+  "minutes": 11,
+  "spot": [
+    "There are two texts or two arrays, and you compare them: what do they share, how far are they apart, does one fit into the other?",
+    "The order of the letters counts, but letters may be left out, added or changed.",
+    "Trying all choices would be 2ⁿ. The lengths, often up to 1,000, allow n · m steps."
+  ],
+  "idea": [
+    "Make a table. Cell (i, j) is the answer for the first i letters of the one text and the first j letters of the other.",
+    "Look only at the two last letters. Are they the same, or not?",
+    "If they are the same, go on from the cell diagonally above. Both letters are used.",
+    "If not, one of them has to give way: look at the cell above (without the last letter of the first text) and at the cell on the left (without that of the second one).",
+    "Row 0 and column 0 stand for an empty text. Write their values down first, they are easy."
+  ],
+  "mistakes": [
+    "Mixing up place and length. Cell (i, j) talks about the letters at the places i - 1 and j - 1.",
+    "Not saying what a cell means. \"Ends exactly here\" and \"somewhere up to here\" are different tables with different answers.",
+    "Returning the last cell when a stretch may end anywhere. Then the answer is the largest cell."
+  ],
+  "example": {
+    "title": "Worked example: the longest stretch that two words share",
+    "ask": "How long is the longest stretch of letters that stands in \"stone\" and in \"tones\" without a gap?",
+    "steps": [
+      "Cell (i, j): how long is the common stretch that ends exactly at letter i of stone and letter j of tones?",
+      "Different letters: 0, because no common stretch ends here. Same letters: 1 more than in the cell diagonally above.",
+      "s is the first letter of stone and the last one of tones: 1. It doesn't grow.",
+      "t and t: 1. Then o and o: 1 + 1 = 2. Then n and n: 3. Then e and e: 4.",
+      "The largest cell is 4. It ends at the letter e, so the stretch is tone."
+    ]
+  },
+  "say": "I use a table where cell i, j is the answer for the first i characters of one string and the first j of the other. If the last characters match, I extend the diagonal cell, otherwise I take the best of the cells above and to the left. The empty prefixes give the base cases. That is O(n · m) time, and two rows are enough for the memory."
+}

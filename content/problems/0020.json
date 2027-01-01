@@ -1,0 +1,38 @@
+{
+  "ask": "Say whether every bracket in a text is closed by one of its own kind, in the right order.",
+  "spot": [
+    "The bracket that was opened last has to be closed first. Last in, first out is a stack."
+  ],
+  "hints": [
+    "When you meet a closing bracket, which of the open ones does it have to fit?",
+    "Only the last one that is still open. Keep the open ones on a stack.",
+    "For an opening bracket, push the closing bracket you expect. For a closing one, the top of the stack must be exactly that sign, and you pop it. At the end the stack must be empty."
+  ],
+  "why": [
+    "Everything above a bracket on the stack was opened later, so it has to be closed earlier.",
+    "Pushing the expected closing sign turns the check into one comparison.",
+    "An empty stack at the end says that nothing was left open."
+  ],
+  "lines": [
+    {
+      "at": "if (c == '(') open.push(')');",
+      "note": "What goes on the stack is what has to come later."
+    },
+    {
+      "at": "else if (open.isEmpty() || open.pop() != c) return false;",
+      "note": "An empty stack means a closing bracket too many. A wrong top means they cross."
+    },
+    {
+      "at": "return open.isEmpty();",
+      "note": "\"((\" passes every step and is still wrong."
+    }
+  ],
+  "mistakes": [
+    "Only counting the brackets. \"([)]\" has the right counts and the wrong order.",
+    "Calling pop on an empty stack. Ask isEmpty first, or a text that starts with \")\" throws an exception.",
+    "Returning true at the end without looking whether brackets are still open."
+  ],
+  "say": "The bracket opened last must be closed first, so I use a stack. For every opening bracket I push the closing one I expect; every closing bracket must be the top of the stack. At the end the stack must be empty. One pass, so O(n) time, and O(n) memory for the stack.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

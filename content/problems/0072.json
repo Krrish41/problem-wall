@@ -1,0 +1,42 @@
+{
+  "ask": "One step can add a letter, remove a letter or replace a letter. How few steps turn the first word into the second one?",
+  "spot": [
+    "Two texts, and the cheapest way from one to the other. That is a table over both, with one cell for each pair of beginnings."
+  ],
+  "hints": [
+    "Look at the last letters of both words. If they are the same, what do they cost?",
+    "Nothing, so go on without both. If they differ, there are three possible last steps: replace, remove, add.",
+    "cost[i][j] is for the first i and the first j letters. Same letters: cost[i-1][j-1]. Otherwise 1 + the smallest of cost[i-1][j-1] (replace), cost[i-1][j] (remove) and cost[i][j-1] (add). Row 0 is j, column 0 is i."
+  ],
+  "why": [
+    "Every way to change the first word has to deal with its last letter in one of these ways. So trying all three finds the cheapest.",
+    "From an empty word you have to add j letters. To an empty word you have to remove i letters. These are the borders.",
+    "Add looks at the left cell: the last letter of the second word is written, and i letters of the first word are still to do."
+  ],
+  "lines": [
+    {
+      "at": "cost[i][j] = i + j;",
+      "note": "One of them is 0. So this is the length of the other beginning."
+    },
+    {
+      "at": "cost[i][j] = cost[i - 1][j - 1];",
+      "note": "The same letter costs nothing."
+    },
+    {
+      "at": "int remove = cost[i - 1][j];",
+      "note": "The last letter of word1 goes away, j letters are still wanted."
+    },
+    {
+      "at": "int add = cost[i][j - 1];",
+      "note": "The last letter of word2 is added, all i letters are still there."
+    }
+  ],
+  "mistakes": [
+    "Leaving the borders at 0. Then changing a word into an empty one would be free.",
+    "Adding 1 although the letters are the same.",
+    "Not knowing which cell means which step. Say it aloud: above is remove, left is add, diagonal is replace."
+  ],
+  "say": "Cell i, j is the smallest number of operations to turn the first i characters of word one into the first j of word two. If the last characters match, I take the diagonal value for free. Otherwise it is one plus the minimum of replace, remove and add, which are the diagonal, the upper and the left cell. The borders are the lengths. O(n · m) time, and two rows would be enough memory.",
+  "time": "O(n · m)",
+  "space": "O(n · m), or O(m) with two rows"
+}

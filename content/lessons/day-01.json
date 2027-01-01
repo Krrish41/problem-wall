@@ -1,0 +1,44 @@
+{
+  "title": "Fast and slow pointers",
+  "minutes": 10,
+  "spot": [
+    "The input is a linked list and the question is about its middle, a cycle, or a node counted from the end.",
+    "You may only use O(1) extra memory, so no set and no copy into an array.",
+    "Every value leads to exactly one next value, even without a list, like i and nums[i]."
+  ],
+  "idea": [
+    "Two pointers walk the same list. One takes one step, the other takes two.",
+    "If the list ends, the fast one gets there when the slow one is half way. That gives you the middle.",
+    "If the list loops, the fast one comes round from behind. Each step it closes the gap by exactly one node, so it can't jump over the slow one. They meet."
+  ],
+  "mistakes": [
+    "Testing only fast.next. Test fast first, then fast.next, or an empty list and an even length crash.",
+    "Comparing slow and fast before the first move. Both start on the head, so you would always report a cycle.",
+    "Comparing values instead of nodes. Two different nodes can hold the same number.",
+    "Forgetting which middle you get. With this loop a list of even length gives the second one."
+  ],
+  "example": {
+    "title": "Worked example: is a number happy?",
+    "ask": "Replace a number by the sum of the squares of its digits, again and again. It is happy if this reaches 1.",
+    "steps": [
+      "Each number leads to exactly one next number, so the numbers form a list.",
+      "For 23 the list is 13, 10, 1. It reaches 1, so 23 is happy.",
+      "For 4 the list is 16, 37, 58, 89, 145, 42, 20, 4. The 4 comes back, so it loops and 4 is not happy.",
+      "So slow moves by one number and fast by two, until fast reaches 1 or the two are equal. No set of seen numbers is needed."
+    ]
+  },
+  "say": "I move one pointer by one node and another by two. Without a cycle the fast one reaches the end. With a cycle it gains one node per step inside the loop, so it has to meet the slow one. That takes O(n) time and O(1) memory.",
+  "animation": {
+    "type": "fast-slow",
+    "input": {
+      "values": [
+        6,
+        3,
+        9,
+        1,
+        5
+      ],
+      "back": 1
+    }
+  }
+}

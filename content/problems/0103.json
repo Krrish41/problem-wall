@@ -1,0 +1,37 @@
+{
+  "ask": "List the values of a binary tree level by level, the first level from left to right, the next from right to left, and so on in turn.",
+  "spot": [
+    "Level by level means a queue. The zigzag changes only how a level is written down, not how the tree is visited."
+  ],
+  "hints": [
+    "Does the order in which you visit the nodes have to change?",
+    "No. Visit every level from left to right, and write every second one down from the other side.",
+    "As long as the queue isn't empty: for every node of the level add its value at the end of a list, or at the front if this level runs backwards. Then change the direction."
+  ],
+  "why": [
+    "The queue always works from left to right. So the children come in the normal order.",
+    "Adding at the front turns a level round without an extra step. In a LinkedList this takes O(1).",
+    "One boolean remembers the direction."
+  ],
+  "lines": [
+    {
+      "at": "LinkedList<Integer> level = new LinkedList<>();",
+      "note": "It is a List for the answer, and it can add at both ends."
+    },
+    {
+      "at": "else level.addFirst(node.val);",
+      "note": "The last node of the level ends up in front."
+    },
+    {
+      "at": "forward = !forward;",
+      "note": "After each level, not after each node."
+    }
+  ],
+  "mistakes": [
+    "Putting the children into the queue the other way round. The level below is then mixed up.",
+    "Using add(0, x) on an ArrayList. Each one moves all others, so a wide level takes O(w²)."
+  ],
+  "say": "It is a normal level-order traversal with a queue. Only the output changes: on every second level I add the values at the front of a linked list, so the level comes out reversed. Each node is handled once, so it is O(n) time and O(w) memory for the widest level.",
+  "time": "O(n)",
+  "space": "O(w), w the widest level"
+}

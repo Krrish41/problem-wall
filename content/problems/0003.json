@@ -1,0 +1,38 @@
+{
+  "ask": "Find the length of the longest unbroken part of a string in which no character appears twice.",
+  "spot": [
+    "You look for the longest unbroken stretch that obeys a rule, here \"no character twice\". That is a sliding window."
+  ],
+  "hints": [
+    "When you meet a character you already have, do you really have to start all over again?",
+    "Keep a window without repeats. When the new character is already inside it, move the left edge just past its last place.",
+    "Remember for every character the index after its last place. For each right: left = max(left, that index for s[right]). Store right + 1 for s[right]. Keep the largest right - left + 1."
+  ],
+  "why": [
+    "The window from left to right never holds a character twice, so each of its lengths is a candidate.",
+    "left only moves forward. That is what Math.max does: an old place of a character, left of the window, must not pull the edge back. Try abba to see it.",
+    "The table has 128 places because the string holds only ASCII characters."
+  ],
+  "lines": [
+    {
+      "at": "int[] after = new int[128];  // index after each character's last place",
+      "note": "0 means that the character hasn't come yet, and then left stays where it is."
+    },
+    {
+      "at": "left = Math.max(left, after[c]);",
+      "note": "Jump behind the last place of this character, but never backwards."
+    },
+    {
+      "at": "after[c] = right + 1;",
+      "note": "If c comes again, the window has to start here or later."
+    }
+  ],
+  "mistakes": [
+    "Writing left = after[c] without the maximum. In \"abba\" the last a would pull left back to 1.",
+    "Writing right - left for the length. Both ends belong to the window, so add 1.",
+    "Mixing up substring and subsequence. Here no character may be skipped."
+  ],
+  "say": "I keep a window without repeated characters. For each character I store the index after its last place. When a character comes again inside the window, the left edge jumps there, and it never moves back. Every character is handled once, so it is O(n) time, and the table has a fixed size.",
+  "time": "O(n)",
+  "space": "O(1), a table of 128 numbers"
+}

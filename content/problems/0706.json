@@ -1,0 +1,38 @@
+{
+  "ask": "Build a map from numbers to numbers yourself, with put, get and remove, without using a finished hash map.",
+  "spot": [
+    "How does a HashMap work inside? An array of buckets, and a short list in each bucket."
+  ],
+  "hints": [
+    "An array is fast if you know the place. How do you get from a key to a place, if the keys are large?",
+    "Take the remainder: key % number of buckets. Different keys can land in the same bucket, so each bucket needs a list.",
+    "To put, go through the list of the bucket. If the key is there, change its value, otherwise hang a new node in front. To remove, let the node before it point past it."
+  ],
+  "why": [
+    "The same key always lands in the same bucket. So you only have to search one short list.",
+    "With as many buckets as keys, a list holds about one node on average. So every method takes O(1) on average.",
+    "If all keys land in one bucket, it is O(n). That is the worst case you should name."
+  ],
+  "lines": [
+    {
+      "at": "private final Node[] buckets = new Node[SIZE];",
+      "note": "Each box is the first node of a linked list, or null."
+    },
+    {
+      "at": "for (Node n = buckets[key % SIZE]; n != null; n = n.next) {",
+      "note": "Only the list of this one bucket."
+    },
+    {
+      "at": "else buckets[key % SIZE] = new Node(key, value, buckets[key % SIZE]);",
+      "note": "The new node becomes the first one, the old first one comes behind it."
+    }
+  ],
+  "mistakes": [
+    "Storing only the value. In a list with several keys you have to know which one a node belongs to.",
+    "Forgetting to look for the key first. Then it stands in the list twice.",
+    "Having no answer to the follow-up questions: a real map doubles the array when it gets too full, and Java turns long lists into trees."
+  ],
+  "say": "I use an array of buckets, and the key modulo the array size gives the bucket. Collisions go into a linked list. Put first looks for the key and updates it, otherwise it adds a node in front. With enough buckets each list is short, so the operations are O(1) on average and O(n) in the worst case. A real hash map also resizes when its load factor gets too high.",
+  "time": "O(1) on average, O(n) in the worst case",
+  "space": "O(n + buckets)"
+}

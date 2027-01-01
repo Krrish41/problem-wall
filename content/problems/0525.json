@@ -1,0 +1,42 @@
+{
+  "ask": "Find the length of the longest stretch of a 0/1 array with as many zeros as ones.",
+  "spot": [
+    "You need a stretch in which two things balance. Count one as +1 and the other as -1, and balance means a sum of 0."
+  ],
+  "hints": [
+    "What would the condition look like if every 0 counted as something else?",
+    "Count 0 as -1. Then the wanted stretches add up to zero, which means two equal running sums.",
+    "Keep the first index of every running sum, with sum 0 at index -1. At each i: if the sum was seen, record i - its first index; if not, remember i."
+  ],
+  "why": [
+    "Two positions with the same running sum have a stretch between them that adds up to zero.",
+    "The longest such stretch needs the earliest place of each sum, so a sum is stored only the first time.",
+    "The starting entry at index -1 covers stretches that begin at the first element."
+  ],
+  "lines": [
+    {
+      "at": "first.put(0, -1);",
+      "note": "The sum 0 exists before the first element, at the imaginary place -1."
+    },
+    {
+      "at": "sum += nums[i] == 1 ? 1 : -1;",
+      "note": "A zero counts as -1. Then equal numbers of both add up to 0."
+    },
+    {
+      "at": "Integer start = first.putIfAbsent(sum, i);",
+      "note": "Returns the old place if the sum is known, and null if it is new. The earliest place stays."
+    },
+    {
+      "at": "if (start != null) best = Math.max(best, i - start);",
+      "note": "The stretch begins just behind start, so its length is i - start."
+    }
+  ],
+  "mistakes": [
+    "Overwriting the place of a sum. The later place gives a shorter stretch.",
+    "Starting the map with sum 0 at place 0. Every stretch from the beginning would be one too short.",
+    "Trying a window. You can't tell whether a longer stretch brings you closer to balance."
+  ],
+  "say": "I count a one as plus one and a zero as minus one. Then a balanced stretch has the sum 0, which means that the running sum is the same before and after it. I store the first place of every running sum in a map, and when a sum comes again I take the distance. That is O(n) time and O(n) memory.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

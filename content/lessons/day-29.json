@@ -1,0 +1,33 @@
+{
+  "title": "Bits",
+  "minutes": 10,
+  "spot": [
+    "Everything comes twice except one, and you may use only O(1) memory.",
+    "The question is about powers of two, about single bits, or about \"and\" and \"or\" over many numbers.",
+    "You need a small set of up to about 20 things. Then one int can hold the whole set, one bit for each thing."
+  ],
+  "idea": [
+    "Xor (^) is 1 where two bits differ. So x ^ x = 0 and x ^ 0 = x, and the order doesn't matter. Pairs cancel out.",
+    "x & (x - 1) removes the lowest 1. If the result is 0, x was a power of two.",
+    "x & -x keeps only the lowest 1. That is how you pick one place where two numbers differ.",
+    "x >> k & 1 reads bit k. 1 << k is the number with only bit k.",
+    "Write two or three small numbers below each other in binary and look at the columns. Each column is a small problem of its own."
+  ],
+  "mistakes": [
+    "Forgetting brackets. == comes before &, so write (x & 1) == 0.",
+    "Mixing up >> and >>>. With a negative number >> keeps filling in 1s from the left, and a loop until 0 never ends.",
+    "Using tricks without an explanation. Say what the xor of all numbers means before you write it."
+  ],
+  "example": {
+    "title": "Worked example: which ticket is missing?",
+    "ask": "There were tickets with the numbers 1 to 6. Five are in the box: 4, 1, 6, 2, 5. Which one is missing? Use O(1) memory.",
+    "steps": [
+      "Take the xor of 1 to 6, and then xor all tickets from the box into it.",
+      "Every ticket in the box then comes twice: once from 1 to 6, once from the box. It cancels out.",
+      "Only the missing one comes once, so it is what remains.",
+      "1 ^ 2 ^ 3 ^ 4 ^ 5 ^ 6 = 7. Then 7 ^ 4 = 3, 3 ^ 1 = 2, 2 ^ 6 = 4, 4 ^ 2 = 6 and 6 ^ 5 = 3.",
+      "Ticket 3 is missing. A sum would work too, but it can overflow. Xor can't."
+    ]
+  },
+  "say": "Xor of a number with itself is zero, and the order doesn't matter, so all pairs cancel and the single value remains. That needs one pass and no extra memory. For other bit problems I look at each bit position on its own. I also use x and x minus one to clear the lowest set bit, and x and minus x to isolate it."
+}

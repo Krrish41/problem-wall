@@ -1,0 +1,42 @@
+{
+  "ask": "Turn round only a part of a linked list, from place left to place right, in one pass. Places start with 1.",
+  "spot": [
+    "Part of a list runs the other way, and the head itself can be in this part. That calls for a dummy node."
+  ],
+  "hints": [
+    "Which node has to be remembered, so that the turned part can be hung in again?",
+    "The one before the part. Then you can take the nodes of the part one by one and put each directly behind it.",
+    "Put a dummy in front and go left - 1 steps to \"before\". first = before.next. Then right - left times: take out the node behind first and put it in directly after before. Return dummy.next."
+  ],
+  "why": [
+    "Each node that is put to the front stands before all earlier ones. That is exactly the reverse order.",
+    "first never moves. It gets pushed back and is the last node of the part at the end, linked to the rest.",
+    "With the dummy, left = 1 works like every other case."
+  ],
+  "lines": [
+    {
+      "at": "ListNode first = before.next;       // will be the last of the part",
+      "note": "It stays the same node in the whole loop."
+    },
+    {
+      "at": "first.next = next.next;",
+      "note": "Take the node behind first out of the list."
+    },
+    {
+      "at": "next.next = before.next;",
+      "note": "It points to the present front of the part. This is not always first!"
+    },
+    {
+      "at": "before.next = next;",
+      "note": "Now it is the new front."
+    }
+  ],
+  "mistakes": [
+    "Writing next.next = first. It is right only the first time.",
+    "Going left steps and not left - 1. Then the node before the part is missed.",
+    "Returning head. If left is 1, another node is the first one now."
+  ],
+  "say": "I put a dummy in front and walk to the node before the section. Then I repeatedly take the node behind the section's original first node and insert it right after \"before\". After right minus left moves the section is reversed and linked at both ends. One pass, O(n) time, O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

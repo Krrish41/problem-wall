@@ -1,0 +1,33 @@
+{
+  "ask": "A graph has edges that go both ways. Is there a way from one given spot to another?",
+  "spot": [
+    "Only yes or no is asked, not the way itself. So it is enough to know who belongs to which group."
+  ],
+  "hints": [
+    "When is there a way between two spots, if you think in groups?",
+    "When both lie in the same group. Each edge joins the groups of its two ends.",
+    "Give each spot a parent, at first itself. For every edge put the leader of one end below the leader of the other. At the end compare the leaders of both spots."
+  ],
+  "why": [
+    "After an edge has joined two groups, everyone in them can reach everyone.",
+    "The order of the edges doesn't matter.",
+    "BFS or DFS from the start answers it as well, in O(V + E). Union-find is the better choice if edges keep coming."
+  ],
+  "lines": [
+    {
+      "at": "for (int[] edge : edges) parent[find(edge[0])] = find(edge[1]);",
+      "note": "Leader below leader. If both are the same, nothing changes."
+    },
+    {
+      "at": "parent[x] = parent[parent[x]];",
+      "note": "On the way up each second spot moves up by one. That keeps later calls short."
+    }
+  ],
+  "mistakes": [
+    "Joining the spots and not their leaders. Groups then fall apart again.",
+    "Searching with DFS and forgetting the visited marks. A loop never ends."
+  ],
+  "say": "I only need connectivity, so I use union-find: every edge joins two groups, and at the end I check whether both nodes have the same root. With path compression each operation is about O(log n) on average at most. Breadth-first search would be just as good for a single question, in O(V + E).",
+  "time": "O((V + E) log V)",
+  "space": "O(V)"
+}

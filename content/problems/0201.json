@@ -1,0 +1,34 @@
+{
+  "ask": "Take all numbers from left to right, both included, and connect them with \"and\" (&). What comes out?",
+  "spot": [
+    "\"And\" over a whole range that can hold billions of numbers. Look at the bits of the two ends, not at all numbers."
+  ],
+  "hints": [
+    "When is a bit of the result 1?",
+    "Only if it is 1 in all numbers. While you count up, the last bits keep changing. Which bits don't change from left to right?",
+    "The ones at the front that are equal in both ends. Shift both to the right until they are equal, and count the steps. Then shift back to the left by that many steps."
+  ],
+  "why": [
+    "If left and right differ at some bit, this bit goes from 0 to 1 on the way. At that moment all bits behind it turn to 0.",
+    "So from the first difference on, each column holds a 0 somewhere, and the result has 0 there.",
+    "An int has 32 bits. So there are at most 31 steps, no matter how long the range is."
+  ],
+  "lines": [
+    {
+      "at": "while (left != right) {             // cut off the last bit of both",
+      "note": "As long as they differ, the last bit can't be 1 in all numbers."
+    },
+    {
+      "at": "return left << shift;",
+      "note": "Puts zeros back where the bits were cut off."
+    }
+  ],
+  "mistakes": [
+    "Running a loop from left to right. With a range up to 2,147,483,647 that is too slow, and i++ overflows at the end.",
+    "Only computing left & right. For 18 and 23 that is 18, but the 20 in between has a 0 where 18 has a 1.",
+    "Forgetting to shift back."
+  ],
+  "say": "The result is the common binary prefix of both ends, followed by zeros. As soon as the two differ at some bit, every lower bit takes the value zero somewhere in the range. So I shift both numbers to the right until they are equal, count the shifts, and shift back. That is at most 31 steps, so O(1).",
+  "time": "O(1), at most 31 steps",
+  "space": "O(1)"
+}

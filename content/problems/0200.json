@@ -1,0 +1,38 @@
+{
+  "ask": "Count the islands in a grid of land and water.",
+  "spot": [
+    "Count connected areas in a grid. One search from every cell that isn't visited yet, and each search finds one area."
+  ],
+  "hints": [
+    "What should happen to the rest of an island once you have counted it?",
+    "Scan the grid. At each piece of land count one island and sink all land connected to it.",
+    "For every cell: if it is \"1\", add one and run sink: if inside and \"1\", set it to \"0\" and call sink on the four neighbours."
+  ],
+  "why": [
+    "Sinking an island as soon as it is counted means none is counted twice.",
+    "Every cell is looked at a constant number of times.",
+    "This changes the grid. If that is not allowed, keep a separate table of visited cells."
+  ],
+  "lines": [
+    {
+      "at": "if (grid[r][c] == '1') {",
+      "note": "Land that is still there belongs to an island that wasn't counted yet."
+    },
+    {
+      "at": "sink(grid, r, c);",
+      "note": "Remove the whole island now, so that none of its cells is counted again."
+    },
+    {
+      "at": "if (g[r][c] != '1') return;",
+      "note": "Water, or land that was sunk already."
+    }
+  ],
+  "mistakes": [
+    "Comparing with the number 1. The grid holds characters, so it is '1'.",
+    "Counting cells instead of islands. The counter goes up only when a new search starts.",
+    "Changing the grid without mentioning it."
+  ],
+  "say": "I go through all cells. When I find land, I count one island and run a depth first search that turns all connected land into water. So each island is counted exactly once. Every cell is visited a constant number of times, which makes O(rows times columns) time. In the worst case the recursion is as deep as the grid has cells.",
+  "time": "O(rows × cols)",
+  "space": "O(rows × cols) for the recursion"
+}

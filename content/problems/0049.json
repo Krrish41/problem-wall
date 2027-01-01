@@ -1,0 +1,34 @@
+{
+  "ask": "Put words into groups, so that all words of a group are made of the same letters.",
+  "spot": [
+    "\"Group what belongs together\" means a map from a key to a list. The work is to find a key that is the same for the whole group."
+  ],
+  "hints": [
+    "What is the same for all words with the same letters?",
+    "Their letters in sorted order. \"stop\" and \"tops\" both become \"opst\".",
+    "For each word: sort its letters, make a text out of them, and add the word to the list that the map holds under this text. Return all lists."
+  ],
+  "why": [
+    "Sorting removes exactly what may differ, the order, and keeps everything else.",
+    "Two words get the same key only if every letter occurs equally often in both.",
+    "For long words the 26 counts work as a key, too. Then a word with k letters takes O(k) and not O(k log k)."
+  ],
+  "lines": [
+    {
+      "at": "String key = new String(letters);",
+      "note": "The char array itself can't be the key, because arrays are compared by identity."
+    },
+    {
+      "at": "groups.computeIfAbsent(key, k -> new ArrayList<>()).add(word);",
+      "note": "Creates the list at the first word of a group and returns the list in any case."
+    }
+  ],
+  "mistakes": [
+    "Using the char array as the key. Every word would get a group of its own.",
+    "Comparing every word with every other one. That is O(n²).",
+    "Writing the counts into a key without a separator: 1 and 11 looks like 11 and 1."
+  ],
+  "say": "All anagrams have the same sorted letters, so I use them as the key of a hash map and collect the words in lists. With n words of up to k letters that takes O(n k log k) time and O(n k) memory. A key out of 26 letter counts would save the log factor.",
+  "time": "O(n · k log k), k the longest word",
+  "space": "O(n · k)"
+}

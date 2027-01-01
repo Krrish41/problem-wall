@@ -1,0 +1,38 @@
+{
+  "ask": "There are some kinds of coins, each as often as you like. In how many ways can you pay an amount? Only the coins count, not their order.",
+  "spot": [
+    "Count the ways to reach a sum with things you may use again: a knapsack with plus."
+  ],
+  "hints": [
+    "You have paid all amounts in every possible way without the 5-coin. Now it is allowed. Which new ways are there for 8?",
+    "All ways to pay 8 - 5 = 3, each with one 5 more. So add the box of 3 to the box of 8.",
+    "ways[0] = 1. For each coin, for each amount from coin upwards: ways[amount] += ways[amount - coin]. The coin loop is the outer one."
+  ],
+  "why": [
+    "The coins come in a fixed order. So 2 + 3 + 3 is counted once, and 3 + 2 + 3 never appears.",
+    "We go from small to large, so the smaller box may hold this coin already. That is how a coin is used several times.",
+    "There is exactly one way to pay 0: no coin. All other ways grow from it."
+  ],
+  "lines": [
+    {
+      "at": "ways[0] = 1;                            // no coin at all",
+      "note": "With 0 here, all boxes would stay 0."
+    },
+    {
+      "at": "for (int coin : coins) {",
+      "note": "Outside. If the amounts were outside, each order would count on its own."
+    },
+    {
+      "at": "for (int sum = coin; sum <= amount; sum++) {",
+      "note": "From small to large: the coin may be used again."
+    }
+  ],
+  "mistakes": [
+    "Swapping the two loops. Then 2 + 3 and 3 + 2 count as two ways. That is the question of problem 377.",
+    "Going from large to small. Then each coin is used once at most.",
+    "Mixing it up with problem 322, which asks for the fewest coins and uses min."
+  ],
+  "say": "I count combinations with an unbounded knapsack. ways[s] is the number of ways to pay s with the coins seen so far. For every coin I go through the amounts upwards and add ways[s minus coin]. With the coins in the outer loop every combination is counted once, no matter in which order. That is O(amount · coins) time and O(amount) memory.",
+  "time": "O(amount · coins)",
+  "space": "O(amount)"
+}

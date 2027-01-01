@@ -1,0 +1,38 @@
+{
+  "ask": "Find the slowest eating speed, in bananas per hour, that finishes all piles within h hours.",
+  "spot": [
+    "You are asked for the smallest speed that is enough. If a speed is enough, every higher one is too, so you can search among the speeds."
+  ],
+  "hints": [
+    "If a speed is fast enough, what do you know about all faster speeds?",
+    "Binary search over the speed, from 1 to the largest pile. Check a speed by adding up the hours each pile takes.",
+    "A pile of p at speed k takes (p + k - 1) / k hours. While lo < hi: mid. If the total hours <= h then hi = mid, else lo = mid + 1. Return lo."
+  ],
+  "why": [
+    "Only one pile can be eaten in an hour, so a pile takes p / k hours rounded up.",
+    "A speed above the largest pile helps nothing, which gives the upper end.",
+    "The total can pass the int range at speed 1, so it is a long."
+  ],
+  "lines": [
+    {
+      "at": "for (int p : piles) hi = Math.max(hi, p);",
+      "note": "At this speed every pile takes one hour. Faster brings nothing."
+    },
+    {
+      "at": "for (int p : piles) hours += (p + mid - 1L) / mid;",
+      "note": "Divides and rounds up, without floating point. The L makes it long."
+    },
+    {
+      "at": "if (hours <= h) hi = mid;",
+      "note": "Fast enough, so mid stays a candidate."
+    }
+  ],
+  "mistakes": [
+    "Adding up all piles and dividing by h. An hour can't be shared between two piles.",
+    "Rounding down instead of up. A rest of one banana costs a whole hour.",
+    "Trying the speeds one by one. The largest pile can be a billion."
+  ],
+  "say": "If a speed is fast enough, every higher speed is as well. So I run a binary search over the speeds from 1 to the largest pile and look for the first that is enough. For one speed I add up the hours, each pile rounded up. That is O(n log m) with m the largest pile, and O(1) memory.",
+  "time": "O(n log m), m the largest pile",
+  "space": "O(1)"
+}

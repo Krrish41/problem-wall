@@ -1,0 +1,38 @@
+{
+  "ask": "In a text of round brackets, find the length of the longest stretch in which every bracket has its partner.",
+  "spot": [
+    "Brackets are matched by a stack. The length of a stretch needs positions, so the stack holds indices and not characters."
+  ],
+  "hints": [
+    "Mark every bracket that never finds a partner. What lies between two such marks?",
+    "A stretch that is valid. So for each closing bracket you need the last place before it that has no partner yet.",
+    "Keep a stack of indices that starts with -1. For \"(\" push the index. For \")\" pop. If the stack is empty now, push this index as the new border. Otherwise the stretch that ends here has the length i minus the top."
+  ],
+  "why": [
+    "After the pop the top is the last place before the valid stretch. So the difference is its length, and stretches next to each other are joined by themselves.",
+    "At the bottom always lies a border: -1 at first, later the last closing bracket without a partner.",
+    "Opening brackets that never close stay on the stack and work as borders too."
+  ],
+  "lines": [
+    {
+      "at": "stack.push(-1);                     // the border before the text",
+      "note": "With it, a stretch from the very beginning gets the right length: i - (-1)."
+    },
+    {
+      "at": "if (stack.isEmpty()) stack.push(i);",
+      "note": "This closing bracket has no partner. No stretch can reach over it."
+    },
+    {
+      "at": "else best = Math.max(best, i - stack.peek());",
+      "note": "The top is the last place that doesn't belong to the stretch."
+    }
+  ],
+  "mistakes": [
+    "Counting pairs and multiplying by 2. In \"()(()\" there are two pairs, but they don't stand side by side.",
+    "Measuring from the bracket that was popped. In \"()()\" this finds only 2 and not 4.",
+    "Starting with an empty stack."
+  ],
+  "say": "I keep a stack of indices with a border at the bottom, minus one at the start. An opening bracket pushes its index. A closing one pops. If nothing is left, it becomes the new border, otherwise the valid stretch that ends here has the length i minus the top. That is O(n) time and O(n) memory. With two counters and a pass from each side it also works in O(1) memory.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

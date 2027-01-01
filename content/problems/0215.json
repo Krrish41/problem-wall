@@ -1,0 +1,33 @@
+{
+  "ask": "Find the k-th largest element of an unsorted array.",
+  "spot": [
+    "You need one element by its rank, not the whole order. A heap of size k does less work than sorting."
+  ],
+  "hints": [
+    "Do you need the whole array in order?",
+    "A min-heap that never holds more than k numbers has the k-th largest on top.",
+    "For each x: add it, and poll when the size passes k. Return the top."
+  ],
+  "why": [
+    "After the loop the heap holds exactly the k largest, and the smallest of them is the answer.",
+    "Quickselect does it in O(n) on average and is worth naming: partition around a random pivot and continue on one side only."
+  ],
+  "lines": [
+    {
+      "at": "PriorityQueue<Integer> heap = new PriorityQueue<>();",
+      "note": "Java's PriorityQueue has the smallest on top, and that is what we need here."
+    },
+    {
+      "at": "if (heap.size() > k) heap.poll();",
+      "note": "Throws out the smallest, so the k largest stay."
+    }
+  ],
+  "mistakes": [
+    "Taking \"k-th largest\" as \"k-th different value\". Equal numbers count separately.",
+    "Putting all n numbers into the heap. It works, but needs O(n) memory and O(n log n) time.",
+    "Not knowing the better answer. Quickselect takes O(n) on average, so name it."
+  ],
+  "say": "I keep a min-heap of size k. Every number goes in, and when there are more than k, the smallest leaves. At the end the top is the k-th largest. That is O(n log k) time and O(k) memory. Quickselect needs O(n) on average, but O(n²) in the worst case.",
+  "time": "O(n log k)",
+  "space": "O(k)"
+}

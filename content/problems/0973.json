@@ -1,0 +1,38 @@
+{
+  "ask": "Given points on a plane, return the k that are closest to the origin, in any order.",
+  "spot": [
+    "You need the k smallest of something, and their order doesn't matter. A heap of size k does it without sorting everything."
+  ],
+  "hints": [
+    "What do you compare? Do you need the real distance, with the square root?",
+    "x² + y² orders the points in the same way. Keep the k best in a heap whose top is the farthest of them.",
+    "Make a max-heap by x² + y². Add every point, and when the heap holds more than k, remove the top. What is left is the answer."
+  ],
+  "why": [
+    "The square root grows with its argument, so leaving it out keeps the order and avoids rounding.",
+    "The top is the weakest of the chosen points. Only it can be pushed out by a new one.",
+    "The heap never holds more than k + 1 points, so every step costs O(log k)."
+  ],
+  "lines": [
+    {
+      "at": "new PriorityQueue<>((a, b) -> Integer.compare(far(b), far(a)));",
+      "note": "b before a turns Java's min-heap into a max-heap: the farthest point is on top."
+    },
+    {
+      "at": "if (heap.size() > k) heap.poll();",
+      "note": "One too many: the farthest leaves."
+    },
+    {
+      "at": "return p[0] * p[0] + p[1] * p[1];",
+      "note": "Fits in an int for coordinates up to 32,767. For larger ones use long."
+    }
+  ],
+  "mistakes": [
+    "Using a min-heap of size k. Its top is the closest point, and that is the one you would throw out.",
+    "Comparing with far(a) - far(b) on large values. Integer.compare can't overflow.",
+    "Sorting all points without saying that a heap needs only O(n log k)."
+  ],
+  "say": "I keep a max-heap of the k closest points so far, ordered by the squared distance. Each new point goes in, and when there are more than k the farthest leaves. That is O(n log k) time and O(k) memory. Quickselect would do it in O(n) on average.",
+  "time": "O(n log k)",
+  "space": "O(k)"
+}

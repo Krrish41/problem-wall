@@ -1,0 +1,34 @@
+{
+  "ask": "Cities are joined by roads without a loop, and one person from each city drives to city 0. Every car has the same number of seats, and people can change into one car on the way. A car needs one litre per road. How many litres are needed at least?",
+  "spot": [
+    "Roads without a loop are a tree. Look at one road at a time: how many people have to use it?"
+  ],
+  "hints": [
+    "Look at a single road. Who has to drive over it?",
+    "Everyone from the part of the tree behind it. With p people and s seats that takes p / s cars, rounded up.",
+    "people(city, from): start with 1 for the city itself and add people(next, city) for every neighbour except from. If the city isn't 0, add the rounded-up number of cars to the fuel. Return the number of people."
+  ],
+  "why": [
+    "Every road towards the capital is used by everyone behind it. So fewer cars than p / s rounded up are impossible.",
+    "And so many are enough: in every city all people get into as few cars as possible.",
+    "So each road can be counted on its own, and the sum is the answer."
+  ],
+  "lines": [
+    {
+      "at": "if (next != from) here += people(next, city);",
+      "note": "from is the city we came from. Without this check the recursion would run back and forth."
+    },
+    {
+      "at": "if (city != 0) fuel += (here + seats - 1) / seats;",
+      "note": "Rounded up with whole numbers. This is the road from this city towards the capital. City 0 has none."
+    }
+  ],
+  "mistakes": [
+    "Dividing without rounding up. 3 people with 2 seats need 2 cars.",
+    "Keeping the fuel in an int. In a chain of 100,000 cities with one seat it is about 5 billion litres.",
+    "Forgetting how deep the recursion can get: in a long chain as deep as there are cities. A queue that removes leaf after leaf avoids it."
+  ],
+  "say": "The roads form a tree rooted at the capital. For each road I count the people in the subtree behind it and need that number divided by the seats, rounded up. One depth-first search returns the subtree sizes and adds up the fuel. That is O(n) time and O(n) memory. For a very long chain I would process the cities from the leaves with a queue, so the call stack can't overflow.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

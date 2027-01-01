@@ -1,0 +1,41 @@
+{
+  "ask": "Rot spreads each minute from rotten oranges to fresh neighbours. Say after how many minutes none is fresh, or -1.",
+  "spot": [
+    "Something spreads step by step from several places at once, and you need the time. Breadth first search, with all starts in the queue."
+  ],
+  "hints": [
+    "All rotten oranges spread at the same time. How can one search start from many places?",
+    "Put every rotten orange into the queue at the start, then do a breadth first search layer by layer.",
+    "Queue all rotten cells and count the fresh ones. While the queue is not empty and fresh > 0: minutes++, take the whole layer, rot its fresh neighbours and queue them. Return -1 if fresh is left."
+  ],
+  "why": [
+    "Breadth first from all sources at once gives every cell its distance to the nearest one.",
+    "Stopping as soon as nothing is fresh avoids counting a last empty minute."
+  ],
+  "lines": [
+    {
+      "at": "if (grid[r][c] == 2) queue.add(new int[] {r, c});",
+      "note": "All rotten oranges start together, in minute 0."
+    },
+    {
+      "at": "while (fresh > 0 && !queue.isEmpty()) {",
+      "note": "Stop when nothing is fresh. Otherwise the last round would count a minute in which nothing happens."
+    },
+    {
+      "at": "for (int left = queue.size(); left > 0; left--) {",
+      "note": "The size is read once. So this loop handles exactly one minute."
+    },
+    {
+      "at": "return fresh == 0 ? minutes : -1;",
+      "note": "A fresh orange that nobody can reach stays fresh."
+    }
+  ],
+  "mistakes": [
+    "Running one search per rotten orange. All of them spread at the same time.",
+    "Using depth first search. It finds some way, not the shortest one.",
+    "Returning one minute too many, or forgetting that a grid without fresh oranges needs 0 minutes."
+  ],
+  "say": "I run a breadth first search from all rotten oranges at once. Each layer of the queue is one minute. I count the fresh ones at the start and lower the count when one rots. When none is left I return the minutes, and if the queue runs empty before that, I return -1. Every cell enters the queue at most once, so it is O(rows times columns).",
+  "time": "O(rows × cols)",
+  "space": "O(rows × cols)"
+}

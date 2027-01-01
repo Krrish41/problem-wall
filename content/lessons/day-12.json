@@ -1,0 +1,44 @@
+{
+  "title": "Tries",
+  "minutes": 10,
+  "spot": [
+    "You have many words and keep asking about their beginnings: search boxes, word lists, word games.",
+    "Many words share a beginning, and you don't want to compare it again for each of them.",
+    "You walk through letters one at a time and want to stop as soon as no word can follow."
+  ],
+  "idea": [
+    "A trie is a tree of letters. Every path from the root spells a beginning, and words with the same beginning share that path.",
+    "A node has up to 26 children, one for each letter, and a mark that says \"a word ends here\".",
+    "To insert, walk letter by letter and create what is missing. To search, walk in the same way and stop when a letter is missing.",
+    "The time depends only on the length of the word. It makes no difference whether 10 or 100,000 words are stored."
+  ],
+  "mistakes": [
+    "Forgetting the mark for the end of a word. After \"card\" you would also find \"car\", though nobody stored it.",
+    "Mixing up the two questions. A word needs the mark at its end, a beginning only needs the path.",
+    "Moving the root itself. Walk with a variable of its own, or the trie loses its start.",
+    "Using a trie for plain lookups of whole words. A HashSet does that with less memory."
+  ],
+  "example": {
+    "title": "Worked example: how many stored words begin with \"ca\"?",
+    "ask": "The words car, card, cat and dog are stored. Answer such questions without looking at every word.",
+    "steps": [
+      "Store in every node how many words pass through it.",
+      "Inserting car, card and cat raises the count of c and of a three times. The r gets 2, the t gets 1.",
+      "For \"ca\" walk from the root to c and on to a. The number there is 3, and that is the answer.",
+      "For \"cow\" there is no o after c, so the walk stops: 0 words.",
+      "That took one step per letter of the question, however many words are stored."
+    ]
+  },
+  "say": "A trie stores words letter by letter, so words with a common beginning share nodes. Every node has an array of 26 children and a flag for the end of a word. Insert and search take O(L) for a word of length L, however many words there are. The price is memory, up to 26 references per node.",
+  "animation": {
+    "type": "trie",
+    "input": {
+      "words": [
+        "car",
+        "card",
+        "cat",
+        "dog"
+      ]
+    }
+  }
+}

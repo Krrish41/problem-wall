@@ -1,0 +1,30 @@
+{
+  "ask": "A sorted array holds equal numbers. Keep each number at most twice, in the same array and in order. Return how many are left.",
+  "spot": [
+    "\"In the same array\" and \"in order\": one pointer reads, one writes. Sorted means that equal numbers stand together."
+  ],
+  "hints": [
+    "You have written some numbers already. How do you know whether one more copy of x is allowed?",
+    "Look two places back in what was written. If x stands there, it is there twice already.",
+    "size = 0. For each x: if size < 2 or nums[size - 2] isn't x, write nums[size] = x and raise size. Return size."
+  ],
+  "why": [
+    "The written part is sorted. If x stands two places back, it also stands one place back.",
+    "The writer is never ahead of the reader. So nothing unread is overwritten.",
+    "With \"size - k\" and \"size < k\" the same code allows k copies. Write 1 and you have the easy version."
+  ],
+  "lines": [
+    {
+      "at": "if (size < 2 || nums[size - 2] != x) {",
+      "note": "Compare with what was written, not with what was read."
+    }
+  ],
+  "mistakes": [
+    "Comparing with nums[i - 2] of the input. This place may have been overwritten.",
+    "Counting copies in a map. It isn't wrong, but the order does it without memory.",
+    "Removing with a shift of all the others. That is O(n²)."
+  ],
+  "say": "I use a write position. A number is written if it differs from the one two places before the write position, because then it is there at most once so far. Since the array is sorted, that check is enough. One pass, O(n) time and O(1) memory, and it works for any k.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

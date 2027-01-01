@@ -1,0 +1,32 @@
+{
+  "title": "What a tree call returns",
+  "minutes": 10,
+  "spot": [
+    "The question is about a whole tree, and the answer for a node follows from the answers of its two subtrees.",
+    "You want the best something in a tree: the longest, the largest, the deepest.",
+    "A node has to know something about what lies below it before it can decide."
+  ],
+  "idea": [
+    "Write a function for one node and trust it for the children. Say in one sentence what it returns. This sentence is the whole solution.",
+    "First come the two calls, then the node itself. So the answers move up from the leaves to the root.",
+    "An empty node needs an answer too: 0 for a depth or a sum, true for \"everything is fine\", null for \"not found\".",
+    "Often the parent needs something else than the task asks for. Then the function returns what the parent needs, and the answer is collected in a field."
+  ],
+  "mistakes": [
+    "Mixing up what is returned and what is collected. Write both down as a sentence before you write code.",
+    "Calling a second recursive function in every node, for example a height. In a long chain this makes O(n²).",
+    "Forgetting the field from the last call. Set it at the start of the public method."
+  ],
+  "example": {
+    "title": "Worked example: the largest sum of one subtree",
+    "ask": "Each node of a tree holds a number, also negative ones. A subtree is a node with everything below it. Which subtree has the largest sum?",
+    "steps": [
+      "What does a parent need from a child? The sum of everything below it. So sum(node) returns this, and an empty node returns 0.",
+      "sum(node) = node.val + sum(left) + sum(right).",
+      "The task asks for something else: the largest of all these sums. So a field best gets compared in every node.",
+      "In our tree the leaves give 4, -6 and 5. The node 2 above 4 and -6 gives 0. The node 3 above 5 gives 8.",
+      "The root -1 gives -1 + 0 + 8 = 7. So the best subtree is the one at 3, with the sum 8."
+    ]
+  },
+  "say": "I define what the function returns for one node, usually a fact about its subtree that the parent needs. The children are solved first, then I combine both answers at the node. If the final answer is different from that return value, I keep it in a field and update it at each node. Every node is visited once, so it is O(n) time and O(h) stack."
+}

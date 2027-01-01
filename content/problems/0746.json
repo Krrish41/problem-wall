@@ -1,0 +1,38 @@
+{
+  "ask": "Every stair has a price that you pay when you step off it. You climb one or two stairs at a time and may start on stair 0 or stair 1. What is the cheapest way to get past the last stair?",
+  "spot": [
+    "A cheapest way, and the last step has only two choices. You know it from the lesson of day 13."
+  ],
+  "hints": [
+    "You stand on stair i. From where did you come?",
+    "From stair i - 1 or i - 2, and you paid there. So two earlier results are enough.",
+    "The cheapest way to stairs 0 and 1 is free. After that: now = min(last + cost[i-1], before + cost[i-2]). Go on up to i = n, the place after the last stair."
+  ],
+  "why": [
+    "The price is paid when you leave a stair. So you may start on the first two for nothing.",
+    "The goal is place n and not n - 1. You can reach it from both of the last stairs.",
+    "Each result needs only the two before it. Two variables replace the array."
+  ],
+  "lines": [
+    {
+      "at": "int before = 0, last = 0;                // standing on 0 or 1 is free",
+      "note": "before belongs to i - 2, last belongs to i - 1."
+    },
+    {
+      "at": "for (int i = 2; i <= cost.length; i++) {",
+      "note": "Up to n itself, because the goal is behind the last stair."
+    },
+    {
+      "at": "int now = Math.min(last + cost[i - 1], before + cost[i - 2]);",
+      "note": "Pay the stair you come from."
+    }
+  ],
+  "mistakes": [
+    "Returning the result for the last stair. The goal is one further.",
+    "Always stepping on the cheaper of the next two stairs. The prices behind it count as well.",
+    "Mixing both ways of counting: paying when you arrive and paying when you leave."
+  ],
+  "say": "Let f(i) be the cheapest cost to stand on step i without having paid for it yet. I come from i minus 1 or i minus 2 and pay there, so f(i) is the minimum of those two sums. f(0) and f(1) are zero, and the answer is f(n). Two variables are enough, so it is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

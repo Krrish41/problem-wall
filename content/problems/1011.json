@@ -1,0 +1,37 @@
+{
+  "ask": "Find the smallest ship capacity that carries all packages, in their order, within a given number of days.",
+  "spot": [
+    "You want the smallest capacity that is enough, and a larger one is always enough as well. Search among the capacities, not in the array."
+  ],
+  "hints": [
+    "Can you check quickly whether a given capacity is enough?",
+    "Load greedily day by day. Binary search the capacity between the heaviest package and the total weight.",
+    "lo = the largest weight, hi = the sum. For mid: days = 1, load = 0. For each w: if load + w > mid, days++ and load = 0; load += w. If days <= limit, hi = mid, else lo = mid + 1."
+  ],
+  "why": [
+    "Filling each day as far as possible never needs more days than any other way of loading.",
+    "Below the heaviest package nothing works, and the total weight always works in one day."
+  ],
+  "lines": [
+    {
+      "at": "lo = Math.max(lo, w);",
+      "note": "The heaviest package has to fit, so nothing smaller is worth a try."
+    },
+    {
+      "at": "if (load + w > mid) {",
+      "note": "It doesn't fit any more: the ship sails, and a new day begins."
+    },
+    {
+      "at": "if (used <= days) hi = mid;",
+      "note": "Enough, but perhaps a smaller ship is enough too."
+    }
+  ],
+  "mistakes": [
+    "Sorting the packages. Their order is fixed.",
+    "Starting with lo = 1. A package heavier than the capacity would never fit, and the counted days would be wrong.",
+    "Starting the count of days at 0. The last load belongs to a day as well."
+  ],
+  "say": "If a capacity is enough, every larger one is too. So I run a binary search between the heaviest package and the total weight. For one capacity I load greedily: each day as much as fits, in order, and count the days. That is O(n log s), with s the total weight, and O(1) memory.",
+  "time": "O(n log s), s the total weight",
+  "space": "O(1)"
+}

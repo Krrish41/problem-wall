@@ -1,0 +1,44 @@
+{
+  "title": "Prefix sums",
+  "minutes": 11,
+  "spot": [
+    "You need the sum of many stretches, or of stretches you don't know yet.",
+    "The question counts or finds subarrays with an exact sum, and numbers may be negative, so a window fails.",
+    "A condition such as \"as many zeros as ones\" can be written as a sum."
+  ],
+  "idea": [
+    "Let p[i] be the sum of the first i numbers. The stretch from i to j then has the sum p[j] - p[i].",
+    "To find stretches with the sum k, ask at every j: how often has p[j] - k been seen before?",
+    "A hash map of the sums seen so far answers that at once. It starts with the sum 0, seen once: the empty beginning."
+  ],
+  "mistakes": [
+    "Leaving out the starting entry, sum 0. Stretches that begin at the first element are then missed.",
+    "Adding the current sum to the map before looking it up. With k = 0 it counts the empty stretch.",
+    "Storing the last place of a sum when the longest stretch needs the first place.",
+    "Using a sliding window although numbers can be negative."
+  ],
+  "example": {
+    "title": "Worked example: many questions about range sums",
+    "ask": "For [3, 1, 4, 1, 5] answer quickly: what is the sum from index i to index j?",
+    "steps": [
+      "Build p once: 0, 3, 4, 8, 9, 14.",
+      "The sum from i to j is p[j + 1] - p[i].",
+      "From index 1 to 3: p[4] - p[1] = 9 - 3 = 6, which is 1 + 4 + 1.",
+      "Building costs O(n), every question afterwards O(1)."
+    ]
+  },
+  "say": "I keep a running sum. A subarray ending here has the sum k exactly when an earlier running sum equals the current one minus k, so I count the earlier sums in a hash map. One pass, O(n) time and O(n) memory.",
+  "animation": {
+    "type": "prefix-sum",
+    "input": {
+      "values": [
+        1,
+        4,
+        -2,
+        3,
+        2
+      ],
+      "k": 5
+    }
+  }
+}

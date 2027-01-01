@@ -1,0 +1,38 @@
+{
+  "ask": "In a binary search tree exactly two nodes have their values swapped. Put them right without a change to the shape of the tree.",
+  "spot": [
+    "A search tree visited in order gives a sorted row. Two swapped values show up as places where the row falls."
+  ],
+  "hints": [
+    "Visit the tree in order and write down the values. What would a correct tree give, and what do you see here?",
+    "The row rises except at one or two places. At the first fall the larger value is wrong, at the last fall the smaller one.",
+    "Walk in order and keep the node before. If its value is larger than the current one: set first to the node before, but only the first time, and set second to the current node every time. After the walk swap the values of first and second."
+  ],
+  "why": [
+    "The large value that stands too early is larger than the one behind it. So it is the front one at the first fall.",
+    "The small value that stands too late is smaller than the one before it. So it is the back one at the last fall.",
+    "If the two are neighbours in the row, there is only one fall, and it names both of them."
+  ],
+  "lines": [
+    {
+      "at": "if (before != null && before.val > node.val) {",
+      "note": "A fall: in a correct tree the row only rises."
+    },
+    {
+      "at": "if (first == null) first = before;",
+      "note": "Only at the first fall."
+    },
+    {
+      "at": "second = node;",
+      "note": "At every fall, so the last one wins. This also covers two neighbours."
+    }
+  ],
+  "mistakes": [
+    "Waiting for a second fall. With two neighbours there is none, and second would stay empty.",
+    "Comparing each node only with its children. A value can be wrong far away from there.",
+    "Moving nodes. It is enough to swap the two values."
+  ],
+  "say": "An in-order walk of a search tree is sorted, so two swapped values create one or two drops. The first wrong node is the larger one of the first drop, the second is the smaller one of the last drop. I keep the previous node while I walk, remember these two, and swap their values. O(n) time and O(h) stack. With Morris traversal it would be O(1) memory.",
+  "time": "O(n)",
+  "space": "O(h), the height of the tree"
+}

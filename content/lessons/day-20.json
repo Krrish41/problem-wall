@@ -1,0 +1,33 @@
+{
+  "title": "Shortest ways with BFS",
+  "minutes": 10,
+  "spot": [
+    "The fewest steps, moves or changes are wanted, and every step costs the same.",
+    "There is a start, a goal, and a rule that says what can follow: a neighbour cell, another word, another number.",
+    "Nobody speaks of a graph. But the states are its spots, and the steps are its edges."
+  ],
+  "idea": [
+    "Breadth-first search reaches everything in the order of its distance: first all with 1 step, then all with 2, and so on.",
+    "So the first time you reach a spot is the shortest way to it. It never has to be looked at again.",
+    "Mark a spot as visited when it goes into the queue, not when it comes out. Otherwise it gets in several times.",
+    "The work is to find the states. Ask: what do I have to know to make the next step? This, and nothing more, is one state."
+  ],
+  "mistakes": [
+    "Using depth-first search. It finds a way, but not the shortest one.",
+    "Marking too late. The queue then fills with copies.",
+    "Using BFS when steps cost different amounts. That is a task for Dijkstra on day 22.",
+    "Counting spots when steps are asked for, or the other way round. Try it with the smallest example."
+  ],
+  "example": {
+    "title": "Worked example: from 3 to 10",
+    "ask": "You hold the number 3 and want 10. A step doubles the number or takes 1 away, and it must stay between 0 and 20. How many steps are needed at least?",
+    "steps": [
+      "The state is the number itself. From x you can go to 2 * x and x - 1.",
+      "Distance 1: 6 and 2.",
+      "Distance 2: 12 and 5 from the 6, 4 and 1 from the 2.",
+      "Distance 3: from 12 comes 11, and 24 is too large. From 5 comes 10, the goal.",
+      "So 3 steps: 3, 6, 5, 10. Doubling as long as possible takes 4: 3, 6, 12, 11, 10."
+    ]
+  },
+  "say": "I model the problem as an unweighted graph: the states are the nodes and the allowed moves are the edges. Breadth-first search visits states in order of distance, so the first time I reach the target is the shortest way. I mark states when I add them to the queue. It takes O(V + E) time and O(V) memory."
+}

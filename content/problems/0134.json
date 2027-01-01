@@ -1,0 +1,38 @@
+{
+  "ask": "Petrol stations lie on a circle. At station i you get gas[i], and the way to the next one costs cost[i]. The tank is empty at first. At which station can you start and get round once? Return -1 if there is none.",
+  "spot": [
+    "A round trip, and every start would be one try of its own. Look for a reason to throw away many starts at once."
+  ],
+  "hints": [
+    "You start at 0 and run dry on the way after station 3. Should you try station 1 next?",
+    "No. You came to station 1 with 0 or more in the tank and still didn't make it. With an empty tank it can't get better. So go on with station 4.",
+    "Keep tank and total. For each i, add gas[i] - cost[i] to both. If tank < 0: start = i + 1 and tank = 0. At the end return -1 if total < 0, otherwise start."
+  ],
+  "why": [
+    "If you run dry between start and i, no station in between is a better start. So each station is looked at only once.",
+    "If all the petrol together covers all the ways, the rest after the last start is enough for the debts of the part before it.",
+    "If the total is below 0, no start can work."
+  ],
+  "lines": [
+    {
+      "at": "total += left;",
+      "note": "The balance of the whole circle. It decides between -1 and a start."
+    },
+    {
+      "at": "if (tank < 0) {                 // no start up to i gets past i",
+      "note": "All stations from start to i are out at once."
+    },
+    {
+      "at": "return total < 0 ? -1 : start;",
+      "note": "With total >= 0 there is always a start, and it is the last one we set."
+    }
+  ],
+  "mistakes": [
+    "Trying each start with a full round. That is O(n²).",
+    "Starting at the station with the most petrol. The way after it may be the most expensive one.",
+    "Walking round the circle a second time. The total already says that it works."
+  ],
+  "say": "If the total gas is less than the total cost, it is impossible. Otherwise a solution exists. I go once through the stations and keep the tank. If it drops below zero at i, no station from the current start to i can work, because each of them was reached with at least an empty tank. So the next candidate is i plus one. That is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

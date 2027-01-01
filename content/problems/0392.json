@@ -1,0 +1,34 @@
+{
+  "ask": "Can you delete some letters of t, without changing the order of the others, so that s is left?",
+  "spot": [
+    "One text has to fit into the other with gaps, and the order counts. One pointer per text is enough."
+  ],
+  "hints": [
+    "You read t from left to right and wait for the first letter of s. What do you do when it comes?",
+    "Take it at once and wait for the next letter of s. Taking it later can never help.",
+    "next = 0. For each letter of t: if it equals s[next], raise next. At the end s fits if next is the length of s."
+  ],
+  "why": [
+    "The earliest possible place leaves the most of t for the remaining letters. So taking a letter at once is never wrong.",
+    "An empty s is always inside. next starts at 0, which is its length already.",
+    "Each letter of t is looked at once at most."
+  ],
+  "lines": [
+    {
+      "at": "for (int i = 0; i < t.length() && next < s.length(); i++) {",
+      "note": "Stops as soon as s is complete. Without the second test s.charAt(next) would fail."
+    },
+    {
+      "at": "return next == s.length();",
+      "note": "Was every letter of s found?"
+    }
+  ],
+  "mistakes": [
+    "Using indexOf from the start for every letter. Then the order is lost.",
+    "Comparing sets or counts of letters. They don't know the order either.",
+    "Having no answer to the follow-up question: many texts s and the same t. Store the places of each letter of t in a sorted list, then find each next place with a binary search."
+  ],
+  "say": "I walk through t with one pointer and keep a second pointer on the next character of s that I need. If they match, I move on in s. Taking the earliest match is safe, because it leaves the most characters for the rest. That is O(n) time in the length of t and O(1) memory.",
+  "time": "O(n), n is the length of t",
+  "space": "O(1)"
+}

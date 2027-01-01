@@ -1,0 +1,42 @@
+{
+  "ask": "Evaluate a text with numbers, +, -, spaces and round brackets.",
+  "spot": [
+    "Brackets can lie inside brackets. Before you go into one, the work outside has to be put aside, and a stack does that."
+  ],
+  "hints": [
+    "What do you have to remember when a bracket opens, and when do you need it again?",
+    "The sum so far and the sign before the bracket. Inside, start again with 0. When the bracket closes, its value counts like one number.",
+    "Keep sum, sign and the number you are reading. At + or -, add sign * number to the sum and set the new sign. At \"(\" push sum and sign, then start with 0 and plus. At \")\" finish the sum, multiply it by the sign from the stack and add the old sum."
+  ],
+  "why": [
+    "With only + and -, everything in one pair of brackets can be added from left to right.",
+    "The stack gives back the work outside in the right order, because the bracket opened last closes first.",
+    "A minus before a number, as in -(2 + 3), works by itself: an empty number counts 0."
+  ],
+  "lines": [
+    {
+      "at": "if (Character.isDigit(c)) number = number * 10 + (c - '0');",
+      "note": "Numbers can have several digits."
+    },
+    {
+      "at": "outside.push(sum);",
+      "note": "First the sum and then the sign, so the sign comes off first."
+    },
+    {
+      "at": "sum = outside.pop() * (sum + sign * number);",
+      "note": "The last number in the bracket still has to be added. Then the sign before the bracket is applied."
+    },
+    {
+      "at": "return sum + sign * number;",
+      "note": "The same at the end: the last number is still waiting."
+    }
+  ],
+  "mistakes": [
+    "Forgetting the last number, because no operator follows it.",
+    "Not starting again with sum 0 and sign plus after an opening bracket.",
+    "Using an evaluator that is built into a library. The task is to write one."
+  ],
+  "say": "I read the text once and keep the sum so far, the current sign and the current number. When a bracket opens, I push the sum and the sign and start again at zero. When it closes, I multiply the inner result by the saved sign and add it to the saved sum. It is O(n) time, and the stack is as deep as the brackets are nested.",
+  "time": "O(n)",
+  "space": "O(n)"
+}

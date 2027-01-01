@@ -1,0 +1,34 @@
+{
+  "ask": "Hike over a grid of heights from the upper left to the lower right corner. The effort of a way is its largest difference in height between two cells in a row. Find the smallest effort.",
+  "spot": [
+    "A best way through a grid with costs. The cost of a way is its largest step and not the sum, and it never gets smaller on the way. So Dijkstra still works."
+  ],
+  "hints": [
+    "You know the effort up to a cell. What is the effort up to its neighbour over this cell?",
+    "The larger one of the effort so far and the new step. Always go on from the cell with the smallest effort.",
+    "A priority queue with effort, row and column, starting with 0 at the corner. Take out the smallest. If it is the goal, return its effort. For each neighbour compute max(effort, step). If this is smaller than what is known for it, note it and add it."
+  ],
+  "why": [
+    "An effort can only stay equal or grow. So the cell that comes out first can't be reached in a better way later.",
+    "When the goal comes out, every other way to it has at least this effort.",
+    "Another good answer: guess an effort with binary search and check with BFS whether it is enough."
+  ],
+  "lines": [
+    {
+      "at": "if (r == rows - 1 && c == columns - 1) return now[0];",
+      "note": "Return when it comes out, not when it goes in."
+    },
+    {
+      "at": "int next = Math.max(now[0], climb);",
+      "note": "The only difference to the usual Dijkstra, which has a plus here."
+    }
+  ],
+  "mistakes": [
+    "Adding up the differences. The effort is the largest single step.",
+    "Going only right and down. The best way can lead back.",
+    "Returning as soon as the goal is seen for the first time."
+  ],
+  "say": "The cost of a path is its maximum step, and it never decreases along the path, so Dijkstra works if I combine with max instead of plus. I pop the cell with the smallest effort and relax its four neighbours. When the target is popped, its effort is the answer. For R times C cells that is O(R C log(R C)).",
+  "time": "O(n log n), n the number of cells",
+  "space": "O(n)"
+}

@@ -1,0 +1,33 @@
+{
+  "ask": "Say whether a target is in a matrix whose rows are sorted and each start above the end of the row before.",
+  "spot": [
+    "Row after row the numbers only grow. So the matrix is one long sorted array, and binary search works on it."
+  ],
+  "hints": [
+    "If you wrote the rows one after another, what would you have?",
+    "One sorted list of rows times columns numbers. Binary search it, and turn an index back into a row and a column.",
+    "lo = 0, hi = rows * cols - 1. For mid the value is matrix[mid / cols][mid % cols]. Search as usual."
+  ],
+  "why": [
+    "Because every row starts above the end of the one before, reading row by row gives one sorted sequence.",
+    "Dividing by the number of columns gives the row, the remainder gives the column. Nothing has to be copied."
+  ],
+  "lines": [
+    {
+      "at": "int lo = 0, hi = matrix.length * cols - 1;",
+      "note": "The places are counted through, from 0 to the last cell."
+    },
+    {
+      "at": "int value = matrix[mid / cols][mid % cols];",
+      "note": "How many full rows come before gives the row, the rest gives the column."
+    }
+  ],
+  "mistakes": [
+    "Dividing by the number of rows. Both the row and the column come from the number of columns.",
+    "Copying the matrix into an array. That alone costs O(rows · cols).",
+    "Using this on a matrix whose rows overlap. Then start in the top right corner instead: left is smaller, down is larger."
+  ],
+  "say": "Each row starts above the end of the row before, so the matrix read row by row is one sorted array. I run a normal binary search over the positions and turn a position into a cell with division and remainder by the number of columns. That is O(log(rows times columns)) time and O(1) memory.",
+  "time": "O(log(rows × cols))",
+  "space": "O(1)"
+}

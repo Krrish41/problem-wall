@@ -1,0 +1,42 @@
+{
+  "ask": "Some courses need other courses first. Return an order in which all can be taken, or an empty array if there is none.",
+  "spot": [
+    "You are asked for an order that respects pairs of \"this before that\". That is a topological order, word for word."
+  ],
+  "hints": [
+    "Which courses can you take on the very first day? What changes for the others after that?",
+    "Count for each course how many it still needs. Take the ones with 0, and lower the counts of those that were waiting for them.",
+    "Build a list of followers and the counts. Put all courses with count 0 into a queue. Take one out, write it into the order, lower the count of its followers and queue those that reach 0. If fewer than all came out, return an empty array."
+  ],
+  "why": [
+    "A course enters the queue only when everything it needs has been written down. So the order is right at every moment.",
+    "In a loop every course waits for another one of the loop, so none of them ever reaches 0. That is why the number of courses written down tells whether an order exists.",
+    "A depth first search works too: write a course down when you leave it, after everything it needs."
+  ],
+  "lines": [
+    {
+      "at": "followers.get(p[1]).add(p[0]);",
+      "note": "The pair [a, b] says that a needs b. So b points to a."
+    },
+    {
+      "at": "if (missing[i] == 0) ready.add(i);",
+      "note": "Also courses that occur in no pair: nothing is missing for them."
+    },
+    {
+      "at": "if (--missing[later] == 0) ready.add(later);",
+      "note": "The last thing it waited for is done. It enters the queue exactly once."
+    },
+    {
+      "at": "return done == order.length ? order : new int[0];",
+      "note": "If courses are left over, they block each other in a loop."
+    }
+  ],
+  "mistakes": [
+    "Swapping the two numbers of a pair. The second one has to come first.",
+    "Returning the order that was found so far when there is a loop. The answer is then an empty array.",
+    "Looking for one fixed answer. Several orders can be right, and any of them counts."
+  ],
+  "say": "For every course I count how many it still needs, and I keep a list of the courses that wait for it. Courses with count 0 go into a queue. Each one that leaves the queue is added to the order and lowers the counts of its followers. If not all courses come out, there is a cycle and I return an empty array. It takes O(V + E).",
+  "time": "O(V + E), V courses and E pairs",
+  "space": "O(V + E)"
+}

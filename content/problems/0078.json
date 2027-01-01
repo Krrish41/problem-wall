@@ -1,0 +1,38 @@
+{
+  "ask": "List every subset of an array of different numbers.",
+  "spot": [
+    "You have to list all selections, and order doesn't matter. At each step choose only from what comes later."
+  ],
+  "hints": [
+    "For one element there are two choices. How many subsets does that give for n elements?",
+    "Walk the choices depth first. Every node of that tree, not only the leaves, is a subset.",
+    "walk(from): record a copy of the current list. For i from from: add nums[i], walk(i + 1), remove the last."
+  ],
+  "why": [
+    "Continuing only with later indexes means each set is built in one order, so none appears twice.",
+    "There are 2 to the power n subsets, so nothing can be faster than that.",
+    "A bit mask from 0 to 2^n - 1 is a fine second answer in an interview."
+  ],
+  "lines": [
+    {
+      "at": "out.add(new ArrayList<>(set));",
+      "note": "A copy, because the list itself goes on changing. Every call records: each beginning is a subset too."
+    },
+    {
+      "at": "walk(i + 1, nums, set, out);",
+      "note": "Only later numbers may follow, so 2, 5 comes but never 5, 2."
+    },
+    {
+      "at": "set.remove(set.size() - 1);",
+      "note": "Take the last choice back before the next one is tried."
+    }
+  ],
+  "mistakes": [
+    "Adding the list without copying it. In the end all entries are the same empty list.",
+    "Passing from + 1 instead of i + 1. Numbers can then be used twice.",
+    "Calling set.remove(number) with an int. That removes by position, not by value."
+  ],
+  "say": "I build the sets with backtracking. Each call records the current set, then adds each later number in turn, goes deeper, and removes it again. Because I only choose later numbers, no set appears twice. There are 2 to the n subsets, and copying each takes up to n steps, so it is O(n times 2 to the n).",
+  "time": "O(n·2ⁿ)",
+  "space": "O(n) besides the answer"
+}

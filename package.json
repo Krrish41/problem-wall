@@ -1,0 +1,15 @@
+{
+  "name": "problem-wall",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daily LeetCode practice: five problems a day, a lesson, a timer, hints and a ring that closes.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test \"tests/*.test.js\"",
+    "check:java": "node scripts/check-java.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

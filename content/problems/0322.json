@@ -1,0 +1,42 @@
+{
+  "ask": "Pay an amount with as few coins as possible. Every kind of coin can be used any number of times. Return -1 if it can't be done.",
+  "spot": [
+    "You want the smallest number of pieces that add up to a target, and pieces can repeat. Fill a row with the best result for every smaller target."
+  ],
+  "hints": [
+    "With the coins 1, 3 and 4, how do you pay 6? Does \"largest coin first\" find the best way?",
+    "Think of the last coin you put down. Before it, a smaller amount was paid, and that had to be done with as few coins as possible as well.",
+    "Box s holds the fewest coins for the amount s. Box 0 is 0, all others start at \"impossible\". For s from 1 to the amount, and for every coin that fits: box s is the smaller of itself and box (s - coin) + 1."
+  ],
+  "why": [
+    "Some coin is the last one. We try each of them, and the rest is a smaller amount whose best result is known.",
+    "Largest coin first fails: 4 + 1 + 1 takes three coins for 6, but 3 + 3 takes two.",
+    "No way can use more than amount coins, so amount + 1 is a safe mark for \"impossible\", and adding 1 can't overflow."
+  ],
+  "lines": [
+    {
+      "at": "Arrays.fill(fewest, amount + 1);        // more than any real answer",
+      "note": "Integer.MAX_VALUE would overflow as soon as 1 is added."
+    },
+    {
+      "at": "fewest[0] = 0;",
+      "note": "An amount of 0 needs no coins. Everything else grows from here."
+    },
+    {
+      "at": "fewest[sum] = Math.min(fewest[sum], fewest[sum - coin] + 1);",
+      "note": "This coin is the last one, and before it came the best way for the rest."
+    },
+    {
+      "at": "return fewest[amount] > amount ? -1 : fewest[amount];",
+      "note": "Still above the amount: no combination fits."
+    }
+  ],
+  "mistakes": [
+    "Always taking the largest coin.",
+    "Filling with Integer.MAX_VALUE and then adding 1. The result becomes negative and wins every minimum.",
+    "Forgetting to turn \"impossible\" into -1 at the end."
+  ],
+  "say": "dp[s] is the smallest number of coins for the amount s. The last coin c leaves s - c, so dp[s] is the minimum of dp[s - c] plus 1 over all coins. I fill it from 0 up to the amount. That takes O(amount times coins) time and O(amount) memory. Greedy doesn't work: with 1, 3 and 4 it pays 6 with three coins instead of two.",
+  "time": "O(amount · coins)",
+  "space": "O(amount)"
+}

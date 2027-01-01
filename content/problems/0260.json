@@ -1,0 +1,42 @@
+{
+  "ask": "Every number comes twice, but two numbers come only once. Find both in O(n) with O(1) memory.",
+  "spot": [
+    "Like problem 136, but with two single numbers. The xor of all gives you both mixed together, so you have to separate them."
+  ],
+  "hints": [
+    "You take the xor of all numbers. What is left, if a and b are the single ones?",
+    "a ^ b. Every 1 in it is a place where a and b differ. How can one such place help you?",
+    "Take the lowest 1 with bit = both & -both. Split all numbers by this bit. a and b land in different groups, and each pair stays together. The xor of the one group is a, and both ^ a is b."
+  ],
+  "why": [
+    "a and b are different. So a ^ b has at least one 1.",
+    "Equal numbers have equal bits. So a pair always lands in the same group and cancels out.",
+    "In each group there is now only one single number. That is problem 136 twice."
+  ],
+  "lines": [
+    {
+      "at": "for (int x : nums) both ^= x;           // a ^ b is left",
+      "note": "All pairs have cancelled out."
+    },
+    {
+      "at": "int bit = both & -both;                 // one place where they differ",
+      "note": "The lowest 1. Any other 1 would do as well."
+    },
+    {
+      "at": "if ((x & bit) != 0) first ^= x;",
+      "note": "!= 0 and not > 0: for the highest bit the result is negative."
+    },
+    {
+      "at": "return new int[] {first, both ^ first};",
+      "note": "a ^ b ^ a = b."
+    }
+  ],
+  "mistakes": [
+    "Splitting by odd and even. a and b may both be odd.",
+    "Forgetting the brackets around x & bit.",
+    "Trying to read a and b directly from a ^ b. Many pairs have the same xor."
+  ],
+  "say": "The xor of all numbers is a xor b, since the pairs cancel. I take its lowest set bit, a position where a and b differ. This bit splits the numbers into two groups. Pairs stay together, and a and b are separated. The xor of one group gives a, and xor with the first result gives b. Two passes, O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

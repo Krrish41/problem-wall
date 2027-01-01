@@ -1,0 +1,34 @@
+{
+  "ask": "Return the square root of a non-negative integer, rounded down, without a library function.",
+  "spot": [
+    "You look for the last number for which something is still true. All smaller numbers work, all larger ones don't: binary search on the answer."
+  ],
+  "hints": [
+    "You can't compute it directly, but can you check a guess?",
+    "Search the largest m with m * m <= x.",
+    "lo = 1, hi = x. While lo <= hi: take mid. If mid <= x / mid it works, so lo = mid + 1, else hi = mid - 1. Return hi, the last value that worked."
+  ],
+  "why": [
+    "The guesses that work are all those up to the root, so the answer is the last yes.",
+    "Comparing mid with x / mid avoids mid * mid, which overflows an int.",
+    "This form moves past mid on both sides. lo = mid with a rounded-up middle would overflow here when x is the largest int."
+  ],
+  "lines": [
+    {
+      "at": "if (mid <= x / mid) lo = mid + 1;",
+      "note": "The same question as mid * mid <= x, but without overflow."
+    },
+    {
+      "at": "return hi;",
+      "note": "After the loop hi stands on the last number that worked, and lo is one further."
+    }
+  ],
+  "mistakes": [
+    "Computing mid * mid with int. For large x it overflows and becomes negative.",
+    "Returning lo. It is one too large at the end.",
+    "Starting at lo = 0. Then mid can be 0, and x / mid divides by zero."
+  ],
+  "say": "The numbers whose square is at most x come first, then those whose square is too large. So I search for the last one that fits with binary search. I compare mid with x / mid to avoid overflow. That takes O(log x) steps and O(1) memory.",
+  "time": "O(log x)",
+  "space": "O(1)"
+}

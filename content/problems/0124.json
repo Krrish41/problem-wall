@@ -1,0 +1,38 @@
+{
+  "ask": "A way in a binary tree goes from node to node along the edges and uses each node at most once. Find the way with the largest sum. Values can be negative.",
+  "spot": [
+    "Every way has a highest node. So look at each node as the top, and let the children say how much they can add."
+  ],
+  "hints": [
+    "Take one node as the highest point of the way. What does the way look like below it?",
+    "It goes down on the left, on the right, on both sides, or nowhere. A side that would make the sum smaller is left out.",
+    "down(node) returns the largest sum of a way that starts at the node and only goes down. left = max(0, down(left)), right the same. Update best with node.val + left + right. Return node.val + max(left, right)."
+  ],
+  "why": [
+    "At the top both sides may be used. For the parent only one, because a way doesn't fork.",
+    "max(0, ...) leaves out a side with a negative sum.",
+    "Each way is looked at once, at its highest node."
+  ],
+  "lines": [
+    {
+      "at": "best = Integer.MIN_VALUE;",
+      "note": "Not 0: if all values are negative, the answer is negative too."
+    },
+    {
+      "at": "int left = Math.max(0, down(node.left));",
+      "note": "0 means: don't go there at all."
+    },
+    {
+      "at": "return node.val + Math.max(left, right);",
+      "note": "The parent can go on with one side only."
+    }
+  ],
+  "mistakes": [
+    "Returning node.val + left + right to the parent. This way would fork.",
+    "Starting best with 0. A tree with the single node -3 then gives 0.",
+    "Thinking that the way has to touch the root or a leaf. It needs neither."
+  ],
+  "say": "For each node I compute the best downward path sum, and negative branches count as zero. With this node at the top, the best path is its value plus both sides, so I update a global maximum with that. To the parent I return the value plus only the better side. One depth-first search does it, in O(n) time and O(h) stack.",
+  "time": "O(n)",
+  "space": "O(h), the height of the tree"
+}

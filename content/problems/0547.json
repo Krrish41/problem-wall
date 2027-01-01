@@ -1,0 +1,33 @@
+{
+  "ask": "A table says which cities are connected directly. Cities that reach each other, also over other cities, form a province. How many provinces are there?",
+  "spot": [
+    "Counting groups of connected things. Each direct connection joins two groups."
+  ],
+  "hints": [
+    "How many provinces are there if no two cities are connected?",
+    "As many as there are cities. Each connection that joins two different groups makes one less.",
+    "Start with groups = n and each city as its own leader. For each pair i < j with a 1 in the table: find both leaders. If they differ, put one below the other and lower groups by 1. Return groups."
+  ],
+  "why": [
+    "A connection inside a group changes nothing, so it must not be counted.",
+    "The table is the same on both sides of the diagonal. So half of it is enough.",
+    "DFS works as well: start from each city that wasn't visited and count the starts."
+  ],
+  "lines": [
+    {
+      "at": "for (int j = 0; j < i; j++) {",
+      "note": "Only the part below the diagonal. The other half says the same."
+    },
+    {
+      "at": "if (a == b) continue;",
+      "note": "In one group already."
+    }
+  ],
+  "mistakes": [
+    "Lowering the count for every 1 in the table.",
+    "Treating it like a grid with islands. Row and column are two cities here, not a place on a map."
+  ],
+  "say": "I start with n groups and go through half of the matrix. For each direct connection I find the roots of both cities, and if they differ, I join them and lower the number of groups. Reading the matrix takes O(n²), and the finds add a small factor. DFS over the cities has the same cost.",
+  "time": "O(n² log n) at most, close to O(n²)",
+  "space": "O(n)"
+}

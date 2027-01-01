@@ -1,0 +1,46 @@
+{
+  "title": "Sliding window",
+  "minutes": 11,
+  "spot": [
+    "The question is about a subarray or a substring: a stretch without gaps.",
+    "It asks for the longest, the shortest, the largest or a count of stretches with some property.",
+    "Checking every stretch would be O(n²) or worse."
+  ],
+  "idea": [
+    "Two edges, left and right, mark a window. right moves one step at a time and takes in a new element.",
+    "When the window breaks the rule, left moves until the rule holds again.",
+    "What the window needs, such as a sum or letter counts, is updated as elements enter and leave. It is never counted again from the start.",
+    "Each element enters once and leaves at most once, so the whole walk is O(n)."
+  ],
+  "mistakes": [
+    "Using if where while is needed: one step of left may not be enough to repair the window.",
+    "Writing right - left instead of right - left + 1 for the length.",
+    "Updating the best answer while the window still breaks the rule.",
+    "Using a window for sums when numbers can be negative. Then a longer stretch can have a smaller sum, and the window idea fails."
+  ],
+  "example": {
+    "title": "Worked example: ones in a row, with one zero flipped",
+    "ask": "In [1, 1, 0, 1, 1, 1, 0, 1] you may turn one 0 into a 1. How long can a run of ones become?",
+    "steps": [
+      "Say it as a window: the longest stretch that holds at most one zero.",
+      "Let right walk and count the zeros inside.",
+      "At index 6 the second zero enters. Move left past the first zero, to index 3.",
+      "The longest window seen was from index 0 to 5, so the answer is 6."
+    ]
+  },
+  "say": "I grow a window to the right and shrink it from the left only when it breaks the condition. Every element enters and leaves at most once, so it is O(n) time, plus the memory for what I count inside the window.",
+  "animation": {
+    "type": "sliding-window",
+    "input": {
+      "values": [
+        4,
+        2,
+        1,
+        7,
+        3,
+        2
+      ],
+      "limit": 8
+    }
+  }
+}

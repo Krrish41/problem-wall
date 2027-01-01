@@ -1,0 +1,32 @@
+{
+  "title": "Turning linked lists round",
+  "minutes": 9,
+  "spot": [
+    "A list, or a part of it, has to run the other way, and no second list is allowed.",
+    "You need the last nodes first. A list can't be read backwards, but it can be turned round.",
+    "First and last, second and second to last: pairs from both ends of a list."
+  ],
+  "idea": [
+    "Turning round needs three names: the part that is done, the current node, and the next one. Save the next one before you change an arrow.",
+    "If the head itself can change, put a dummy node in front. Then every node has one before it, and the first is no special case.",
+    "Longer tasks are made of three small parts: find the middle, turn round, and weave together. Each of them takes O(n) and no extra memory.",
+    "Draw the arrows before you write. In which order do you change them, and which node would get lost?"
+  ],
+  "mistakes": [
+    "Changing an arrow before its target is saved.",
+    "Forgetting to cut. If the last node of the first half still points into the second, the list ends in a loop.",
+    "Returning the old head although another node is the first one now."
+  ],
+  "example": {
+    "title": "Worked example: add 1 to a number in a list",
+    "ask": "Every node holds one digit, the first digit at the front. Add 1 to the number 4 → 9 → 9.",
+    "steps": [
+      "Adding starts at the last digit, and a list can't be read from behind. So turn it round: 9 → 9 → 4.",
+      "The first digit is 9. 9 + 1 is 10: write 0 and carry 1.",
+      "The next one is 9 as well: write 0 and carry 1.",
+      "The 4 becomes 5. Nothing is carried any more, so we can stop.",
+      "Turn the list round again: 5 → 0 → 0. If all digits are 9, one more node is needed at the end."
+    ]
+  },
+  "say": "I reverse in place with three pointers: previous, current and next. That is O(n) time and O(1) memory. With a dummy node in front, the head is no special case. For tasks that need both ends of a list I find the middle with a slow and a fast pointer, reverse the second half, and walk through both halves together."
+}

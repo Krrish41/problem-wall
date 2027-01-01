@@ -1,0 +1,37 @@
+{
+  "ask": "Remove as few intervals as possible so that no two of the rest overlap. Return how many you remove.",
+  "spot": [
+    "You want to keep as many intervals as possible without overlap. That is a greedy choice by the earliest end."
+  ],
+  "hints": [
+    "Turn the question round: how many can you keep, and which one would you keep first?",
+    "Keep the one that ends first. It leaves the most room for the others, so it is never a worse choice.",
+    "Sort by end. Remember the end of the last one you kept. If the next one starts at that end or later, keep it and remember its end. The answer is the total minus the kept ones."
+  ],
+  "why": [
+    "Take any best choice and swap its first interval for the one that ends first of all. Nothing new can overlap, so the choice is still best. After that the same argument works for the rest.",
+    "Intervals that only touch don't overlap in this problem, so the test is start >= end."
+  ],
+  "lines": [
+    {
+      "at": "Arrays.sort(sorted, Comparator.comparingInt(x -> x[1]));",
+      "note": "By end, not by start. This is the whole trick."
+    },
+    {
+      "at": "int kept = 0, end = Integer.MIN_VALUE;",
+      "note": "The smallest int lets the first interval in, also when it starts below zero."
+    },
+    {
+      "at": "if (next[0] >= end) {",
+      "note": "With >= an interval may start exactly where the last one ended."
+    }
+  ],
+  "mistakes": [
+    "Sorting by start and keeping the first. One long interval that starts early then blocks many short ones.",
+    "Starting with end = 0. Intervals may start below zero.",
+    "Giving no reason for the greedy choice. In an interview the swap argument is half of the answer."
+  ],
+  "say": "Removing as few as possible means keeping as many as possible. I sort by end and always keep the interval that ends first among those that fit, because it leaves the most room. If a best solution starts with another one, I can swap it for mine without a new overlap. The cost is O(n log n) for sorting.",
+  "time": "O(n log n)",
+  "space": "O(n) for the sorted copy"
+}

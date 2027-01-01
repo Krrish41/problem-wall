@@ -1,0 +1,34 @@
+{
+  "ask": "A sorted array was cut once and its two parts were swapped. All numbers are different. Find the smallest one in O(log n).",
+  "spot": [
+    "Sorted, but turned, and O(log n) is asked: a binary search that compares with the end."
+  ],
+  "hints": [
+    "You look at the middle. How do you know in which of the two parts it lies?",
+    "Compare it with the last number. If it is larger, it lies in the front part, and the smallest one comes after it.",
+    "lo = 0 and hi = n - 1. While lo < hi: if nums[mid] > nums[hi], lo = mid + 1, otherwise hi = mid. Return nums[lo]."
+  ],
+  "why": [
+    "All numbers of the front part are larger than all of the back part. And the back part begins with the smallest one.",
+    "If nums[mid] is at most nums[hi], mid lies in the back part. It can be the smallest itself, so it stays.",
+    "If nothing was turned, the comparison always says hi = mid, and the first number is found."
+  ],
+  "lines": [
+    {
+      "at": "if (nums[mid] > nums[hi]) lo = mid + 1;",
+      "note": "mid is in the front part, so it is certainly not the smallest."
+    },
+    {
+      "at": "else hi = mid;",
+      "note": "mid could be the answer."
+    }
+  ],
+  "mistakes": [
+    "Comparing with nums[lo]. In an array that wasn't turned this leads to the wrong side.",
+    "Writing hi = mid - 1. That can throw the answer away.",
+    "Using it with equal numbers. Then nums[mid] == nums[hi] says nothing. That is problem 154."
+  ],
+  "say": "I compare the middle with the right end. If the middle is larger, the break is to its right, so the minimum is there too. Otherwise the minimum is the middle or to its left. Each step halves the range until one element is left. O(log n) time, O(1) memory.",
+  "time": "O(log n)",
+  "space": "O(1)"
+}

@@ -1,0 +1,38 @@
+{
+  "ask": "An array of n + 1 numbers from 1 to n repeats one value. Find it without changing the array, in O(1) memory.",
+  "spot": [
+    "Each value is also a valid index, so the array is a list of arrows. A repeated value is a place where two arrows meet: the start of a loop."
+  ],
+  "hints": [
+    "Read nums[i] as \"from place i, go to place nums[i]\". What shape does that walk have?",
+    "Starting at index 0 the walk is a linked list with a cycle, and the repeated number is where the cycle begins.",
+    "slow = nums[slow], fast = nums[nums[fast]] until they meet. Then set one pointer back to 0 and move both one step at a time. Where they meet is the answer."
+  ],
+  "why": [
+    "Two different indexes hold the repeated value, so two arrows point at it: that is the entrance of the cycle.",
+    "When slow and fast meet, the distance from the start to the entrance equals the distance from the meeting point to the entrance, up to whole turns.",
+    "This is the fast and slow pointers of day 1 in an array."
+  ],
+  "lines": [
+    {
+      "at": "} while (slow != fast);",
+      "note": "do while, because both start at 0 and have to move first."
+    },
+    {
+      "at": "for (int other = 0; other != slow; other = nums[other]) {",
+      "note": "A third pointer starts from the beginning. Both now take one step at a time."
+    },
+    {
+      "at": "return slow;",
+      "note": "They meet at the entrance of the loop, and that is the repeated value."
+    }
+  ],
+  "mistakes": [
+    "Sorting, or marking numbers as negative. Both change the array, and that isn't allowed here.",
+    "Returning the first meeting point. It lies somewhere in the loop, usually not at its entrance.",
+    "Starting at a value other than 0. No arrow leads to index 0, so it is always outside the loop."
+  ],
+  "say": "I read the array as a linked list in which i points to nums[i]. The repeated value has two arrows pointing at it, so it is the entrance of a cycle. Floyd's algorithm finds it: slow and fast meet inside the cycle, then one pointer starts again from 0, and they meet at the entrance. That is O(n) time, O(1) memory, and the array stays unchanged.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

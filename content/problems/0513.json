@@ -1,0 +1,38 @@
+{
+  "ask": "Return the leftmost value in the lowest row of a binary tree.",
+  "spot": [
+    "The question is about one row of a tree. Breadth first search goes through a tree row by row."
+  ],
+  "hints": [
+    "Which search visits the lowest row last? Which node of that row do you want?",
+    "Go breadth first. If each row runs from right to left, the last node of all is the one you want.",
+    "Put the root into a queue. Take a node out, then add its right child first and its left child after it. When the queue is empty, the last node taken out holds the answer."
+  ],
+  "why": [
+    "A breadth first search finishes a row before it starts the next one, so the lowest row comes last.",
+    "With the right child first, every row runs from right to left. So the very last node is the leftmost of the lowest row.",
+    "No counting of rows is needed."
+  ],
+  "lines": [
+    {
+      "at": "TreeNode node = root;",
+      "note": "Declared outside the loop, because its last value is the answer."
+    },
+    {
+      "at": "if (node.right != null) queue.add(node.right);",
+      "note": "Right before left. This turns every row round."
+    },
+    {
+      "at": "return node.val;",
+      "note": "The last node that left the queue."
+    }
+  ],
+  "mistakes": [
+    "Walking from the root to the left as long as possible. The lowest row may lie under the right child.",
+    "Adding left before right and returning the last node. That is the rightmost one.",
+    "Adding null to an ArrayDeque. It throws an exception."
+  ],
+  "say": "I go through the tree breadth first, but I add the right child before the left one. So each row is read from right to left, and the last node I take out is the leftmost of the lowest row. It takes O(n) time, and the queue holds at most one row and the beginning of the next.",
+  "time": "O(n)",
+  "space": "O(w), w the widest row"
+}

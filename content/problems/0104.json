@@ -1,0 +1,29 @@
+{
+  "ask": "How many nodes does the longest way from the root of a binary tree down to a leaf have?",
+  "spot": [
+    "The depth of a tree follows directly from the depths of its two halves. The shortest useful recursion there is."
+  ],
+  "hints": [
+    "You know the depth of the left and of the right side. What is the depth of the whole tree?",
+    "The larger one plus 1 for the root.",
+    "An empty tree has depth 0. Otherwise return 1 + max(maxDepth(left), maxDepth(right))."
+  ],
+  "why": [
+    "The longest way goes through the root and then into the deeper half.",
+    "With 0 for the empty tree, a leaf gets 1 by itself and needs no case of its own.",
+    "The same can be done level by level with a queue: count the levels."
+  ],
+  "lines": [
+    {
+      "at": "if (root == null) return 0;",
+      "note": "The end of the recursion, and also the answer for an empty tree."
+    }
+  ],
+  "mistakes": [
+    "Counting edges instead of nodes. Then a single node would have depth 0.",
+    "Forgetting the + 1 for the node itself."
+  ],
+  "say": "The depth of a tree is one plus the larger depth of its two subtrees, and an empty tree has depth zero. That visits every node once, so O(n) time, and the stack is as deep as the tree: O(log n) if it is balanced, O(n) for a chain.",
+  "time": "O(n)",
+  "space": "O(h), the height of the tree"
+}

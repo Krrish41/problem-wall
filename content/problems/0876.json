@@ -1,0 +1,36 @@
+{
+  "ask": "Return the middle node of a linked list, and the second of the two when there are two middles.",
+  "spot": [
+    "A linked list doesn't tell you its length, and you need a place that depends on it. Two speeds find the middle in one pass."
+  ],
+  "hints": [
+    "Can you find the middle in one pass, without counting the length first?",
+    "Let two pointers walk at different speeds. When the fast one is at the end, where is the slow one?",
+    "Put slow and fast on the head. While fast and fast.next exist, move slow by one and fast by two. Return slow."
+  ],
+  "why": [
+    "fast covers two nodes while slow covers one. When fast can't go on, slow has covered half the list.",
+    "With an even number of nodes fast ends on null and slow stands on the second middle, which is the one asked for."
+  ],
+  "lines": [
+    {
+      "at": "while (fast != null && fast.next != null) {",
+      "note": "Both tests are needed: an even list ends with fast on null, an odd one with fast on the last node."
+    },
+    {
+      "at": "fast = fast.next.next;",
+      "note": "Two steps. The test above makes sure that the first of them exists."
+    },
+    {
+      "at": "return slow;",
+      "note": "With two middles this is the second one."
+    }
+  ],
+  "mistakes": [
+    "Testing fast.next before fast. If fast is null, the test itself crashes.",
+    "Starting fast on head.next. With an even number of nodes you then get the first middle."
+  ],
+  "say": "I move one pointer by one node and another by two. When the fast one reaches the end, the slow one has covered half the way and stands in the middle. That is one pass, O(n) time and O(1) memory. With an even number of nodes it gives the second middle.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

@@ -1,0 +1,34 @@
+{
+  "ask": "You know the price of a share for each day. Buy it once and sell it once on a later day. What is the largest profit? It is 0 if no trade pays off.",
+  "spot": [
+    "One purchase, one sale, and the order of the days counts. Carry the lowest price so far along."
+  ],
+  "hints": [
+    "You sell today. On which day should you have bought?",
+    "On the day with the lowest price so far. So you don't need all earlier days, only this one number.",
+    "cheapest = very large, best = 0. For each price: cheapest = min(cheapest, price), then best = max(best, price - cheapest)."
+  ],
+  "why": [
+    "Every trade ends on some day. We try each day as the day of the sale and know the best purchase for it.",
+    "Buying and selling on the same day brings 0. So the order of the two lines does no harm, and best never falls below 0.",
+    "The lowest price of all days is useless if it comes at the end. That is why we only look back."
+  ],
+  "lines": [
+    {
+      "at": "cheapest = Math.min(cheapest, price);",
+      "note": "The lowest price up to and including today."
+    },
+    {
+      "at": "best = Math.max(best, price - cheapest);",
+      "note": "What a sale today would bring."
+    }
+  ],
+  "mistakes": [
+    "Subtracting the smallest price from the largest one. The largest may have come first.",
+    "Comparing all pairs of days. That is O(n²), too slow for 100,000 days.",
+    "Returning a negative number when the prices only fall. Then no trade is made, so it is 0."
+  ],
+  "say": "I walk through the prices once and keep the lowest price so far. For each day I compute the profit if I sold today, and keep the best one. Every possible selling day is paired with its best buying day, so nothing is missed. That is O(n) time and O(1) memory.",
+  "time": "O(n)",
+  "space": "O(1)"
+}

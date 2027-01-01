@@ -1,0 +1,38 @@
+{
+  "ask": "Cut a text into as many pieces as possible, so that no letter occurs in more than one piece. Return the lengths of the pieces.",
+  "spot": [
+    "A piece can only end when none of its letters comes again. So you need the last place of each letter."
+  ],
+  "hints": [
+    "The first piece starts with the first letter. How far must it reach at least?",
+    "To the last place of this letter. But on the way there are other letters, and they have last places too.",
+    "Store the last place of each letter. Walk with i and keep end = max(end, last place of s[i]). If i == end, the piece is finished: store its length and start the next one."
+  ],
+  "why": [
+    "end is the smallest possible end, because every letter inside forces it.",
+    "We cut at the first place where it is allowed. So there are as many pieces as possible.",
+    "After a cut no old letter comes again. So the next piece starts fresh."
+  ],
+  "lines": [
+    {
+      "at": "for (int i = 0; i < s.length(); i++) last[s.charAt(i) - 'a'] = i;",
+      "note": "Later places overwrite earlier ones. At the end the last one is stored."
+    },
+    {
+      "at": "end = Math.max(end, last[s.charAt(i) - 'a']);",
+      "note": "Each letter can push the end further out, never back."
+    },
+    {
+      "at": "if (i == end) {                     // none of these letters comes again",
+      "note": "Everything that started in this piece also ends in it."
+    }
+  ],
+  "mistakes": [
+    "Cutting at the last place of the first letter without looking at the letters in between.",
+    "Searching the last place with lastIndexOf for every letter of the text. That is O(n²) in the worst case.",
+    "Forgetting to move start after a cut."
+  ],
+  "say": "First I store the last index of each letter. Then I walk through the string and extend the end of the current part to the last index of every letter I see. When my index reaches that end, no letter inside occurs later, so I cut there. It is greedy, because I cut as early as possible. O(n) time, and O(1) memory for 26 letters.",
+  "time": "O(n)",
+  "space": "O(1), 26 places"
+}

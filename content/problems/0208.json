@@ -1,0 +1,42 @@
+{
+  "ask": "Build a trie that can insert a word, find a whole word, and say whether any word begins with a given text.",
+  "spot": [
+    "The same set of words is asked for whole words and for beginnings. A hash set can only do the first, a trie does both."
+  ],
+  "hints": [
+    "What does one node have to know, so that you can walk from it to the next letter?",
+    "An array of 26 children and a mark \"a word ends here\". All three operations walk letter by letter from the root.",
+    "insert: create missing children on the way and set the mark at the end. For the other two write one helper that walks and returns the last node, or null. search also needs the mark, startsWith only needs the node."
+  ],
+  "why": [
+    "The position in the array is the letter, c - 'a', so the next node is found in O(1).",
+    "search and startsWith differ in one thing only: whether the mark counts. One helper keeps the walk in one place.",
+    "A word of length L takes L steps, however many words are stored."
+  ],
+  "lines": [
+    {
+      "at": "private final Trie[] next = new Trie[26];",
+      "note": "A node is a small trie itself: everything below it is a trie as well."
+    },
+    {
+      "at": "if (at.next[i] == null) at.next[i] = new Trie();",
+      "note": "Nodes are created only when they are needed."
+    },
+    {
+      "at": "return end != null && end.word;",
+      "note": "The path alone is not enough, a word has to end here."
+    },
+    {
+      "at": "return walk(prefix) != null;",
+      "note": "Here the path is enough."
+    }
+  ],
+  "mistakes": [
+    "Returning true in search although the text is only the beginning of a word.",
+    "Creating nodes while searching. Only insert may build.",
+    "Setting the mark at every letter of the word. It belongs at the last one only."
+  ],
+  "say": "Each node has 26 links and a flag for the end of a word. Insert walks down and creates missing nodes, then sets the flag. Search and startsWith share one walk. Search also checks the flag, startsWith only needs the path. Each operation is O(L) for a text of length L.",
+  "time": "O(L) per operation, L the length of the text",
+  "space": "O(26 · N), N the number of nodes"
+}

@@ -1,0 +1,37 @@
+{
+  "ask": "For every position, give the product of all other numbers, without division and in O(n).",
+  "spot": [
+    "Each answer needs everything except one place. That is everything before it combined with everything after it."
+  ],
+  "hints": [
+    "Split the product at position i into two parts. Which two?",
+    "Everything left of i times everything right of i. Both can be built up in one pass each.",
+    "First pass: out[i] = product of all before i. Second pass from the right with a variable for the product after i: out[i] *= after, then after *= nums[i]."
+  ],
+  "why": [
+    "These are prefix sums with multiplication: a product from the left and one from the right.",
+    "Division would fail on a zero, which is why it is not allowed."
+  ],
+  "lines": [
+    {
+      "at": "out[0] = 1;",
+      "note": "Nothing stands before the first number, and an empty product is 1."
+    },
+    {
+      "at": "for (int i = 1; i < nums.length; i++) out[i] = out[i - 1] * nums[i - 1];",
+      "note": "After this loop out[i] is the product of everything before i."
+    },
+    {
+      "at": "out[i] *= after;",
+      "note": "Use \"after\" first and multiply nums[i] into it later. Otherwise the number itself would be included."
+    }
+  ],
+  "mistakes": [
+    "Dividing the whole product by each number. That fails on a zero and isn't allowed.",
+    "Starting a product at 0. Everything then stays 0.",
+    "Using two extra arrays and calling it O(1) memory. One variable can replace the second one."
+  ],
+  "say": "For each position the answer is the product of everything before it times the product of everything after it. In the first pass I write the products from the left into the output. In the second pass I go from the right, keep the product so far in one variable, and multiply it in. That is O(n) time and O(1) memory besides the output.",
+  "time": "O(n)",
+  "space": "O(1) besides the answer"
+}

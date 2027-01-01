@@ -1,0 +1,32 @@
+{
+  "title": "Binary search trees",
+  "minutes": 9,
+  "spot": [
+    "The task says \"binary search tree\". Then the order of the values is a gift that has to be used.",
+    "You need the k-th smallest, the next larger or the next smaller value.",
+    "You would like a binary search, but elements also come and go."
+  ],
+  "idea": [
+    "For every node, all values on its left are smaller and all on its right are larger. This is true for the whole subtree and not only for the children.",
+    "So one comparison tells you which side to drop. A search is a single way down and takes O(h), with h as the height of the tree.",
+    "Visited in order, which means left side, node, right side, the tree gives its values sorted. Every question about \"the k-th\" or \"neighbours in order\" is a walk in order.",
+    "The height is about log n only if the tree is balanced. Values that were inserted in sorted order make a chain, and then h = n."
+  ],
+  "mistakes": [
+    "Checking a node only against its two children. A value can be fine there and still be wrong for a node further up.",
+    "Searching both sides. Then the order isn't used, and it takes O(n).",
+    "Promising O(log n) without a word about balance."
+  ],
+  "example": {
+    "title": "Worked example: the next larger value",
+    "ask": "A search tree holds 5, 10, 15, 20, 25, 30 and 40, with 20 at the root. Find the smallest value that is larger than 15.",
+    "steps": [
+      "Collecting all values in order and searching there works, but it takes O(n).",
+      "At the root: 20 is larger than 15, so it is a candidate. Only on its left can there be a smaller one that still fits.",
+      "At 10: too small, and so is everything on its left. Go right.",
+      "At 15: not larger than 15 either. Go right, and there is nothing.",
+      "The last candidate is the answer: 20. We looked at 3 of 7 nodes."
+    ]
+  },
+  "say": "In a search tree one comparison tells me which subtree I can ignore, so search, insert and delete follow one path and take O(h). An in-order walk gives the values sorted, which I use for the k-th smallest or for checks. O(h) is O(log n) only if the tree is balanced, otherwise it can be O(n)."
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Trees level by level",
+  "minutes": 8,
+  "spot": [
+    "The task speaks of levels: one value per level, the widest level, from left to right, zigzag.",
+    "Nodes of different subtrees belong together because they are equally far from the root.",
+    "The nearest one of something is wanted. Level by level finds the nearest first."
+  ],
+  "idea": [
+    "Keep a queue. At the start of each turn it holds exactly one level, from left to right.",
+    "Read the size of the queue once. Take out that many nodes and put in their children. Now it holds the next level.",
+    "What the task wants is collected inside this turn: a sum, the last node, a list, a width.",
+    "Depth-first search can do it too, if you hand the level down. With the queue the level is there by itself."
+  ],
+  "mistakes": [
+    "Using queue.size() as the limit of the loop while children are added. Save it first.",
+    "Putting null into an ArrayDeque. It throws an exception, so check before you add.",
+    "Forgetting the empty tree."
+  ],
+  "example": {
+    "title": "Worked example: the level with the most leaves",
+    "ask": "Which level of a tree has the most leaves? If two are equal, take the upper one. The root is level 1.",
+    "steps": [
+      "Leaves of one level lie in different subtrees. So go level by level.",
+      "Level 1 is the root, and it has children: 0 leaves.",
+      "Level 2 has two nodes, and both have children: 0 leaves.",
+      "Level 3 has three nodes, and two of them are leaves: 2, the best so far.",
+      "Level 4 has one node, and it is a leaf: 1. So the answer is level 3."
+    ]
+  },
+  "say": "I use breadth-first search with a queue and process one level per turn: I save the queue size, take out that many nodes, and add their children. Everything that belongs to one level is computed in that turn. Each node goes in and out once, so it is O(n) time, and the memory is as large as the widest level."
+}

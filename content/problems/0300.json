@@ -1,0 +1,43 @@
+{
+  "ask": "Find the length of the longest strictly rising subsequence. The numbers keep their order, but gaps are allowed.",
+  "spot": [
+    "You choose elements in order, and each choice depends on the last chosen value. That is dynamic programming, and a binary search makes it fast."
+  ],
+  "hints": [
+    "Of two rising subsequences with the same length, which one would you rather extend?",
+    "The one with the smaller last number. So for every length remember only the smallest last number that is possible.",
+    "Keep a row: box k holds the smallest last number of a rising subsequence of length k + 1. For each x find the first box that isn't smaller than x and put x there. If there is none, add a box at the end. The answer is the number of boxes."
+  ],
+  "why": [
+    "The numbers in the row always rise. If a subsequence of length 4 ends in x, its first three numbers end in something smaller.",
+    "Because the row is sorted, a binary search finds the place for x in O(log n).",
+    "The row is usually not a subsequence that really exists. Only its length is right.",
+    "The simpler way: box i is the longest subsequence that ends at i, and it looks at all earlier smaller numbers. That takes O(n²) and is a good first answer."
+  ],
+  "lines": [
+    {
+      "at": "int[] last = new int[nums.length];",
+      "note": "last[k] is the smallest end of a rising subsequence of length k + 1."
+    },
+    {
+      "at": "if (last[mid] < x) lo = mid + 1;",
+      "note": "We look for the first box that isn't smaller than x. This is lower bound from day 2."
+    },
+    {
+      "at": "last[lo] = x;",
+      "note": "A better end for this length, or the first one for a new length."
+    },
+    {
+      "at": "if (lo == size) size++;",
+      "note": "x was larger than all ends, so the longest subsequence grew."
+    }
+  ],
+  "mistakes": [
+    "Searching for the first larger box instead of the first one that isn't smaller. Equal numbers would then count as rising.",
+    "Returning the row as if it were the subsequence itself.",
+    "Counting a stretch without gaps. Numbers may be skipped here."
+  ],
+  "say": "For every length I keep the smallest number that a rising subsequence of that length can end with. This array is sorted, so for each new number I find its place by binary search. I replace the value there, or append if the number is larger than all. The array's length is the answer, in O(n log n) time. The plain version with dp[i] as the best length ending at i is O(n²).",
+  "time": "O(n log n)",
+  "space": "O(n)"
+}

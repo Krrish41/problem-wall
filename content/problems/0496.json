@@ -1,0 +1,38 @@
+{
+  "ask": "For every number of a small array, find the first larger number to its right in a second array that contains it, or -1.",
+  "spot": [
+    "\"The next larger one to the right\" is the sentence that calls for a monotonic stack."
+  ],
+  "hints": [
+    "Forget the small array at first. For which numbers of the large one does a new number give the answer?",
+    "For all smaller numbers that still wait for theirs. They lie on a stack, the smallest on top.",
+    "Go through the large array. While the top of the stack is smaller than the new number, pop it and write into a map: popped number, new number. Then push the new number. At the end look up every number of the small array, with -1 if it isn't there."
+  ],
+  "why": [
+    "Numbers on the stack fall from bottom to top. If one were followed by a larger one, it would have been popped.",
+    "The first number that pops another one is the first larger number to its right.",
+    "All numbers are different, so they can serve as keys of the map."
+  ],
+  "lines": [
+    {
+      "at": "next.put(waiting.pop(), x);",
+      "note": "x is the answer for everyone it beats."
+    },
+    {
+      "at": "waiting.push(x);",
+      "note": "Now x waits for its own answer."
+    },
+    {
+      "at": "out[i] = next.getOrDefault(nums1[i], -1);",
+      "note": "Whoever is missing in the map never found a larger one."
+    }
+  ],
+  "mistakes": [
+    "Searching the large array again for every number. That is O(n · m).",
+    "Comparing two Integer objects with ==. With < Java unboxes them, with == it compares objects.",
+    "Returning positions. The question asks for values."
+  ],
+  "say": "I solve the question for the whole large array first. A stack holds the numbers that still wait for a larger one. A new number pops all smaller ones, and for those it is the answer, which I keep in a map. Then each query is one lookup. That is O(n + m) time and O(n) memory.",
+  "time": "O(n + m)",
+  "space": "O(n), n the large array"
+}
