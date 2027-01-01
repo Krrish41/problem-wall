@@ -13,10 +13,9 @@ test('weeks, minutes, topics, levels and kept days add up', () => {
   const data = makeViews({ plan, catalog, history: [], content: {} }).graphs(progress, EXAMPLE_TODAY);
   const solved = Object.values(progress.problems).flatMap((r) => r.attempts).filter((a) => a.result === 'solved').length;
   const sum = (list, key) => list.reduce((total, item) => total + item[key], 0);
-  assert.equal(data.weeks.length, 8);
-  assert.equal(sum(data.weeks, 'solved'), solved);
-  for (const week of data.weeks) assert.equal(week.levels.Easy + week.levels.Medium + week.levels.Hard, week.solved);
-  // A repetition counts in its week again, but the problem only once for its topic and level.
+  assert.equal(sum(data.when.parts, 'count'), solved);
+  for (const p of data.when.parts) assert.equal(p.levels.Easy + p.levels.Medium + p.levels.Hard, p.count);
+  // A repetition counts on its day again, but the problem only once for its topic and level.
   const problems = Object.values(progress.problems).filter((r) => r.attempts.some((a) => a.result === 'solved')).length;
   assert.equal(sum(data.levels, 'solved'), problems);
   assert.equal(sum(data.topics, 'solved'), problems);
@@ -41,6 +40,29 @@ test('solved before counts once, and what is not in the plan is counted apart', 
   const data = views.graphs(progress, EXAMPLE_TODAY);
   assert.equal(data.levels.reduce((sum, l) => sum + l.solved, 0), 2);
   assert.equal(data.beyond, 1);
+});
+
+test('the columns count ticks and what was brought in, by month, and by week within one month', () => {
+  const brought = (number, last, submissions = 1) => ({ number, last, solved: true, submissions, ...catalog[number] });
+  const graphs = (history, ticks = {}) => makeViews({ plan, catalog, history, content: {} })
+    .graphs({ days: {}, lessons: {}, before: new Set(), problems: ticks }, '2027-01-15').when;
+  const tick = (date) => ({ attempts: [{ date, result: 'solved', hints: 0, seconds: 60 }] });
+
+  // 21 is brought in and ticked on the same day: once. A hand mark has no day.
+  const months = graphs([brought(206, '2026-11-03'), brought(21, '2027-01-04'), brought(141, '2026-08-01', 0)], { 21: tick('2027-01-04') });
+  assert.equal(months.unit, 'month');
+  assert.deepEqual(months.parts.map((p) => [p.name, p.sub, p.count]), [['Nov', '2026', 1], ['Dec', '', 0], ['Jan', '2027', 1]]);
+
+  const old = graphs([brought(206, '2025-02-03'), brought(21, '2027-01-04')]);
+  assert.equal(old.parts.length, 12);
+  assert.deepEqual([old.parts[0].earlier, old.parts[0].count, old.parts[1].name], [true, 1, 'Mar']);
+
+  const weeks = graphs([brought(206, '2026-03-02'), brought(21, '2026-03-16')]);
+  assert.equal(weeks.unit, 'week');
+  assert.deepEqual(weeks.parts.map((p) => p.count), [1, 0, 1]);
+
+  assert.equal(graphs([brought(206, '2026-03-02'), brought(21, '2026-03-03')]), null);
+  assert.equal(graphs([]), null);
 });
 
 test('how it was solved: alone, with a hint, or after the solution was opened', () => {

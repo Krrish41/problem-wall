@@ -32,15 +32,15 @@ const bars = (parts, share, words, colour) => h('ul', { class: 'bars' }, parts.m
   h('span', { class: 'track' }, p.count ? h('i', { style: `width:${100 * share(p)}%;background:${colour(p)}` }) : null),
   h('b', {}, words(p)))));
 
-// A column a week, stacked in the three level colours.
-const columns = ({ parts, best }) => [
-  h('ol', { class: 'columns' }, parts.map((p) => h('li', {
-    title: LEVELS.map((l) => `${p.levels[l] ?? 0} ${l.toLowerCase()}`).join(', '),
+// A column a month or a week, stacked in the three level colours.
+const columns = ({ unit, parts, best }) => [
+  h('ol', { class: `columns ${unit}s` }, parts.map((p) => h('li', {
+    title: LEVELS.map((l) => `${p.levels[l]} ${l.toLowerCase()}`).join(', '),
   },
   h('b', {}, String(p.count)),
   h('span', { class: 'column' }, p.count ? h('span', { class: 'stack', style: `height:${(100 * p.count) / best}%` },
     LEVELS.filter((l) => p.levels[l]).map((l) => h('i', { style: `flex:${p.levels[l]};background:${COLOURS[l]}` }))) : null),
-  h('span', {}, p.name)))),
+  h('span', {}, p.name, h('small', {}, p.sub))))),
   h('ul', { class: 'legend' }, LEVELS.map((l) => h('li', {}, h('i', { style: `background:${COLOURS[l]}` }), l))),
 ];
 
@@ -82,14 +82,17 @@ export async function progressPage() {
       card(f.levels.title, [
         round(rings, f.levels.parts, COLOURS, [f.levels.solved, `of ${f.levels.total}`], f.levels.title),
         data.beyond ? h('p', { class: 'rule' }, `And ${data.beyond} solved that ${data.beyond === 1 ? 'is' : 'are'} not in the plan.`) : null,
-      ]),
+      ], { class: 'card levels' }),
+      f.when && card(f.when.title, [
+        h('p', { class: 'rule' }, 'When you solved them, also those outside the plan. One you brought in counts on the day of its last submission.'),
+        columns(f.when),
+      ].flat(), { class: 'card wide' })),
+    row(
       f.help && card(f.help.title,
         round(rings, f.help.parts, HELP, [f.help.ticks, f.help.ticks === 1 ? 'tick' : 'ticks'], f.help.title)),
       f.minutes && card(f.minutes.title, bars(f.minutes.parts,
         (p) => p.minutes / Math.max(...f.minutes.parts.map((q) => q.minutes)), (p) => `${p.minutes} min`, (p) => COLOURS[p.name]),
-      { class: 'card middle' })),
-    row(
-      f.weeks && card(f.weeks.title, columns(f.weeks), { class: 'card wide' }),
+      { class: 'card middle' }),
       log.comesBack.length ? comes(log.comesBack) : null),
     f.topics && row(card(f.topics.title, h('div', { class: 'topics' },
       bars(f.topics.parts, (p) => p.count / p.total, (p) => `${p.count} of ${p.total}`, () => '#d9d9d5')))),

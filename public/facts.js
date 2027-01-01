@@ -41,17 +41,16 @@ function minutes(log) {
   return { title: `${article} ${usual.name.toLowerCase()} problem takes you about ${usual.minutes} min`, parts };
 }
 
-// Problems solved a week, from the first week in which something was solved.
-function weeks(data) {
-  const first = data.weeks.findIndex((w) => w.solved);
-  if (first < 0) return null;
-  const shown = data.weeks.slice(first);
-  const best = Math.max(...shown.map((w) => w.solved));
-  const title = shown.length === 1 ? `${best} solved in your first week` : `Your best week had ${best} solved`;
-  const parts = shown.map((w, i) => ({
-    name: i === shown.length - 1 ? 'This week' : w.from, count: w.solved, levels: w.levels ?? {},
-  }));
-  return { title, best, parts };
+// When the problems were solved: a column a month, or a week.
+function when(data) {
+  if (!data.when) return null;
+  const { unit, parts } = data.when;
+  const own = parts.filter((p) => !p.earlier);
+  const most = Math.max(...own.map((p) => p.count));
+  const top = own.filter((p) => p.count === most).map((p) => p.full);
+  const title = top.length === 1 ? `Most in ${top[0]}`
+    : top.length === 2 ? `As many in ${top[0]} as in ${top[1]}` : `No ${unit} stands out`;
+  return { title, unit, best: Math.max(...parts.map((p) => p.count)), parts };
 }
 
 function topics(data) {
@@ -62,5 +61,5 @@ function topics(data) {
 }
 
 export const facts = (data, log) => ({
-  levels: levels(data), help: help(data), minutes: minutes(log), weeks: weeks(data), topics: topics(data),
+  levels: levels(data), help: help(data), minutes: minutes(log), when: when(data), topics: topics(data),
 });

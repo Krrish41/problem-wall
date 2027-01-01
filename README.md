@@ -8,7 +8,7 @@ Problem Wall is not made or supported by LeetCode. The page opens a problem as a
 
 ![Today: the ring of the day beside the lesson and the five problems](docs/screenshots/today.jpg)
 
-![Progress: charts for levels, help, minutes, weeks and topics](docs/screenshots/progress.jpg)
+![Progress: charts for levels, dates, help, minutes and topics](docs/screenshots/progress.jpg)
 
 The screenshots show made-up data.
 

@@ -339,18 +339,51 @@ export function makeViews({ plan, catalog, history, content }) {
     };
   }
 
-  // The numbers behind the charts on Progress. Every count is of the plan's problems.
-  function graphs(progress, date) {
-    const solves = Object.entries(progress.problems).flatMap(([number, rec]) =>
-      rec.attempts.filter((a) => a.result === 'solved').map((a) => ({ date: a.date, level: catalog[number].level })));
-    const monday = addDays(date, -((new Date(date + 'T12:00:00Z').getUTCDay() + 6) % 7));
-    const weeks = Array.from({ length: 8 }, (_, i) => {
-      const from = addDays(monday, (i - 7) * 7);
-      const to = addDays(from, 6);
-      const own = solves.filter((a) => a.date >= from && a.date <= to);
-      const levels = Object.fromEntries(['Easy', 'Medium', 'Hard'].map((l) => [l, own.filter((a) => a.level === l).length]));
-      return { from: shortDate(from, 'short'), solved: own.length, levels };
+  const monday = (date) => addDays(date, -((new Date(date + 'T12:00:00Z').getUTCDay() + 6) % 7));
+  const monthText = (month, options) => new Date(month + '-15T12:00:00Z').toLocaleDateString('en-US', { ...options, timeZone: 'UTC' });
+
+  // Columns by month from the first solve to today, at most twelve. With every solve in
+  // one month, columns by week; with one week only there is nothing to compare.
+  function when(solves, today) {
+    const column = (name, sub, full, own) => ({
+      name, sub, full, count: own.length,
+      levels: Object.fromEntries(['Easy', 'Medium', 'Hard'].map((l) => [l, own.filter((a) => a.level === l).length])),
     });
+    if (!solves.length) return null;
+    const dates = solves.map((a) => a.date).sort();
+    const first = dates[0].slice(0, 7);
+    if (first !== dates.at(-1).slice(0, 7)) {
+      const months = [];
+      for (let m = first; m <= today.slice(0, 7); m = addDays(m + '-28', 7).slice(0, 7)) months.push(m);
+      const shown = months.length > 12 ? months.slice(-11) : months;
+      const parts = shown.map((m, i) => column(
+        monthText(m, { month: 'short' }), i === 0 || m.endsWith('-01') ? m.slice(0, 4) : '',
+        monthText(m, { month: 'long', year: 'numeric' }), solves.filter((a) => a.date.startsWith(m))));
+      if (shown.length < months.length) {
+        parts.unshift({ ...column('Before', '', null, solves.filter((a) => a.date < shown[0])), earlier: true });
+      }
+      return { unit: 'month', parts };
+    }
+    if (new Set(dates.map(monday)).size < 2) return null;
+    const parts = [];
+    for (let w = monday(dates[0]); w <= dates.at(-1); w = addDays(w, 7)) {
+      const to = addDays(w, 6);
+      parts.push(column(shortDate(w, 'short'), '', `the week of ${longDate(w)}`, solves.filter((a) => a.date >= w && a.date <= to)));
+    }
+    return { unit: 'week', parts };
+  }
+
+  // The numbers behind the charts on Progress. Topics and levels count the plan's
+  // problems; the columns by date count every problem.
+  function graphs(progress, date) {
+    // Every day a problem was solved: the ticks, and for what was brought in the day of
+    // the last submission. A hand mark has no submission, so it has no day.
+    const dated = [
+      ...history.filter((h) => h.solved && h.submissions > 0).map((h) => [h.number, h.last]),
+      ...Object.entries(progress.problems).flatMap(([number, rec]) =>
+        rec.attempts.filter((a) => a.result === 'solved').map((a) => [Number(number), a.date])),
+    ];
+    const solves = [...new Map(dated.map(([n, day]) => [`${n} ${day}`, { date: day, level: (catalog[n] ?? historyBy.get(n)).level }])).values()];
     const all = everyProblem(progress, [], date);
     const inPlan = all.filter((h) => h.planned);
     const group = (key, names) => names.map(([id, name]) => {
@@ -359,7 +392,7 @@ export function makeViews({ plan, catalog, history, content }) {
     }).filter((g) => g.total);
     return {
       date,
-      weeks,
+      when: when(solves, date),
       topics: group('topic', plan.topics),
       levels: group('level', [['Easy', 'Easy'], ['Medium', 'Medium'], ['Hard', 'Hard']]),
       beyond: all.filter((h) => !h.planned && h.state === 'solved').length,

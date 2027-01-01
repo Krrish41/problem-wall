@@ -4,13 +4,13 @@ import { facts } from '../public/facts.js';
 
 const levels = (easy, medium, hard) => [['Easy', easy], ['Medium', medium], ['Hard', hard]].map(([name, solved]) => ({ name, solved, total: 10 }));
 const empty = {
-  levels: levels(0, 0, 0), help: { alone: 0, hint: 0, after: 0 }, weeks: [{ from: '1 March', solved: 0 }],
+  levels: levels(0, 0, 0), help: { alone: 0, hint: 0, after: 0 }, when: null,
   topics: [{ name: 'Trees', solved: 0, total: 4 }],
 };
 const tick = (level, seconds, result = 'solved') => ({ level, seconds, result });
 
 test('with nothing solved there is no chart at all', () => {
-  assert.deepEqual(facts(empty, { attempts: [] }), { levels: null, help: null, minutes: null, weeks: null, topics: null });
+  assert.deepEqual(facts(empty, { attempts: [] }), { levels: null, help: null, minutes: null, when: null, topics: null });
 });
 
 test('every round chart adds up to the number in its middle', () => {
@@ -37,9 +37,10 @@ test('minutes count only solved ticks with a timer, and only levels that have on
   assert.equal(f.title, 'A medium problem takes you about 25 min');
 });
 
-test('the weeks start with the first one that has something', () => {
-  const data = { ...empty, weeks: [{ from: '1 March', solved: 0 }, { from: '8 March', solved: 4 }, { from: '15 March', solved: 0 }, { from: '22 March', solved: 9 }] };
-  const f = facts(data, { attempts: [] }).weeks;
-  assert.deepEqual(f.parts.map((p) => [p.name, p.count]), [['8 March', 4], ['15 March', 0], ['This week', 9]]);
-  assert.equal(f.title, 'Your best week had 9 solved');
+test('the columns by date name the fullest one, and say so when it is a tie', () => {
+  const columns = (...counts) => ({ ...empty, when: { unit: 'month', parts: counts.map((count, i) => ({ full: `month ${i + 1}`, count })) } });
+  const title = (...counts) => facts(columns(...counts), { attempts: [] }).when.title;
+  assert.equal(title(4, 0, 9), 'Most in month 3');
+  assert.equal(title(9, 0, 9), 'As many in month 1 as in month 3');
+  assert.equal(title(2, 2, 2), 'No month stands out');
 });
